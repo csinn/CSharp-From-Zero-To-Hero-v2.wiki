@@ -1,8 +1,36 @@
-We already know that when a program is executed, it goes line-by-line through all the code you have written. However, sometimes you might want to control the flow of an application to either: skip a few lines, repeat the same block of code or stop. Controlling the flow will be the focus of our lesson.
+We already know that when a program is executed, it goes line-by-line through all the code you have written. However, sometimes you might want to control the flow of an application to either: skip a few lines, repeat them or exit. Controlling the flow of code will be the focus of our lesson.
 
-Another part of the lesson will be about an array or how to store many things in a single variable and basic string operations. With those in mind, we will try to tackle the first requirement of our program- to have consistent units of choice throughout the recipe.
+Another part of the lesson will be about an array or how to store many things in a single variable and basic string operations.
 
 ## Control Flow
+
+Let's say we have a function:
+
+```cs
+static void Run()
+{
+    Console.WriteLine(1);
+    Console.WriteLine(3);
+    Console.WriteLine(5);
+    Console.WriteLine(7);
+    Console.WriteLine(11);
+    Console.WriteLine(13);
+    Console.WriteLine(17);
+}
+```
+
+What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers). We could be more specific- it also starts at 1 and goes up to 13. What we did could be defined as an algorithm:
+
+```
+start at number = 1
+does number divide from any other number?
+    true - skip
+    false - print it to console
+add +1 to number
+is number > 17
+   true - end
+   false - go back to start       
+```
 
 ### If-else
 
