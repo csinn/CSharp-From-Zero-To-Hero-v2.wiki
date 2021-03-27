@@ -156,6 +156,8 @@ Here is the full chart of boolean operations:
 Let's go back to our problem. One of the steps of the algorithm requires checking whether a number can be divided from other numbers.
 In most programming languages, this can be achieved with a `modulo operator`- `%`. Dividing a number using it will return only the remainder. For example: `4 % 2 = 0`, `4 % 3 = 1`, `1 % 2 = 1`.
 
+We are very close to solving the key to our algorithm, determining whether a number is prime or not.
+
 ### For
 
 ### Foreach
