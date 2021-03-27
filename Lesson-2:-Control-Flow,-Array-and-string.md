@@ -24,12 +24,12 @@ What does this code do? It might not be obvious at first, but it prints [prime n
 ```
 start at number = 1
 does number divide from any other number?
-    true - skip
-    false - print it to console
+----true - skip
+----false - print it to console
 add +1 to number
 is number > 17
-   true - end
-   false - go back to start       
+----true - end
+----false - go back to start       
 ```
 
 ### If-else
