@@ -9,24 +9,26 @@ Let's say we have a function:
 ```cs
 static void Run()
 {
-    Console.WriteLine(1);
-    Console.WriteLine(3);
-    Console.WriteLine(5);
-    Console.WriteLine(7);
-    Console.WriteLine(11);
-    Console.WriteLine(13);
-    Console.WriteLine(17);
+    Console.WriteLine("one  ");
+    Console.WriteLine("three");
+    Console.WriteLine("five ");
+    Console.WriteLine("seven");
+    Console.WriteLine("eleve");
+    Console.WriteLine("thirt");
+    Console.WriteLine("seven");
     // repeat n times
 }
 ```
 
-What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers). We could be more specific- it also starts at 1 the same pattern is repeated until a given number n. What we did could be defined as an algorithm:
+What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers), but only first 5 characters. We could be more specific- it also starts at 1 and the same pattern is repeated a given number of times n. What we did could be defined as an algorithm:
 
 ```
 1. start at number = 1
 2. does number divide from any other number?
 ----true - do nothing
-----false - print it to console
+----false - print
+--------1. take first 5 characters
+--------2. pad right side by 5(spaces until string size totals to at least 5 characters)
 3. add +1 to number
 4. is number >= n
 ----true - end
@@ -159,6 +161,8 @@ In most programming languages, this can be achieved with a `modulo operator`- `%
 We are very close to solving the key to our algorithm, determining whether a number is prime or not.
 
 ### For
+
+A loop is something that is repeated multiple times. In programming, when we want to repeat the same block of code we will be normally using a kind of loop. 
 
 ### Foreach
 
