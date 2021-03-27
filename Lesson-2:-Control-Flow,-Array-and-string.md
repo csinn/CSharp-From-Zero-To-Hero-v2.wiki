@@ -48,6 +48,8 @@ if(logical expression)
 
 `Logical expression` is an expression that evaluates to `true` or `false`. A result of such an expression is of `bool` type.
 
+We get logical expression when we compare something: `>`, `<`, `==`, `>=`, `<=`, `!=`.
+
 For example:
 
 ```
@@ -73,7 +75,81 @@ if(isAdult)
 
 This code does the exact same thing but reads a little bit better. Through code, we explained what does `age > 18` logically mean- it means whether a person `isAdult`. The code then reads easily, almost like natural English.
 
-Note how we moved the logical expre
+If statements can be chained multiple times. This is done through an `else if(logical expression)` and `else` statements. For example:
+
+```cs
+int age = 12;
+bool isAdult = age > 18;
+if(isAdult)
+{
+    Console.WriteLine("Driving");
+}
+else
+{
+    Console.WriteLine("Walking");
+}
+``` 
+
+This will print `Walking` to the console.
+
+Logical expressions support algebra, just like normal numbers. But the algebra of boolean expressions follows slightly different rules. We can:
+
+```
+!- invert
+&& - and
+|| - or/either
+```
+
+For example:
+
+```
+int age = 21;
+bool hasACar = true;
+bool isAdult = age > 18;
+bool hasMoney = true;
+if(isAdult && hasACar)
+{
+    Console.WriteLine("Driving");
+}
+else
+{
+    Console.WriteLine("Walking");
+}
+```
+
+This prints `Driving` to the console, because the requirement for that is being adult and having a car. In other words `true && true = true`.
+
+Let's take another example: 
+
+I can eat only if I have food or if money is enough to buy food.
+
+```cs
+bool haveFood = false;
+decimal myMoney = 10m;
+decimal neededMoneyToBuyFood = 5m;
+bool enoughMoneyToBuyFood = myMoney  > neededMoneyToBuyFood ;
+if(haveFood || enoughMoneyToBuyFood)
+{
+  Console.WriteLine("Eating");
+}
+```
+
+This code will print `Eating` to the console because `false || true = true`.
+
+Here is the full chart of boolean operations:
+
+| Operator | Left operand | Right operand | Result | Comment             |
+|----------|--------------|---------------|--------|---------------------|
+| &&       | true         | true          | true   | both must be true   |
+| &&       | true         | false         | false  |                     |
+| &&       | false        | true          | false  |                     |
+| &&       | false        | false         | false  |                     |
+| \|\|     | true         | true          | true   | either must be true |
+| \|\|     | true         | false         | true   |                     |
+| \|\|     | false        | true          | true   |                     |
+| \|\|     | false        | false         | false  |                     |
+| !        | true         |               | false  | not                 |
+| !        | false        |               | true   |                     |
 
 ### For
 
