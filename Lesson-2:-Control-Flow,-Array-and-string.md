@@ -38,6 +38,8 @@ ___
 
 ### Is Not Empty or Null string
 
+___
+
 ## Homework
 
 Create a method for each operation:
