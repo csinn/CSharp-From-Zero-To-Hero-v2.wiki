@@ -22,12 +22,12 @@ static void Run()
 What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers). We could be more specific- it also starts at 1 and goes up to 13. What we did could be defined as an algorithm:
 
 ```
-start at number = 1
-does number divide from any other number?
+1. start at number = 1
+2. does number divide from any other number?
 ----true - skip
 ----false - print it to console
-add +1 to number
-is number > 17
+3. add +1 to number
+4. is number > 17
 ----true - end
 ----false - go back to start       
 ```
