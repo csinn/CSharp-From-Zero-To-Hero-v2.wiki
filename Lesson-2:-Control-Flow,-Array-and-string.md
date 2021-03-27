@@ -16,25 +16,64 @@ static void Run()
     Console.WriteLine(11);
     Console.WriteLine(13);
     Console.WriteLine(17);
+    // repeat n times
 }
 ```
 
-What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers). We could be more specific- it also starts at 1 and goes up to 13. What we did could be defined as an algorithm:
+What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers). We could be more specific- it also starts at 1 the same pattern is repeated until a given number n. What we did could be defined as an algorithm:
 
 ```
 1. start at number = 1
 2. does number divide from any other number?
-----true - skip
+----true - do nothing
 ----false - print it to console
 3. add +1 to number
-4. is number > 17
+4. is number >= n
 ----true - end
 ----false - go back to start       
 ```
 
+Without control flow, implementing such code is impossible. Let's make it possible!
+
 ### If-else
 
-### Switch
+The most basic control statement is an `if` statement. The syntax is as follows:
+
+```cs
+if(logical expression)
+{
+    // then do something here.
+}
+```
+
+`Logical expression` is an expression that evaluates to `true` or `false`. A result of such an expression is of `bool` type.
+
+For example:
+
+```
+int age = 12;
+if(age > 18)
+{
+    Console.WriteLine("Driving");
+}
+```
+
+This block of code will do nothing because the age is under 18.
+
+Let's update our example:
+
+```cs
+int age = 12;
+bool isAdult = age > 18;
+if(isAdult)
+{
+    Console.WriteLine("Driving");
+}
+```
+
+This code does the exact same thing but reads a little bit better. Through code, we explained what does `age > 18` logically mean- it means whether a person `isAdult`. The code then reads easily, almost like natural English.
+
+Note how we moved the logical expre
 
 ### For
 
@@ -43,6 +82,8 @@ What does this code do? It might not be obvious at first, but it prints [prime n
 ### While
 
 ### Do...while
+
+### Switch
 
 ___
 
