@@ -48,7 +48,7 @@ if(logical expression)
 
 `Logical expression` is an expression that evaluates to `true` or `false`. A result of such an expression is of `bool` type.
 
-We get logical expression when we compare something: `>`, `<`, `==`, `>=`, `<=`, `!=`.
+We get logical expression when we compare something: `>`, `<`, `==`, `>=`, `<=`, `!=`. Please don't confuse `=` and `==`. `=` - is assignment operator, `==` is equality (comparison) operator. One sets the value, the other checks if the values are euqal.
 
 For example:
 
@@ -105,9 +105,9 @@ For example:
 ```
 int age = 21;
 bool hasACar = true;
-bool isAdult = age > 18;
+bool isUnderaged = age <= 18;
 bool hasMoney = true;
-if(isAdult && hasACar)
+if(!isUnderaged  && hasACar)
 {
     Console.WriteLine("Driving");
 }
@@ -117,7 +117,7 @@ else
 }
 ```
 
-This prints `Driving` to the console, because the requirement for that is being adult and having a car. In other words `true && true = true`.
+This prints `Driving` to the console, because the requirement for that is being NOT being underaged and having a car. In other words `!false && true = true && true = true`.
 
 Let's take another example: 
 
