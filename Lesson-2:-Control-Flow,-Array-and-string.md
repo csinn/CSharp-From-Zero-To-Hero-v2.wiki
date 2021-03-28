@@ -709,19 +709,97 @@ Calling `word.PadLeft(2`) will leave the string as-is.
 
 Please note that in all cases, "result" is a new string returned from the padding method.
 
+### Removing Padding
+
+A more usual case is when a string has random spaces at the start or in the end. To "clean" the string of such random spaces we can use `Trim`. For example, " abc    ".Trim() will produce `"abc"`.
+
 ### Cutting
 
 In order to cut a string you can use a `Substring` method. It takes two arguments: where to start the cut and how many characters should be cut.
 For example, if we have a `string greet = "Hello world!";`, `greet.Substring(0, 5);` will return `"Hello"`, `greet.Substring(5, greet.Length-5)` will return `" World!"`.
 
-## Primes Problem- Wrapping Up
+### Back to the initial problem
 
-The final code of the primes problem will look like this:
+### Taking last 5 characters of any word (returning blanks if it's too small)
 
 ```cs
-
+static string TakeLast5Characters(string word)
+{
+    var formatted = word.PadRight(5);
+    return formatted.Substring(word.Length - 5, 5);
 ```
 
+### Number to Word
+
+```cs
+static string[] teens =
+{
+    "zero", "one", "two", "three", "four", "five",
+    "six", "seven", "eight", "nine", "ten",
+    "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+    "sixteen", "seventeen", "eighteen", "nineteen", 
+};
+
+static string[] ten =
+{
+    "ten", "twenty", "thirty", "forty", "fifty", 
+    "sixty", "seventy", "eighty", "ninety", 
+    "hundred"
+};
+
+private static string thousand = "thousand";
+
+
+static string ToWord(int number)
+{
+    var thousands = number / 1000;
+    var left = number % 1000;
+    var thousandsWord = ToUpToThousand(thousands, thousand);
+    var leftWord = ToUpToThousand(left);
+
+    return $"{thousandsWord} {leftWord}".Trim();
+}
+
+static string ToUpToThousand(int number, string ofWhat = "")
+{
+    if (number == 0) return "";
+
+    var hundreds = number / 100;
+    var left = number % 100;
+
+    var word = "";
+    if (hundreds > 0)
+    {
+        word = $"{teens[hundreds]} hundred";
+    }
+
+    if (left == 0) return $"{teens[0]} {ofWhat}".Trim();
+
+    var isTeen = left < 20;
+    if (isTeen)
+    {
+        word += " " + teens[left];
+    }
+    else
+    {
+        var tens = left / 10;
+        word += " " + ten[tens-1];
+        
+        left = number % 10;
+        if (left != 0)
+        {
+            word += " " + teens[left];
+        }
+    }
+
+    if (string.IsNullOrEmpty(ofWhat))
+    {
+        return word.Trim();
+    }
+
+    return $"{word} {ofWhat}".Trim();
+}
+```
 ___
 
 ## Homework
