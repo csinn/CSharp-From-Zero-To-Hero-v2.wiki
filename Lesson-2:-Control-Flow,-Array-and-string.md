@@ -20,19 +20,19 @@ static void Run()
 }
 ```
 
-What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers), but only first 5 characters. We could be more specific- it also starts at 1 and the same pattern is repeated a given number of times n. What we did could be defined as an algorithm:
+What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers), but only the first 5 characters (if there are less than 5 characters, it adds padding on the right). We could be more specific- it also starts at 1 and the same pattern is repeated a given number of times n. What we did could be defined as an algorithm:
 
 ```
 1. start at number = 1
 2. does number divide from any other number?
 ----true - do nothing
 ----false - print
---------1. take first 5 characters
---------2. pad right side by 5(spaces until string size totals to at least 5 characters)
+--------1. take the first 5 characters
+--------2. pad right by 5(spaces until string size totals to at least 5 characters)
 3. add +1 to number
 4. is number >= n
 ----true - end
-----false - go back to start       
+----false - go back to 2.    
 ```
 
 Without control flow, implementing such code is impossible. Let's make it possible!
@@ -162,7 +162,53 @@ We are very close to solving the key to our algorithm, determining whether a num
 
 ### For
 
-A loop is something that is repeated multiple times. In programming, when we want to repeat the same block of code we will be normally using a kind of loop. 
+A loop is something that is repeated multiple times. In programming, when we want to repeat the same block of code we will normally be using a kind of loop. The most common and basic kind of loop is a `for` loop.
+
+Every loop has 2 parts:
+```
+1. Exit condition
+2. Code to be repeated
+```
+
+For loop adds 2 more parts: the start and the change. A basic for loop looks like this:
+
+```cs
+for(int index = 0; index < timesToRepeat; index++)
+{
+    // Code to repeat.
+}
+```
+
+This for loop starts at `0` (`int index = 0;`). Every iteration, it changes its value by `1` (`index++`) and due to an  increment of each iteration is `1`, it will repeat itself `timesToRepeat` times (`index < timesToReapeat`).
+
+For example:
+
+```cs
+int timesToRepeat = 5;
+for(int index = 1; index < timesToRepeat; index++)
+{
+    Console.WriteLine(index);
+}
+``` 
+
+The loop starts at `1` and stops at `4` (because when index is 5, `5 < timesToRepeat = false` - so the loop stops). And on every iteration it prints the index:
+
+```
+0
+1
+2
+3
+4
+```
+
+Therefore, what happens in a loop can be summarized as:
+Start at some index
+REPEAT:
+    1.) Can a loop continue?
+        - True - continue
+        - False - stop
+    2.) Execute loop body
+    3.) Increment loop index
 
 ### Foreach
 
