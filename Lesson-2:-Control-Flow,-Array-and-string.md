@@ -212,6 +212,75 @@ REPEAT:
     3) Increment loop index  
 ```
 
+Loops can be combined together. Let's involve some spice from hero movies.
+Do you remember the song from [the old Batman TV series](https://youtu.be/EtoMN_xi-AM)?
+It goes like this: `nananananananana Batman! nananananananana Batman! nananananana Batman! nanananana Batman! Batman! Batman`
+
+Basically `na` is repeating 8 times, followed by `Batman!`, then 7 times followed by `Batman!`, then 6, then 5 until we eventually say 3 `Batman! Batman! Batman!`. How to program this?
+
+We will use a for loop to repeat the same code 4 times. Then we will use another for loop to repeat `na` a given number of times. We will even have a for loop for repeating `Batman!`. And we will have an if statement to check if the song is ending, so that we can repeat `Batman!` 3 times (instead of 1). We will start from a function to print word to a console a given number of times:
+
+```
+static void Repeat(string word, int times)
+{
+    for(int i = 0; i < times; i++)
+    {
+        Console.Write(word);
+    }
+}
+```
+
+Then we will will create function to repeat `na` and `Batman` a given number of times:
+```
+static void PrintVerse(int naRepeatTimes, int batmanRepeatTimes)
+{
+    Repeat("na", naRepeatTimes);
+    // Finish with ! and give space for batmans.
+    Console.Write("! ");
+    Repeat("Batman! ", batmanRepeatTimes);
+    // Finish the verse by starting a new line.
+    Console.WriteLine();
+}
+```
+
+And lastly the final loop for the full song:
+
+```cs
+static void PrintBatmanSong()
+{
+    int lastVerse = 3;
+    int nanaRepeatStart = 8;
+    for(int verse = 0; verse <= lastVerse; verse++)
+    {
+        bool isLast = verse == 3;
+        int batmanRepeat;
+        if(isLast)
+        {
+            batmanRepeat = 3;
+        }
+        else
+        {
+            batmanRepeat = 1;
+        }
+
+        int nanaRepeat = nanaRepeatStart - verse;
+
+        PrintVerse(nanaRepeat, batmanRepeat);
+    }
+}
+```
+
+If you run the code, it prints:
+
+```
+
+```
+
+#### Is a number prime?
+
+The ability to write a loop and understand logical statements is all that we really need to start implementing many of the algorithms!
+
+
 ### Foreach
 
 ### While
