@@ -633,13 +633,70 @@ ___
 
 ## String operations
 
+We already know that a `string` type stores text. It would be nice to know a few common problems that come with string and how to solve them.
+
 ### Comparing strings
+
+Comparing two strings, by default, is case-sensitive. For example, `"a" == "A"` will return `false`, because the capitalization differs. 
+
+#### Which string is "Bigger"?
+
+Strings can be compared just like numbers, but their comparison does not involve `>` or `<` signs. In order to find out which string goes first alphabetically, we will need to call a `CompareTo` method, which returns `1` - string is bigger, `0` - strings are equal, `-1` - string is smaller. For example: `"a".CompareTo("b")` returns `-1`, because a goes before b.
+
+#### Case-insensitive Comparison
+
+Let's say we have two string: `string one = "abc"` and `string two = "aBc"`. If you want to compare strings, regardless of their casing, there are 2 options:
+
+1. Make sure both strings have the same capitalization.
+   This is achieved by executing `.ToUpper()` on both strings. For example `one.ToUpper() == two.ToUpper()` will return `true`.
+2. Use `Equals` method with argument `StringComparison.OrdinalIgnoreCase`. for example `one.Equals(two, StringComparison.OrdinalIgnoreCase)` will return `true`.
+
+#### Is Not Empty or Null string
+
+In order to check if a string is empty or null, you might be tempted to `text == null || text.Length == 0`, but there is a much better way.
+Instead, you can and should: `string.IsNullOrEmpty(text)`, which does exactly the same, yet in a more readable way.
 
 ### Concatinating a Long string Dynamically
 
+You already know that adding two strings will produce a single concatinated string. However, if you have multiple strings which you want to add together, simply "+ing" them is not efficient. There is a class for that called `StringBuilder`. It works like this:
+
+First create a new `StringBuilder`: `var sb = new StringBuilder()`. 
+Then, for every line you want to append, call `AppendLine()` or `Append`.
+Finally, in order to get a full appended string, call `ToString()` on sb.
+
+A full example is here:
+
+```cs
+var sb = new StringBuilder();
+for(int i = 0; i < 10; i++)
+{
+  sb.Append(i.ToString);
+}
+
+string result = sb.ToString();
+Console.WriteLine(result);
+```
+
+This prints `12345678910`.
+
 ### Array To string
 
-### Is Not Empty or Null string
+Have you ever wondered what happens if you try to print an array to a console? Tough luck, it won't print the actual contents of an array, but rather its type. It's not difficult to extract the contents of an array as a string. We can use `string.Join` for that purpose.
+
+`string.Join` takes 2 arguments: delimiter and an array of element. The output is elements separated by a delimiter. For example, let's say we have an array:
+
+```cs
+var numbers = {1,2,3,4,5,6,7,8,9,10};
+```
+
+If we want to print all of them in a single line, separated by an empty space we can:
+
+```cs
+var numbersText = string.Join(" ", numbers);
+Console.WriteLine(numbersText);
+```
+
+This prints: `1 2 3 4 5 6 7 8 9 10` to the console.
 
 ___
 
