@@ -708,7 +708,15 @@ var numbersText = string.Join(" ", numbers);
 Console.WriteLine(numbersText);
 ```
 
-This prints: `1 2 3 4 5 6 7 8 9 10` to the console.]
+This prints: `1 2 3 4 5 6 7 8 9 10` to the console.
+
+### Spliting
+
+The opposite (splitting text into words) is also possible using `Split` method. Split is a string method, therefore it only needs 1 argument, delimiter to split on. For example, if we have `string text = "My name is Almantas";`, then by doing this: `text.Split(" ")` I will have the output same as this: `string[] words = {"My", "name", "is", "Almantas"`;
+
+### Replace
+
+Sometimes we might want to remove some character or a block of text or replace it with something else. This can be done using the `Replace` method. For example: `string greet = "Hello world";`, after `greet = greet.Replace("Hello", "Goodbye")`; becomes `"Goodbye world"`.
 
 ### Padding
 
