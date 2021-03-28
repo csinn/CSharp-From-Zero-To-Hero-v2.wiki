@@ -800,6 +800,24 @@ static string ToUpToThousand(int number, string ofWhat = "")
     return $"{word} {ofWhat}".Trim();
 }
 ```
+
+The code above is definitely not optimal, but that is the v1 of the solution.
+
+### Wrapping all Together
+
+```cs
+static void PrintPrimes(int n)
+{
+    for (int number = 1; number < n; number++)
+    {
+        if (IsPrime(number))
+        {
+            var word = ToWord(number);
+            Console.WriteLine(TakeLast5Characters(word));
+        }
+    }
+}
+```
 ___
 
 ## Homework
