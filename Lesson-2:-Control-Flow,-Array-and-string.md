@@ -216,9 +216,9 @@ Loops can be combined together. Let's involve some spice from hero movies.
 Do you remember the song from [the old Batman TV series](https://youtu.be/EtoMN_xi-AM)?
 It goes like this: `nananananananana Batman! nananananananana Batman! nananananana Batman! nanananana Batman! Batman! Batman`
 
-Basically `na` is repeating 8 times, followed by `Batman!`, then 7 times followed by `Batman!`, then 6, then 5 until we eventually say 3 `Batman! Batman! Batman!`. How to program this?
+Basically `na` is repeating 8 times, followed by `Batman!`, then 7 times followed by `Batman!`, then 6, until we eventually say just 3 `Batman! Batman! Batman!`. How to program this?
 
-We will use a for loop to repeat the same code 4 times. Then we will use another for loop to repeat `na` a given number of times. We will even have a for loop for repeating `Batman!`. And we will have an if statement to check if the song is ending, so that we can repeat `Batman!` 3 times (instead of 1). We will start from a function to print word to a console a given number of times:
+We will use a for loop to repeat the same code 4 times. Then we will use another for loop to repeat `na` a given number of times. We will even have a for loop for repeating `Batman!`. And we will have an if statement to check if the song is ending so that we can repeat `Batman!` 3 times (instead of 1). We will start from a function to print word to a console a given number of times:
 
 ```
 static void Repeat(string word, int times)
@@ -231,6 +231,7 @@ static void Repeat(string word, int times)
 ```
 
 Then we will will create function to repeat `na` and `Batman` a given number of times:
+
 ```
 static void PrintVerse(int naRepeatTimes, int batmanRepeatTimes)
 {
@@ -263,8 +264,6 @@ static void PrintBatmanSong()
             batmanRepeat = 1;
         }
 
-        int nanaRepeat = nanaRepeatStart - verse;
-
         PrintVerse(nanaRepeat, batmanRepeat);
     }
 }
@@ -273,13 +272,33 @@ static void PrintBatmanSong()
 If you run the code, it prints:
 
 ```
-
+nananananananana! Batman!
+nanananananana! Batman!
+nananananana! Batman!
+nanananana! Batman! Batman! Batman!
 ```
 
 #### Is a number prime?
 
-The ability to write a loop and understand logical statements is all that we really need to start implementing many of the algorithms!
+The ability to write a loop and understand logical statements is all that we really need to start implementing many if not every algorithm.
+In our scenario, in order to find if a number is prime, we will need to loop through the number itself. If the number divides from its part- it is not a prime. Also, a number cannot divide without a fraction from a number bigger than its half. Also, all number divide from 1, so we can skip that too. With that said, we write a function to determine whether a number is prime or not:
 
+```cs
+static bool IsPrime(int number)
+{
+    for(int divider = 2; divider <= number / 2; divider++)
+    {
+        if(number % divider == 0)
+        {
+            // if a number divides from another number, other than 1 and itself- then it is not a prime.
+            return false;
+        }
+    }
+    
+    // otherwise, the number is prime.
+    return true;
+}
+```
 
 ### Foreach
 
