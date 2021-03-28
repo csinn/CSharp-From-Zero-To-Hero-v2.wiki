@@ -504,15 +504,130 @@ ___
 
 ## Array
 
-### New
+An array is a basic type to hold many elements of the same type within the same variable. For example, if a single height is of type `float` and is in a variable `float height = 157.11;`, then 3 heights: 157.11, 180.09, 199.50 could be stored in heights array. Array is declared using `[]`. For example `float[] heights`. But how could we use the array to store the 3 heights?  
+
+### Initializing an Array
+
+Array has a fixed size. In order to make use of an array, we must first initialize it by giving it an initial size.
+
+```cs
+float[] heights = new float[3];
+```
+
+This creates an array that is able to store 3 `float` values.
+
+To assign the 3 mentioned values, we use an array index.
+
+```cs
+heights[0] = 157.11;
+heights[1] = 180.09;
+heights[2] = 199.50;
+```
+
+We start from 0, because **the first element in an array is of index 0**.
+
+When we know the initial values of an array, we can actually simplify such assignment:
+
+```cs
+float[] heights = {157.11f, 180.09f, 199.50f};
+```
+
+#### Using an Array to Assign Words to Numbers
+
+How could an array be useful in our scenario of converting numeric value into a word?
+We can list all the unique words through an array. Array index will represent a number- its value- a word.
+
+```
+string[] numbers = {"zero", "one", "two", "three"}; // more numbers...
+```
+
+Getting the word of 0 is as simple as `string zero = numbers[0];`. `Console.WriteLine(numbers[0]);` would print `zero` to the console.
+
+#### Null and NullReferenceException
+
+An array must be initialized before it can be used. What happens if you try to use an uninitialized array? You get an error- specifically- `NullReferenceException`. An uninitialized array has a default value of `null`. `null` is the default value for objects (about them in future lessons), but for now, that just means that interacting with such a value (other than simply passing around) will result in an error. 
 
 ### Expanding and Shrinking
 
-### Slicing
+Array size is immutable. However, it is a normal use case to want to add a new element to it. Adding a new element to an array is a problem of a few steps:
+
+1. Create a new array, slightly bigger than the first one.
+2. Copy all element from the old array to a new array.
+3. Add the new element in the end
+
+For example:
+
+We have 3 heights:
+
+```cs
+float[] heights = {157.11f, 180.09f, 199.50f};
+```
+
+In order to add the 4th one, we would need to:
+
+1. Create a new array with size bigger by 1
+
+```
+float[] heightsMore = new float[heights.Lenght+1];
+```
+
+Please note that using `heights.Length` we managed to get the length of an array.
+
+2. Copy elements from the old array to the new one:
+
+```
+Array.Copy(heights, heightsMore, heights.Length);
+```
+
+`Array.Copy` takes a source array as the first argument and copies the elements to the destination array (second argument). How many elements get copied is determined by the first argument. In this case, we copy all element from `heights` to `heightsMore`.
+
+3. Now we can add the new height `200f`:
+
+```cs
+heightsMore[heightsMore .Length - 1] = 200f;
+```
+
+In short:
+
+```cs
+static float[] Expand(float[] old, float newElement)
+{
+    float[] expanded= new float[old.Lenght+1];
+    Array.Copy(old, expanded, old.Length);
+    expanded[expanded.Length - 1] = 200f;
+    
+    return expanded;
+}
+```
 
 ### Foreach
 
-A foreach loop is used when we want to go through all elements inside a collection. A collection is something which can hold many values of the same type.
+A foreach loop is used when we want to go through all elements inside an array. It looks like this:
+
+```cs
+foreach(var element in elements)
+{
+    // Do something with element.
+}
+```
+
+For example, let's print every `height` in `heights[]`:
+
+```cs
+foreach(var height in heights)
+{
+    Console.WriteLine(height);
+}
+```
+
+This prints:
+
+```
+157.11 
+180.09
+199.50
+200
+```
 
 ___
 
