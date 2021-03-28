@@ -773,7 +773,7 @@ static string ToUpToThousand(int number, string ofWhat = "")
         word = $"{teens[hundreds]} hundred";
     }
 
-    if (left == 0) return $"{teens[0]} {ofWhat}".Trim();
+    if (left == 0) return $"{word} {ofWhat}".Trim();
 
     var isTeen = left < 20;
     if (isTeen)
