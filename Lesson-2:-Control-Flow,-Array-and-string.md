@@ -332,7 +332,7 @@ static void PrintBatmanSong()
             batmanRepeat = 1;
         }
 
-        PrintVerse(nanaRepeat, batmanRepeat);
+        PrintVerse(nanaRepeatStart - verse, batmanRepeat);
     }
 }
 ```
