@@ -542,6 +542,7 @@ string[] numbers = {"zero", "one", "two", "three"}; // more numbers...
 ```
 
 Getting the word of 0 is as simple as `string zero = numbers[0];`. `Console.WriteLine(numbers[0]);` would print `zero` to the console.
+This approach can be used in our prime number program.
 
 #### Null and NullReferenceException
 
@@ -656,7 +657,7 @@ Let's say we have two string: `string one = "abc"` and `string two = "aBc"`. If 
 In order to check if a string is empty or null, you might be tempted to `text == null || text.Length == 0`, but there is a much better way.
 Instead, you can and should: `string.IsNullOrEmpty(text)`, which does exactly the same, yet in a more readable way.
 
-### Concatinating a Long string Dynamically
+### Concatenating a Long string Dynamically
 
 You already know that adding two strings will produce a single concatinated string. However, if you have multiple strings which you want to add together, simply "+ing" them is not efficient. There is a class for that called `StringBuilder`. It works like this:
 
@@ -696,7 +697,17 @@ var numbersText = string.Join(" ", numbers);
 Console.WriteLine(numbersText);
 ```
 
-This prints: `1 2 3 4 5 6 7 8 9 10` to the console.
+This prints: `1 2 3 4 5 6 7 8 9 10` to the console.]
+
+### Padding
+
+Padding is an operation of adding empty spaces at the start or end of a given text. However, the spaces will only be added if the text is smaller than the padding amount. Let's say we have a `string word = "abc";`
+
+Calling `word.PadLeft(5)` will return `"  abc"`.
+Calling `word.PadRight(5)` will return `"abc  "`.
+Calling `word.PadLeft(2`) will leave the string as-is.
+
+Please note that in all cases, "result" is a new string returned from the padding method.
 
 ___
 
