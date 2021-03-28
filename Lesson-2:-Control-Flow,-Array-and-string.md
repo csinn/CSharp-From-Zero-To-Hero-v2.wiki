@@ -300,7 +300,26 @@ static bool IsPrime(int number)
 }
 ```
 
-### Foreach
+#### Print all primes up to n
+
+To get closer to the solution of the initial problem, all we have to do now is to add our function in another loop:
+
+```cs
+static void PrintPrimes(int n)
+{
+    for(int number = 1; number < n; number++)
+    {
+        if(IsPrime(number))
+        {
+            Console.WriteLine(number);
+        }
+    }
+}
+```
+
+If we call `PrintPrimes(17)` this prints all prime numbers up to 17. However, it prints numeric values and we need words.
+
+For now, we will pause for a moment to talk about other kinds of loops and then we will come back to the original problem.
 
 ### While
 
@@ -317,6 +336,10 @@ ___
 ### Expanding and Shrinking
 
 ### Slicing
+
+### Foreach
+
+A foreach loop is used when we want to go through all elements inside a collection. A collection is something which can hold many values of the same type.
 
 ___
 
