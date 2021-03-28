@@ -834,3 +834,12 @@ Create a method for each operation:
 
 ## Did you understand the topic?
 
+- Why do we need an if statement?
+- When would you use a switch over an if statement?
+- How does `break` differ from `continue` and `return`?
+- When would you pick a while loop over a for loop?
+- Why do we need an array?
+- What happens when we try to access an uninitialized array?
+- How to remove trailing spaces from a string?
+- How to "cut" a string?
+- How to print array contents?
