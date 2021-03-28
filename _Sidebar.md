@@ -4,6 +4,12 @@
     <br>
     <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/C%23-Keywords-and-User-Input">Lesson 1: C# Keywords and User Input</a>
     <br>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Lesson-2:-Control-Flow,-Array-and-string">Lesson 2: Control Flow, Array and string</a>
+    <br>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Lesson-3:-Files,-error-handling-and-debugging">Lesson 3: Files, error handling and debugging</a>
+    <br>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Lesson-4:-Frontend-using-WinForms">Lesson 4: Frontend using WinForms</a>
+    <br>
 </details>
 <details>
     <summary>Webservices, databases and Git</summary>
