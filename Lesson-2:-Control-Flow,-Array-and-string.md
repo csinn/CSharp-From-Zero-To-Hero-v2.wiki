@@ -13,14 +13,14 @@ static void Run()
     Console.WriteLine("three");
     Console.WriteLine("five ");
     Console.WriteLine("seven");
-    Console.WriteLine("eleve");
-    Console.WriteLine("thirt");
-    Console.WriteLine("seven");
+    Console.WriteLine("leven");
+    Console.WriteLine("rteen");
+    Console.WriteLine("enteen");
     // repeat n times
 }
 ```
 
-What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers), but only the first 5 characters (if there are less than 5 characters, it adds padding on the right). We could be more specific- it also starts at 1 and the same pattern is repeated a given number of times n. What we did could be defined as an algorithm:
+What does this code do? It might not be obvious at first, but it prints [prime numbers](https://www.khanacademy.org/math/pre-algebra/pre-algebra-factors-multiples/pre-algebra-prime-numbers/v/prime-numbers), but only the last 5 characters (if there are less than 5 characters, it adds padding on the right). We could be more specific- it also starts at 1 and the same pattern is repeated a given number of times n. What we did could be defined as an algorithm:
 
 ```
 1. start at number = 1
@@ -712,7 +712,7 @@ Please note that in all cases, "result" is a new string returned from the paddin
 ### Cutting
 
 In order to cut a string you can use a `Substring` method. It takes two arguments: where to start the cut and how many characters should be cut.
-For example, if we have a `string greet = "Hello world!";`, `greet.Substring(0, 5);` will return `"Hello"`, `greet.Substring(5, greet.Length-5)` will return " World!".
+For example, if we have a `string greet = "Hello world!";`, `greet.Substring(0, 5);` will return `"Hello"`, `greet.Substring(5, greet.Length-5)` will return `" World!"`.
 
 ## Primes Problem- Wrapping Up
 
