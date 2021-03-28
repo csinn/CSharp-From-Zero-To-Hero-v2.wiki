@@ -194,7 +194,6 @@ for(int index = 1; index < timesToRepeat; index++)
 The loop starts at `1` and stops at `4` (because when index is 5, `5 < timesToRepeat = false` - so the loop stops). And on every iteration it prints the index:
 
 ```
-0
 1
 2
 3
