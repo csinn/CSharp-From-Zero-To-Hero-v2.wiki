@@ -709,6 +709,19 @@ Calling `word.PadLeft(2`) will leave the string as-is.
 
 Please note that in all cases, "result" is a new string returned from the padding method.
 
+### Cutting
+
+In order to cut a string you can use a `Substring` method. It takes two arguments: where to start the cut and how many characters should be cut.
+For example, if we have a `string greet = "Hello world!";`, `greet.Substring(0, 5);` will return `"Hello"`, `greet.Substring(5, greet.Length-5)` will return " World!".
+
+## Primes Problem- Wrapping Up
+
+The final code of the primes problem will look like this:
+
+```cs
+
+```
+
 ___
 
 ## Homework
