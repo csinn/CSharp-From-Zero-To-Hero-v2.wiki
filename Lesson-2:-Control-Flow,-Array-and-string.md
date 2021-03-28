@@ -204,11 +204,11 @@ The loop starts at `1` and stops at `4` (because when index is 5, `5 < timesToRe
 Therefore, what happens in a loop can be summarized as:
 Start at some index
 REPEAT:
-    1) Can a loop continue?
-        - True - continue
-        - False - stop
-    2) Execute loop body
-    3) Increment loop index
+    1) Can a loop continue?  
+        - True - continue  
+        - False - stop  
+    2) Execute loop body  
+    3) Increment loop index  
 
 ### Foreach
 
