@@ -25,14 +25,14 @@ What does this code do? It might not be obvious at first, but it prints [prime n
 ```
 1. start at number = 1
 2. does number divide from any other number?
-----true - do nothing
-----false - print
---------1. take the first 5 characters
---------2. pad right by 5(spaces until string size totals to at least 5 characters)
+    true - do nothing
+    false - print
+        1. take the first 5 characters
+        2. pad right by 5(spaces until string size totals to at least 5 characters)
 3. add +1 to number
 4. is number >= n
-----true - end
-----false - go back to 2.    
+    true - end
+    false - go back to 2.    
 ```
 
 Without control flow, implementing such code is impossible. Let's make it possible!
@@ -54,7 +54,7 @@ We get logical expression when we compare something: `>`, `<`, `==`, `>=`, `<=`,
 
 For example:
 
-```
+```cs
 int age = 12;
 if(age > 18)
 {
@@ -104,7 +104,7 @@ Logical expressions support algebra, just like normal numbers. But the algebra o
 
 For example:
 
-```
+```cs
 int age = 21;
 bool hasACar = true;
 bool isUnderaged = age <= 18;
@@ -220,7 +220,7 @@ Basically `na` is repeating 8 times, followed by `Batman!`, then 7 times followe
 
 We will use a for loop to repeat the same code 4 times. Then we will use another for loop to repeat `na` a given number of times. We will even have a for loop for repeating `Batman!`. And we will have an if statement to check if the song is ending so that we can repeat `Batman!` 3 times (instead of 1). We will start from a function to print word to a console a given number of times:
 
-```
+```cs
 static void Repeat(string word, int times)
 {
     for(int i = 0; i < times; i++)
@@ -232,7 +232,7 @@ static void Repeat(string word, int times)
 
 Then we will will create function to repeat `na` and `Batman` a given number of times:
 
-```
+```cs
 static void PrintVerse(int naRepeatTimes, int batmanRepeatTimes)
 {
     Repeat("na", naRepeatTimes);
@@ -323,7 +323,115 @@ For now, we will pause for a moment to talk about other kinds of loops and then 
 
 ### While
 
+A while loop requires a lot of manual care. There is only a stop condition and a repeat block. The syntax looks like this:
+
+```cs
+while(condition)
+{
+  // repeat block of code
+}
+```
+
+For example:
+
+```cs
+while(true)
+{
+    Console.WriteLine("Hello");
+}
+```
+
+This code prints `Hello` to the console. How many times? Infinite amount! `while(true)` loop should be avoided because we risk never-ending our program.
+
+Let's take the most simple for loop:
+
+```cs
+for(int i = 0; i < 5; i++)
+{
+    Console.WriteLine(1);
+}
+```
+
+This print numbers `0` through `4`. A while loop equivalent would be:
+
+```cs
+int i = 0;
+while(i < 5)
+{
+  Console.WriteLine(i);
+  i++;
+}
+```
+
+The important bit in a while loop is that you have to make a change yourself, a change which will eventually result in the loop ending- otherwise you risk never stopping your program.
+
 ### Do...while
+
+Do while is like a while loop, but with 1 spice. It will always execute at least once.
+For example:
+
+```cs
+int i = 0;
+do
+{
+  Console.WriteLine(i);
+  i++;
+} while(i < 0)
+```
+
+This code will print `0` to the console. A while loop equivalent would not print anything. This kind of loop is pretty rare and is not so preferred, because there are way fewer conditions when we always want to execute the first loop iteration.
+
+### Skipping a single loop iteration
+
+What is the best way to just to jump to the next loop iteration? We could always write an if statement for the whole body of a loop and then do nothing in the else so that it just moves on. For example, let's print all numbers from 1 to 100, except 56 or prime numbers.
+
+We could do this:
+
+```cs
+for(int number = 0; number < 100; number++)
+{
+    if(number != 56 && !IsPrime(number))
+    {
+        Console.WriteLine(number);
+    }
+}
+```
+
+But the readability is a bit difficult. It would be harder if there were more conditions or if the body of an if was bigger. We can reduce nesting to some degree by skipping invalid loop iteration. This can be done using the `continue` keyword:
+
+```cs
+for(int number = 0; number < 100; number++)
+{
+    if(number == 56) continue;
+    if(IsPrime(number) continue;
+    
+    Console.WriteLine(number);
+}
+```
+
+I personally prefer putting continue in the same line as the if, because to me that reads better, but some people put it within a one-line scope. Use continue when you have multiple if statements and you just want to skip a loop interaction if some validation fails.
+
+### Breaking from a loop
+
+Sometimes, we might need to just stop the loop altogether. We already know one way to do it- using the `return` keyword. However, if we have a loop within a loop, a `return` will break all the loops. If we want to break from a single loop, we should use a `break` keyword. Remember the nasty `while(true)` loop awhile back? Let's use do the same "print numbers 0 through 4" loop using `while(true)` and a `break`.
+
+```cs
+int number = 0;
+while(true)
+{
+    if(number == 5) break;
+
+    Console.WriteLine(number);
+    number++;
+} 
+```
+
+### Which Loop to Choose When?
+
+- `for`- when loop index is used in an algorithm.
+- `while`- when loop end condition does not depend on a single number.
+- `do while`- same as while, but when you want a loop to execute at least once.
+- [foreach](#Foreach) - when you want to do the same thing with all elements within a collection. About that later in this lesson.
 
 ### Switch
 
