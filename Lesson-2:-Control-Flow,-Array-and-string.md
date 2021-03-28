@@ -82,9 +82,14 @@ If statements can be chained multiple times. This is done through an `else if(lo
 ```cs
 int age = 12;
 bool isAdult = age > 18;
+bool hasBike = false;
 if(isAdult)
 {
     Console.WriteLine("Driving");
+}
+else if(hasBike)
+{
+    Console.WriteLine("Biking");
 }
 else
 {
