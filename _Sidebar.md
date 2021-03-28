@@ -8,7 +8,7 @@
     <br>
     <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Lesson-3:-Files,-error-handling-and-debugging">Lesson 3: Files, error handling and debugging</a>
     <br>
-    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Lesson-4:-Frontend-using-WinForms">Lesson 4: Frontend using WinForms</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Frontend-using-WinForms">Lesson 4: Frontend using WinForms</a>
     <br>
 </details>
 <details>
