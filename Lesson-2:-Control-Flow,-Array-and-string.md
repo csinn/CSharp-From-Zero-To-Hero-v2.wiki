@@ -1,4 +1,4 @@
-We already know that when a program is executed, it goes line-by-line through all the code you have written. However, sometimes you might want to control the flow of an application to either: skip a few lines, repeat them or exit. Controlling the flow of code will be the focus of our lesson.
+We already know that when a program is executed, it goes line-by-line through all the code you have written. However, sometimes you might want to control the flow of an application to either: skip a few lines, repeat them or exit. These simple operations, with what we already know, enable us to solve most of the problem. Controlling the flow of code will be the focus of our lesson.
 
 Another part of the lesson will be about an array or how to store many things in a single variable and basic string operations.
 
