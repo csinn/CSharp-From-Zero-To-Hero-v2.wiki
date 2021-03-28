@@ -56,7 +56,7 @@ For example:
 
 ```cs
 int age = 12;
-if(age > 18)
+if(age >= 18)
 {
     Console.WriteLine("Driving");
 }
@@ -68,20 +68,20 @@ Let's update our example:
 
 ```cs
 int age = 12;
-bool isAdult = age > 18;
+bool isAdult = age >= 18;
 if(isAdult)
 {
     Console.WriteLine("Driving");
 }
 ```
 
-This code does the exact same thing but reads a little bit better. Through code, we explained what does `age > 18` logically mean- it means whether a person `isAdult`. The code then reads easily, almost like natural English.
+This code does the exact same thing but reads a little bit better. Through code, we explained what does `age >= 18` logically means whether a person `isAdult`. The code then reads easily, almost like natural English.
 
 If statements can be chained multiple times. This is done through an `else if(logical expression)` and `else` statements. For example:
 
 ```cs
 int age = 12;
-bool isAdult = age > 18;
+bool isAdult = age >= 18;
 bool hasBike = false;
 if(isAdult)
 {
@@ -112,7 +112,7 @@ For example:
 ```cs
 int age = 21;
 bool hasACar = true;
-bool isUnderaged = age <= 18;
+bool isUnderaged = age < 18;
 bool hasMoney = true;
 if(!isUnderaged  && hasACar)
 {
@@ -124,7 +124,7 @@ else
 }
 ```
 
-This prints `Driving` to the console, because the requirement for that is being NOT being underaged and having a car. In other words `!false && true = true && true = true`.
+This prints `Driving` to the console, because the requirement for that is being NOT being underaged and having a car. In other words `!false && true` -> `true && true` -> `true`.
 
 Let's take another example: 
 
@@ -141,7 +141,7 @@ if(haveFood || enoughMoneyToBuyFood)
 }
 ```
 
-This code will print `Eating` to the console because `false || true = true`.
+This code will print `Eating` to the console because `false || true` -> `true`.
 
 Here is the full chart of boolean operations:
 
@@ -208,7 +208,7 @@ static string GetWord(int number)
 }
 ```
 
-The code above does exactly the same as the if-else version, however it reads much better. The `number` in `switch(number)` specifies where the value of a case comes from. `case value` if the same as `if(number == value)`. Another `case` is the same as `else if` and `default` is equivalent to `else`.
+The code above does exactly the same as the if-else version, however, it reads much better. The `number` in `switch(number)` specifies where the value of a case comes from. `case value` if the same as `if(number == value)`. Another `case` is the same as `else if` and `default` is equivalent to `else`.
 
 There is one pitfall of switch cases. In case you do something, rather than return a value, you will also need to break. A break is like a stop of further checks within the switch statement. Without it, each case would be re-checked, which makes no sense, because the variable can have a single value.
 
@@ -248,7 +248,7 @@ for(int index = 0; index < timesToRepeat; index++)
 }
 ```
 
-This for loop starts at `0` (`int index = 0;`). Every iteration, it changes its value by `1` (`index++`) and due to an  increment of each iteration is `1`, it will repeat itself `timesToRepeat` times (`index < timesToReapeat`).
+This for loop starts at `0` (`int index = 0;`). Every iteration, changes its value by `1` (`index++`) and due to an  increment of each iteration is `1`, it will repeat itself `timesToRepeat` times (`index < timesToReapeat`).
 
 For example:
 
@@ -298,7 +298,7 @@ static void Repeat(string word, int times)
 }
 ```
 
-Then we will will create function to repeat `na` and `Batman` a given number of times:
+Then we will create a function to repeat `na` and `Batman` a given number of times:
 
 ```cs
 static void PrintVerse(int naRepeatTimes, int batmanRepeatTimes)
@@ -431,7 +431,7 @@ while(i < 5)
 }
 ```
 
-The important bit in a while loop is that you have to make a change yourself, a change which will eventually result in the loop ending- otherwise you risk never stopping your program.
+The important bit in a while loop is that you have to make a change yourself, a change which will eventually result in the loop end- otherwise you risk never stopping your program.
 
 ### Do...while
 
@@ -447,7 +447,7 @@ do
 } while(i < 0)
 ```
 
-This code will print `0` to the console. A while loop equivalent would not print anything. This kind of loop is pretty rare and is not so preferred, because there are way fewer conditions when we always want to execute the first loop iteration.
+This code will print `0` to the console. A while loop equivalent would not print anything. This kind of loop is pretty rare and is not so preferred because there are way fewer conditions when we always want to execute the first loop iteration.
 
 ### Skipping a single loop iteration
 
@@ -496,7 +496,7 @@ while(true)
 
 ### Which Loop to Choose When?
 
-- `for`- when loop index is used in an algorithm.
+- `for`- when a loop index is used in an algorithm.
 - `while`- when loop end condition does not depend on a single number.
 - `do while`- same as while, but when you want a loop to execute at least once.
 - `foreach`- when you want to do the same thing with all elements within a collection. About that [later in this lesson](#Foreach).
@@ -504,11 +504,11 @@ ___
 
 ## Array
 
-An array is a basic type to hold many elements of the same type within the same variable. For example, if a single height is of type `float` and is in a variable `float height = 157.11;`, then 3 heights: 157.11, 180.09, 199.50 could be stored in heights array. Array is declared using `[]`. For example `float[] heights`. But how could we use the array to store the 3 heights?  
+An array is a basic type to hold many elements of the same type within the same variable. For example, if a single height is of type `float` and is in a variable `float height = 157.11;`, then 3 heights: 157.11, 180.09, 199.50 could be stored in `heights` array. An array is declared using `[]`. For example `float[] heights`. But how could we use the array to store the 3 heights?  
 
 ### Initializing an Array
 
-Array has a fixed size. In order to make use of an array, we must first initialize it by giving it an initial size.
+An array has a fixed size. In order to make use of an array, we must first initialize it by giving it an initial size.
 
 ```cs
 float[] heights = new float[3];
@@ -554,7 +554,7 @@ Array size is immutable. However, it is a normal use case to want to add a new e
 
 1. Create a new array, slightly bigger than the first one.
 2. Copy all element from the old array to a new array.
-3. Add the new element in the end
+3. Add the new element at the end
 
 For example:
 
@@ -659,7 +659,7 @@ Instead, you can and should: `string.IsNullOrEmpty(text)`, which does exactly th
 
 ### Concatenating a Long string Dynamically
 
-You already know that adding two strings will produce a single concatinated string. However, if you have multiple strings which you want to add together, simply "+ing" them is not efficient. There is a class for that called `StringBuilder`. It works like this:
+You already know that adding two strings will produce a single concatenated string. However, if you have multiple strings which you want to add together, simply "+ing" them is not efficient. There is a class for that called `StringBuilder`. It works like this:
 
 First create a new `StringBuilder`: `var sb = new StringBuilder()`. 
 Then, for every line you want to append, call `AppendLine()` or `Append`.
@@ -684,7 +684,7 @@ This prints `12345678910`.
 
 Have you ever wondered what happens if you try to print an array to a console? Tough luck, it won't print the actual contents of an array, but rather its type. It's not difficult to extract the contents of an array as a string. We can use `string.Join` for that purpose.
 
-`string.Join` takes 2 arguments: delimiter and an array of element. The output is elements separated by a delimiter. For example, let's say we have an array:
+`string.Join` takes 2 arguments: delimiter and an array. The output is elements separated by a delimiter. For example, let's say we have an array:
 
 ```cs
 var numbers = {1,2,3,4,5,6,7,8,9,10};
@@ -711,7 +711,7 @@ Please note that in all cases, "result" is a new string returned from the paddin
 
 ### Removing Padding
 
-A more usual case is when a string has random spaces at the start or in the end. To "clean" the string of such random spaces we can use `Trim`. For example, " abc    ".Trim() will produce `"abc"`.
+A more usual case is when a string has random spaces at the start or in the end. To "clean" the string of such random spaces, we can use `Trim`. For example, " abc    ".Trim() will produce `"abc"`.
 
 ### Cutting
 
