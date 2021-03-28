@@ -165,6 +165,70 @@ In most programming languages, this can be achieved with a `modulo operator`- `%
 
 We are very close to solving the key to our algorithm, determining whether a number is prime or not.
 
+### Switch
+
+Let's talk about a `switch` statement. It is very similar to many `if-else` statements. The problem at the start requires us to convert the numeric number value to a word. We can make use of an `if-else`:
+
+```
+static string GetWord(int number)
+{
+    if(number == 0)
+    {
+        return "zero";
+    }
+    else if(number == 1)
+    {
+        return "one";
+    }
+    // more numbers, up to 100
+    else
+    {
+        return "unrecognized";
+    }
+}
+``` 
+
+If we call `GetWord(1)` it returns `"one"`.
+
+Let's refactor this code to use a `switch`:
+
+```cs
+static string GetWord(int number)
+{
+    switch(number)
+    {
+        case 1:
+            return "zero";
+        case 2:
+            return "two";
+        // more numbers up to 100
+        default:
+            return "unrecognized";
+    }
+}
+```
+
+The code above does exactly the same as the if-else version, however it reads much better. The `number` in `switch(number)` specifies where the value of a case comes from. `case value` if the same as `if(number == value)`. Another `case` is the same as `else if` and `default` is equivalent to `else`.
+
+There is one pitfall of switch cases. In case you do something, rather than return a value, you will also need to break. A break is like a stop of further checks within the switch statement. Without it, each case would be re-checked, which makes no sense, because the variable can have a single value.
+
+Last thing to mention, a switch statement, in this case, can be simplified. If we just want to return a value based on another value, we can:
+
+```cs
+static string GetWord(int number)
+{
+    return number switch
+    {
+        1 => "one",
+        2 => "two",
+        // more numbers up to 100
+        _ => "unrecognized"
+    };
+}
+```
+
+Here `=>` is used to pair up case with a return value, `_` is used for a default scenario, when neither of cases has been fulfilled.
+
 ### For
 
 A loop is something that is repeated multiple times. In programming, when we want to repeat the same block of code we will normally be using a kind of loop. The most common and basic kind of loop is a `for` loop.
@@ -436,9 +500,6 @@ while(true)
 - `while`- when loop end condition does not depend on a single number.
 - `do while`- same as while, but when you want a loop to execute at least once.
 - `foreach`- when you want to do the same thing with all elements within a collection. About that [later in this lesson](#Foreach).
-
-### Switch
-
 ___
 
 ## Array
