@@ -201,9 +201,9 @@ The loop starts at `1` and stops at `4` (because when index is 5, `5 < timesToRe
 4
 ```
 
-Therefore, what happens in a loop can be summarized as:
-Start at some index
-REPEAT:
+Therefore, what happens in a loop can be summarized as:  
+Start at some index  
+REPEAT:  
     1) Can a loop continue?  
         - True - continue  
         - False - stop  
