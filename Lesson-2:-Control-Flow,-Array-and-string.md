@@ -431,7 +431,7 @@ while(true)
 - `for`- when loop index is used in an algorithm.
 - `while`- when loop end condition does not depend on a single number.
 - `do while`- same as while, but when you want a loop to execute at least once.
-- [foreach](#Foreach) - when you want to do the same thing with all elements within a collection. About that later in this lesson.
+- `foreach`- when you want to do the same thing with all elements within a collection. About that [later in this lesson](#Foreach).
 
 ### Switch
 
