@@ -6,7 +6,7 @@
     <br>
     <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Control-Flow,-Array-and-string">Lesson 2: Control Flow, Array and string</a>
     <br>
-    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Lesson-3:-Files,-error-handling-and-debugging">Lesson 3: Files, error handling and debugging</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Files,-error-handling-and-debugging">Lesson 3: Files, error handling and debugging</a>
     <br>
     <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Frontend-using-WinForms">Lesson 4: Frontend using WinForms</a>
     <br>
