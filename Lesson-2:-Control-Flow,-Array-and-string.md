@@ -169,7 +169,7 @@ We are very close to solving the key to our algorithm, determining whether a num
 
 Let's talk about a `switch` statement. It is very similar to many `if-else` statements. The problem at the start requires us to convert the numeric number value to a word. We can make use of an `if-else`:
 
-```
+```cs
 static string GetWord(int number)
 {
     if(number == 0)
