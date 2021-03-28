@@ -346,6 +346,8 @@ nananananana! Batman!
 nanananana! Batman! Batman! Batman!
 ```
 
+![batman](./images/month1/Batman.jpg)
+
 #### Is a number prime?
 
 The ability to write a loop and understand logical statements is all that we really need to start implementing many if not every algorithm.
