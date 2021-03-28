@@ -601,6 +601,17 @@ static float[] Expand(float[] old, float newElement)
 }
 ```
 
+### Don't Go Out Of Bound
+
+What happens if you have an empty array and try to get its first element? Will it return the default value? No, it will throw an error `IndexOutOfBoundsException`. For example:
+
+```cs
+var numbers = new int[0];
+var first = numbers[0]; // error
+```
+
+Try to form a healthy habit, from the early days, to verify the bounds of an array before getting a value.
+
 ### Foreach
 
 A foreach loop is used when we want to go through all elements inside an array. It looks like this:
