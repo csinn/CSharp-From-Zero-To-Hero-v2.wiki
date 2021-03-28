@@ -32,6 +32,10 @@ However, `10 ml` is fine by itself.
 
 Given recipes with `ml` and `l` units, you should be able to convert them back to cooking units.
 
+### Is recipe valid?
+
+A recipe might miss an amount. For example "Pour 5 spoons of sugar and tablespoons". Here tablespoons are missing the amount. For scenarios like this, we should not try to guess the amount was and should not allow to even start working with such a recipe.
+
 ### Chaos fixing
 
 Some recipes are inconsistent in the way they define cooking units (after all, we're all people and not machines, right?).
