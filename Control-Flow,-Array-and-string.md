@@ -1,6 +1,6 @@
-We already know that when a program is executed, it goes line-by-line through all the code you have written. However, sometimes you might want to control the flow of an application to either: skip a few lines, repeat them or exit. These simple operations, with what we already know, enable us to solve most of the problem. Controlling the flow of code will be the focus of our lesson.
+We already know that when a program is executed, it goes line-by-line through all the code you have written. However, there are times you might want to control the flow of an application to either: skip a few lines, repeat them or exit. These simple operations, combined with what we already know, enable us to solve most of our problem. Controlling the flow of code will be the focus of our lesson.
 
-Another part of the lesson will be about an array or how to store many things in a single variable and basic string operations.
+In addition, in this lesson we will be discussing arrays (how to store many things in a single variable) and basic string operations.
 
 ## Control Flow
 
@@ -28,7 +28,7 @@ What does this code do? It might not be obvious at first, but it prints [prime n
     true - do nothing
     false - print
         1. take the first 5 characters
-        2. pad right by 5(spaces until string size totals to at least 5 characters)
+        2. pad right by 5 (add spaces until string size totals to at least 5 characters)
 3. add +1 to number
 4. is number >= n
     true - end
@@ -48,9 +48,9 @@ if(logical expression)
 }
 ```
 
-`Logical expression` is an expression that evaluates to `true` or `false`. A result of such an expression is of `bool` type.
+`Logical expression` is an expression that evaluates to `true` or `false`.  The result of such an expression is of `bool` type.
 
-We get logical expression when we compare something: `>`, `<`, `==`, `>=`, `<=`, `!=`. Please don't confuse `=` and `==`. `=` - is assignment operator, `==` is equality (comparison) operator. One sets the value, the other checks if the values are euqal.
+We get a logical expression when we compare something: `>`, `<`, `==`, `>=`, `<=`, `!=`. Please don't confuse `=` and `==`. `=` - is the assignment operator, `==` is the equality (comparison) operator. One sets the value, the other checks if the values are equal.
 
 For example:
 
@@ -75,9 +75,9 @@ if(isAdult)
 }
 ```
 
-This code does the exact same thing but reads a little bit better. Through code, we explained what does `age >= 18` logically means whether a person `isAdult`. The code then reads easily, almost like natural English.
+This code does the exact same thing but reads a little bit better. Through code, we explained that `age >= 18` logically means whether a person `isAdult`. The code then reads easily, almost like natural English.
 
-If statements can be chained multiple times. This is done through an `else if(logical expression)` and `else` statements. For example:
+`if` statements can be chained multiple times. This is done through an `else if(logical expression)` and `else` statements. For example:
 
 ```cs
 int age = 12;
@@ -103,8 +103,8 @@ Logical expressions support algebra, just like normal numbers. But the algebra o
 
 ```
 !- invert
-&& - and
-|| - or/either
+&& - logical and (only true if both the left and right are true)
+|| - logical or (either) (true if either the left or the right are true)
 ```
 
 For example:
@@ -124,7 +124,7 @@ else
 }
 ```
 
-This prints `Driving` to the console, because the requirement for that is being NOT being underaged and having a car. In other words `!false && true` -> `true && true` -> `true`.
+This prints `Driving` to the console, because the requirement for that is NOT being underaged and having a car. In other words `!false && true` -> `true && true` -> `true`.
 
 Let's take another example: 
 
@@ -208,11 +208,11 @@ static string GetWord(int number)
 }
 ```
 
-The code above does exactly the same as the if-else version, however, it reads much better. The `number` in `switch(number)` specifies where the value of a case comes from. `case value` if the same as `if(number == value)`. Another `case` is the same as `else if` and `default` is equivalent to `else`.
+The code above does exactly the same as the if-else version.  However, it reads much better. The `number` in `switch(number)` specifies where the value of a case comes from. `case value` is the same as `if(number == value)`. Another `case` is the same as `else if` and `default` is equivalent to `else`.
 
-There is one pitfall of switch cases. In case you do something, rather than return a value, you will also need to break. A break is like a stop of further checks within the switch statement. Without it, each case would be re-checked, which makes no sense, because the variable can have a single value.
+There is one pitfall of switch cases. If you do not return a value in your case block you will also need to `break`. A `break` is like a stop of further checks within the switch statement. Without it, each case would be re-checked, which makes no sense here, because the variable can have a single value.
 
-Last thing to mention, a switch statement, in this case, can be simplified. If we just want to return a value based on another value, we can:
+Last thing to mention, a switch statement, in this situation, can be simplified. If we just want to return a value based on another value, we can:
 
 ```cs
 static string GetWord(int number)
@@ -227,11 +227,11 @@ static string GetWord(int number)
 }
 ```
 
-Here `=>` is used to pair up case with a return value, `_` is used for a default scenario, when neither of cases has been fulfilled.
+Here `=>` is used to pair up case with a return value, `_` is used for a default scenario, when no other case matches.
 
 ### For
 
-A loop is something that is repeated multiple times. In programming, when we want to repeat the same block of code we will normally be using a kind of loop. The most common and basic kind of loop is a `for` loop.
+A loop is something that is repeated multiple times. In programming, when we want to repeat the same block of code we will normally be using some kind of loop. The most common and basic kind of loop is a `for` loop.
 
 Every loop has 2 parts:
 ```
@@ -239,7 +239,7 @@ Every loop has 2 parts:
 2. Code to be repeated
 ```
 
-For loop adds 2 more parts: the start and the change. A basic for loop looks like this:
+A `for` loop adds 2 more parts: the "start" and the "change". A basic for loop looks like this:
 
 ```cs
 for(int index = 0; index < timesToRepeat; index++)
@@ -248,7 +248,7 @@ for(int index = 0; index < timesToRepeat; index++)
 }
 ```
 
-This for loop starts at `0` (`int index = 0;`). Every iteration, changes its value by `1` (`index++`) and due to an  increment of each iteration is `1`, it will repeat itself `timesToRepeat` times (`index < timesToReapeat`).
+This for loop starts at `0` (`int index = 0;`). Every iteration, changes its value by `1` (`index++`) and since it is incrementing each iteration by `1`, it will repeat itself `timesToRepeat` times (`index < timesToReapeat`).
 
 For example:
 
@@ -260,7 +260,7 @@ for(int index = 1; index < timesToRepeat; index++)
 }
 ``` 
 
-The loop starts at `1` and stops at `4` (because when index is 5, `5 < timesToRepeat = false` - so the loop stops). And on every iteration it prints the index:
+The loop starts at `1` and stops at `4` (because when index is 5, `5 < timesToRepeat == false` - so the loop stops). And on every iteration it prints the index:
 
 ```
 1
@@ -269,7 +269,7 @@ The loop starts at `1` and stops at `4` (because when index is 5, `5 < timesToRe
 4
 ```
 
-Therefore, what happens in a loop can be summarized as:  
+Therefore, what happens in our `for` loop can be summarized as:  
 ```
 Start at some index  
 REPEAT:  
@@ -351,7 +351,7 @@ nanananana! Batman! Batman! Batman!
 #### Is a number prime?
 
 The ability to write a loop and understand logical statements is all that we really need to start implementing many if not every algorithm.
-In our scenario, in order to find if a number is prime, we will need to loop through the number itself. If the number divides from its part- it is not a prime. Also, a number cannot divide without a fraction from a number bigger than its half. Also, all number divide from 1, so we can skip that too. With that said, we write a function to determine whether a number is prime or not:
+In our scenario, in order to find out if a number is prime, we will need to loop through the number itself. If the number divides from its part- it is not a prime. Also, a number cannot divide without a fraction from a number bigger than its half. Also, all numbers divide from 1, so we can skip that too. With that said, we write a function to determine whether a number is prime or not:
 
 ```cs
 static bool IsPrime(int number)
@@ -411,7 +411,7 @@ while(true)
 }
 ```
 
-This code prints `Hello` to the console. How many times? Infinite amount! `while(true)` loop should be avoided because we risk never-ending our program.
+This code prints `Hello` to the console. How many times? An infinite amount! `while(true)` loop should be avoided because we risk never-ending our program.
 
 Let's take the most simple for loop:
 
@@ -453,7 +453,7 @@ This code will print `0` to the console. A while loop equivalent would not print
 
 ### Skipping a single loop iteration
 
-What is the best way to just to jump to the next loop iteration? We could always write an if statement for the whole body of a loop and then do nothing in the else so that it just moves on. For example, let's print all numbers from 1 to 100, except 56 or prime numbers.
+What is the best way to just jump to the next loop iteration? We could always write an if statement for the whole body of a loop and then do nothing in the else so that it just moves on. For example, let's print all numbers from 1 to 100, except 56 or prime numbers.
 
 We could do this:
 
@@ -571,7 +571,7 @@ In order to add the 4th one, we would need to:
 1. Create a new array with size bigger by 1
 
 ```
-float[] heightsMore = new float[heights.Lenght+1];
+float[] heightsMore = new float[heights.Length+1];
 ```
 
 Please note that using `heights.Length` we managed to get the length of an array.
@@ -595,7 +595,7 @@ In short:
 ```cs
 static float[] Expand(float[] old, float newElement)
 {
-    float[] expanded= new float[old.Lenght+1];
+    float[] expanded= new float[old.Length+1];
     Array.Copy(old, expanded, old.Length);
     expanded[expanded.Length - 1] = 200f;
     
@@ -672,7 +672,7 @@ Instead, you can and should: `string.IsNullOrEmpty(text)`, which does exactly th
 
 ### Concatenating a Long string Dynamically
 
-You already know that adding two strings will produce a single concatenated string. However, if you have multiple strings which you want to add together, simply "+ing" them is not efficient. There is a class for that called `StringBuilder`. It works like this:
+You already know that adding two strings will produce a single concatenated string. However, if you have multiple strings which you want to add together, simply "+"ing them is not efficient. There is a class for that called `StringBuilder`. It works like this:
 
 First create a new `StringBuilder`: `var sb = new StringBuilder()`. 
 Then, for every line you want to append, call `AppendLine()` or `Append`.
@@ -714,11 +714,11 @@ This prints: `1 2 3 4 5 6 7 8 9 10` to the console.
 
 ### Spliting
 
-The opposite (splitting text into words) is also possible using `Split` method. Split is a string method, therefore it only needs 1 argument, delimiter to split on. For example, if we have `string text = "My name is Almantas";`, then by doing this: `text.Split(" ")` I will have the output same as this: `string[] words = {"My", "name", "is", "Almantas"`;
+The opposite (splitting text into words) is also possible using the `Split` method. Split is a string method, therefore it only needs 1 argument, the delimiter to split on. For example, if we have `string text = "My name is Almantas";`, then by doing this: `text.Split(" ")` I will have the same output as this: `string[] words = {"My", "name", "is", "Almantas"};`
 
 ### Replace
 
-Sometimes we might want to remove some character or a block of text or replace it with something else. This can be done using the `Replace` method. For example: `string greet = "Hello world";`, after `greet = greet.Replace("Hello", "Goodbye")`; becomes `"Goodbye world"`.
+Sometimes we might want to remove some character or a block of text and replace it with something else. This can be done using the `Replace` method. For example: `string greet = "Hello world";` and then `greet = greet.Replace("Hello", "Goodbye")`; becomes `"Goodbye world"`.
 
 ### Padding
 
@@ -726,13 +726,13 @@ Padding is an operation of adding empty spaces at the start or end of a given te
 
 Calling `word.PadLeft(5)` will return `"  abc"`.
 Calling `word.PadRight(5)` will return `"abc  "`.
-Calling `word.PadLeft(2`) will leave the string as-is.
+Calling `word.PadLeft(2)` will leave the string as-is.
 
 Please note that in all cases, "result" is a new string returned from the padding method.
 
 ### Removing Padding
 
-A more usual case is when a string has random spaces at the start or in the end. To "clean" the string of such random spaces, we can use `Trim`. For example, " abc    ".Trim() will produce `"abc"`.
+A more usual case is when a string has random spaces at the start or in the end. To "clean" the string of such random spaces, we can use `Trim` method. For example, `" abc    ".Trim()` will produce `"abc"`.
 
 ### Cutting
 
@@ -748,6 +748,7 @@ static string TakeLast5Characters(string word)
 {
     var formatted = word.PadRight(5);
     return formatted.Substring(word.Length - 5, 5);
+}
 ```
 
 ### Number to Word
@@ -824,7 +825,7 @@ static string ToUpToThousand(int number, string ofWhat = "")
 
 The code above is definitely not optimal, but that is the v1 of the solution.
 
-### Wrapping all Together
+### Wrapping it all Together
 
 ```cs
 static void PrintPrimes(int n)
