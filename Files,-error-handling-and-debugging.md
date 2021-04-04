@@ -1,14 +1,14 @@
 ## File
 
-### Single File
+### Reading & Writing
 
-### Reading File Content
-
-### Path
+#### Path
 
 #### Verbatim String
 
 ### Directory
+
+### File Extension
 
 ### Stream
 
@@ -21,16 +21,6 @@
 #### The Problem - No Garbage Collection
 
 #### The Solution - Manual Cleanup - Dispose
-
-## Errors and How to Handle Them
-
-### Exception
-
-#### Raising Error
-
-#### Handling
-
-#### Must Execute
 
 ## Debugging
 
@@ -59,3 +49,13 @@
 #### Basic
 
 #### Intermediate Window
+
+## Errors and How to Handle Them
+
+### Exception
+
+#### Raising Error
+
+#### Handling
+
+#### Must Execute
