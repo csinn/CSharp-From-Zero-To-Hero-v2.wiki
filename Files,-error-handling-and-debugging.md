@@ -18,9 +18,9 @@
 
 ### Unmanaged Resources
 
-### The Problem - No Garbage Collection
+#### The Problem - No Garbage Collection
 
-### The Solution - Manual Cleanup - Dispose
+#### The Solution - Manual Cleanup - Dispose
 
 ## Errors and How to Handle Them
 
