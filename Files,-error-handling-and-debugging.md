@@ -1,14 +1,22 @@
 ## File
 
+A file is a computer resource to store data. It can contain any kind of, be in mixed formats. However, to make sense out of a file, we usually don't mix different formats within the same file.  
+
+### File Extension
+
+A file extension is how most filenames end: `.exe`, `.txt`, etc... However, an extension is just a part of a file name and it doesn't change what a file has or how it gets processed. All the extension does- it hints to the system that a file should be opened with some other program or treated in a specific way. We can completely mess up the file extensions, but that will not impact files processing. For example, I can store a text in `.png` or an image in `.txt` file and I will still be able to open each given I use the right software.
+
+A file extension is just a part of a file name.
+
+### Directory
+
+A directory is a kind of file that contains other files. 
+
 ### Reading & Writing
 
 #### Path
 
 #### Verbatim String
-
-### Directory
-
-### File Extension
 
 ### Stream
 
