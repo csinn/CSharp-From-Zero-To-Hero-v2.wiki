@@ -248,6 +248,18 @@ finally
 
 Code in this case can be an error or a success- but `Done` will be printed regardless because `finally` block will always execute.
 
+#### Fail early
+
+Should you handle all errors? Maybe it's better to silently ignore them? Don't be affraid of errors in your application- they signal that something went wrong and if you don't know how to handle it- don't. Allow your application to call for help instead of sweeping all the problems under a rug.
+
+Don't be this guy:
+
+![toxic-waste](./images/month1/toxic-waste.jpg)
+
+#### How Often Should You Throw?
+
+If you can validate against some bad scenario and avoid throwing an exception- do so. Try statement is not expensive performance-wise, but you should not base your logic on error. `Keep exceptions to exceptional situations and not general business logic`.
+
 ## Debugging
 
 Debugging is an act of inspecting an ongoing program state as you go through it line-by-line.
@@ -415,5 +427,23 @@ Users.txt file should be at the same directory as the application start .exe.
 
 - Don't use `File` class static methods.
 
+## Extra Challenge- Puzzle
+
+[v1 bootcamp debugging puzzle](https://github.com/csinn/CSharp-From-Zero-To-Hero/tree/Chapter1/Homework%2F6)
+
 ## Did You Understand the Topic?
 
+- What is an exception?
+- How to create custom exceptions?
+- What is the difference between a file, `Stream` and `byte[]`?
+- What is a file?
+- What specifics should a string, which stores file path variable have?
+- How to read/write to a file in the most simple way possible?
+- What are unmanaged resources?
+- What to do with unamanged resources after we no longer need them?
+- What is a stacktrace?
+- What is a call stack?
+- What is an intermediate window?
+- What is a difference between autos, locals and watch windows?
+- Is it possible to go to a previous line when debugging?
+- Why do we need debugging?
