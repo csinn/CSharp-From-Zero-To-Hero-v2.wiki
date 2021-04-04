@@ -44,6 +44,10 @@ A directory is a kind of file that contains other files.
 
 #### Go Back
 
+Almost like going back in time, you can go back to the previous executed line of code. You will not revert the state, but you will be able to execute the code once again, from before.
+
+![Time Magician](./images/month1/Time-Magician.png)
+
 #### Get Out
 
 ### Inspect the State
