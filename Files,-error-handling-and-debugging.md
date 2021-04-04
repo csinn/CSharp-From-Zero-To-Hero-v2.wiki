@@ -35,7 +35,7 @@ Let me tell you a secret: the Invisible Man hides in the `month1/images` folder:
 
 However, even if you go to that folder, you might miss him (he is that well hidden!). The actual reason is that our file is a hidden file. If you are in Windows 10, you can unhide hidden files using the menu item -> View -> "Hidden Items" (make sure it's checked). While you're there, also make sure "File name extensions" are checked as well. You should see file extensions AND the `invisible-man.jpg` :)
 
-![revealed](./images/month1/reavelaed.png)
+![revealed](./images/month1/reaveled.png)
 
 ![Invisible-Man](./images/month1/invisible-man.jpg)
 
