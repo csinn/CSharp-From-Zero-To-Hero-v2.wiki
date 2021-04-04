@@ -148,18 +148,6 @@ As a rule of thumb, if a type has a method `Dispose`, it is near always intended
 
 ___
 
-## Debugging
-
-Debugging is an act of inspecting an ongoing program state as you go through it line-by-line.
-
-### Put a Breakpoint
-
-Debugging by itself will just run a program. If you want for it to pause, you will need to place a **breakpoint**- it tells the program to stop at that line. You can place one by clicking at the left edge of the code editor. That will make a red dot appear next to a line number.
-
-![breakpoint](./images/month1/breakpoint.png)
-
-___
-
 ## Errors and How to Handle Them
 
 ### Exception
@@ -196,34 +184,106 @@ Encoding lesson from boot camp v1:
 
 [What Is Byte - Computerphille](https://youtu.be/ixJCo0cyAuA)  
 
+## Debugging
+
+Debugging is an act of inspecting an ongoing program state as you go through it line-by-line.
+
+### Put a Breakpoint
+
+Debugging by itself will just run a program. If you want for it to pause, you will need to place a **breakpoint**- when debugging it tells the program to stop at that line. You can place one by clicking at the left edge of the code editor. That will make a red dot appear next to a line number.
+
+![breakpoint](./images/month1/breakpoint.png)
+
 ### Start Debugging
+
+We have a breakpoint- that means we can test how debugging works! Either hit `F5` or run application button (as long as debug mode is selected):
+
+![start-debug](./images/month1/Start-Debug.png)
+
+Your IDE window will slightly change. On the right side, you will see a "Diagnostic Tools" window. Pay no attention to it for now- outside the scope of this lesson. However what you should focus on is the bottom part.
+
+What do we see at the bottom part? We see 3 essential tabs that appear only in debug mode: `Autos`, `Locals` and `Watch`.
+
+### Autos
+
+`Autos Window` - shows variables around the breakpoint. Consider the code below:
+
+```cs
+{
+    // ...
+    var other = "";
+    var ingredients = "something";
+    var standardised = StandardiseRecipe(ingredients);
+    Console.WriteLine(standardised);
+}
+```
+
+Is a breakpoint is placed at `Console.WriteLine` part, then autos will show 2 variables: `standardised` and `ingredients`. It will show the variable name, value and type. It will **not** show `other`, because it is not next to the breakpoint (it's 2 lines of code apart). 
+
+It's worth mentioning that you can actually change the value of a variable in autos by simply double clicking on it:
+
+![autos](./images/month1/autos.png)
+
+### Locals
+
+`Locals window`- shows what the name suggests- local variables of a function. 
+
+![locals](./images/month1/locals.png)
+
+Again, you can do the same thing- like changing the variable values as the program is paused (under a breakpoint).
+
+### Watch
+
+`Watch window`- the most powerful window of the 3- it allows you to choose what you want to inspect. You will start with an empty watch, but you can add more variables as you go.
+
+But wait, there is more! You can even write custom expressions to evaluate code for you and keep it in the watch.
+
+![watch](./images/month1/watch.png)
+
+### Intermediate Window
+
+Lastly there is one more window- `Intermediate Window`. It  allows you to execute any code against a pause application, without the need of restarting it or writing that code temporary, executing, then deleting. Intermediate window is often replaced by just a watch, but it makes sense to us it over a watch when you just want to execute code rather than getting some value.
+
+Here you can see how we wrote "Hello" to a new file. Instead of a "Hello" we can pick any local variable and it would word the same way.
+
+![intermediate](./images/month1/intermediate.png)
 
 ### Navigate Code
 
+Now that we know how to inspect and modify the state of a running program, it's time to learn how to navigate through running code.
+
+#### Onto Next Breakpoint
+
+Pressing `F5` (or hitting the play/continue button) will move your code to the next breakpoint.
+
 #### Move Forward
+
+Pressing `F10` or `Step Over` button, will move to the next line of code at the same function.
 
 #### Move Deeper
 
+Pressing `F11` or `Step Into` button, will either move to the next line of code at the same function or, if it calls any other function, goes inside the the first line of that function.
+
 #### Go Back
 
-Almost like going back in time, you can go back to the previous executed line of code. You will not revert the state, but you will be able to execute the code once again, from before.
+Almost like going back in time, you can go back to the previous executed line of code. You will not revert the state, but you will be able to execute the code once again, from before. All you have to do is to hold the curson at current line of code under execution and then drag it over the next line you want it to execute.
+
+You could use it to jump over a few lines of code or go back.
+
+![back-in-time.gif](./images/month1/back-in-time.gif)
 
 ![Time Magician](./images/month1/Time-Magician.png)
 
 #### Get Out
 
-### Inspect the State
+All of those buttons can be seen here:
 
-#### Locals
+![debugging-menu](./images/month1/debugging-menu.png)
 
-#### Watch
-
-### Change the State
-
-#### Basic
-
-#### Intermediate Window
-
+1. continue
+2. step into
+3. step over
+4. step out
 ___
 
 ## Homework
