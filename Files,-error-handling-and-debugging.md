@@ -41,58 +41,124 @@ However, even if you go to that folder, you might miss him (he is that well hidd
 
 ##### Absolute
 
+Back to the problem!
+
 A file could be located by full path- starting from the root of the disc all the way to the place it is at. This kind of path is called `absolute path` (or full).
+
+We can see the exact path from the screenshots of before. All we have to do is to append the file name itself. The absolute (full) path is: `C:\Users\ITWORK\source\repos\CSharp-From-Zero-To-Hero-v2.wiki\images\month1\invisible-man.jpg`.
+
+It's easier to access files through an absolute path, because there is no thinking involved- you just go directly to the needed place. However, when you have install your application to somewhere else, you should consider that a path might be different.
 
 ##### Relative
 
+`Relative path`- is a path which point to a file already starting form some location. What location? The location the program is running at. For example, let's say our program is running at the wiki root (from the screenshot at the start of this paragraph): `C:\Users\ITWORK\source\repos\CSharp-From-Zero-To-Hero-v2.wiki`. Given we are at this location, what do we need to reach our final destination: `C:\Users\ITWORK\source\repos\CSharp-From-Zero-To-Hero-v2.wiki\images\month1\invisible-man.jpg`? We need to go to `images\month1\invisible-man.jpg`- that's the relative path of the `invisible-man.jpg`. Relative path is nothing more than paths concatination, appending it to the current location.
 
+There are more ways than that to access the file relatively. You could also do:
 
+```
+`.\images\month1\invisible-man.jpg`
+```
 
-#### Verbatim String
+`.`- is a current directory symbol. `.\` means that from a current directory we will move someplace else. Note that in this case it was optional: writing `.\images` or just `images` is the same.
+
+Another way of doing the same is writing this:
+
+```
+`..\CSharp-From-Zero-To-Hero-v2.wiki\images\month1\invisible-man.jpg`
+```
+
+`..`- are "go up" symbols. It goes one folder up. In our case, going up means we are outside of the repository, therefore we need to come back to it (`\CSharp-From-Zero-To-Hero-v2.wiki`) and then proceed as usually.
+
+There is one last way of trying to do the same thing- but this time it won't work. If you write `\images\month1\invisible-man.jpg`- you will fail, because writing plain `\` at the start means starting from the root of a disk.
+
+#### Storing Path in a string
+
+Storing path in a string is a bit tricky, because it contains special characters. In C#, if you want to write double quotes in a string- you need to escape them first.
+
+For example, this does not work:
+
+```cs
+var text = ""Hello World"";
+```
+
+However, this does:
+
+```cs
+var text = "\"Hello World\"";
+```
+
+`\` symbol allows you to escape a special character that follows. How do we escape `\` itself? The same way as we escaped double quotes! Therefore, the same relative path stored in a string will look like this:
+
+```cs
+var path = "images\\month1\\invisible-man.jpg";
+```
+
+#### Verbatim string
+
+There is a way to make storing a path more readable. We can make use a verbatin string. It cancels out special characters and it also formats string as-is. We can mark a string a verbatim using `@""`.
+
+For example, the same path can now be rewritten like this:
+
+```cs
+var path = @"images\month1\invisible-man.jpg";
+```
+
+Always use a verbatim string when defining paths.
+
+### Byte
+
+Byte is 8 bits (bit is 0 or 1)- which allows us to store any character as a number. `byte[]` - is the raw expression of data.
 
 ### Stream
 
-#### StreamReader
+Is a class which gives a lot of control on a `byte[]`. `Stream` is not a `byte[]`, but every `Stream` encapsulates exactly 1 `byte[]`. 
+
+`Stream` is made for reading and writing to/from a `byte[]`.
 
 #### StreamWriter
 
+Let's say we have a file: `const string file = @"Lesson\3.txt"`.
+
+Using a stream, we can write a new line like this:
+
+```cs
+StreamWriter writer = new StreamWriter(file, true);
+writer.Write("Hello world!");
+```
+
+#### StreamReader
+
+Reading what we wrote could be done by using a StreamReader:
+
+```cs
+StreamReader reader = new StreamReader(file);
+var contents = reader.ReadToEnd();
+```
+
 ### Unmanaged Resources
 
-#### The Problem - No Garbage Collection
+If you run the `Stream` code above, you will actually get an error: `Unhandled exception. System.IO.IOException: The process cannot access the file`. This happens because the writer was not properly cleaned up and is still open at the time reader is reading it. In other words- one process is locking it and thus the other process cannot proceed.
 
-#### The Solution - Manual Cleanup - Dispose
+In order to solve this problem, we should cleanup after ourselves. Why is the cleanup needed? Not everything is a managed environment and a program cannot possible guess your intentions- whether you will come back or not to the same file or if you want to delete or close a file in a system. Therefore, it just gives you an error hinting that you should be closing a file before using it. Resources which require a manual cleanup are called `unamanged`. We clean them up using `IDisposable.Dispose`.
+
+After a write call this: `writer.Dispose()`,
+After a reader call this: `reader.Dispose()`.
+
+As a rule of thumb, if a type has a method `Dispose`, it is near always intended to be called right after you are done using that type.
+
+___
 
 ## Debugging
 
+Debugging is an act of inspecting an ongoing program state as you go through it line-by-line.
+
 ### Put a Breakpoint
 
-### Start Debugging
+Debugging by itself will just run a program. If you want for it to pause, you will need to place a **breakpoint**- it tells the program to stop at that line. You can place one by clicking at the left edge of the code editor. That will make a red dot appear next to a line number.
 
-### Navigate Code
+![breakpoint](./images/month1/breakpoint.png)
 
-#### Move Forward
-
-#### Move Deeper
-
-#### Go Back
-
-Almost like going back in time, you can go back to the previous executed line of code. You will not revert the state, but you will be able to execute the code once again, from before.
-
-![Time Magician](./images/month1/Time-Magician.png)
-
-#### Get Out
-
-### Inspect the State
-
-#### Locals
-
-#### Watch
-
-### Change the State
-
-#### Basic
-
-#### Intermediate Window
+___
 
 ## Errors and How to Handle Them
 
@@ -129,6 +195,36 @@ Encoding lesson from boot camp v1:
 `Byte` is a fundamental unit of data. This is more a genesis story, rather than a necessity for you to use it. Great to supplement your understanding.
 
 [What Is Byte - Computerphille](https://youtu.be/ixJCo0cyAuA)  
+
+### Start Debugging
+
+### Navigate Code
+
+#### Move Forward
+
+#### Move Deeper
+
+#### Go Back
+
+Almost like going back in time, you can go back to the previous executed line of code. You will not revert the state, but you will be able to execute the code once again, from before.
+
+![Time Magician](./images/month1/Time-Magician.png)
+
+#### Get Out
+
+### Inspect the State
+
+#### Locals
+
+#### Watch
+
+### Change the State
+
+#### Basic
+
+#### Intermediate Window
+
+___
 
 ## Homework
 
