@@ -150,9 +150,15 @@ ___
 
 ## Errors and How to Handle Them
 
+In the previous lesson you have already faced your very first errors: `NullReferenceException`, `IndexOutOfBoundsException`. In this lesson, we will try to handle such errors and even create custom errors of our own!
+
 ### Exception
 
+`Exception` class is a type for errors.
+
 #### Raising Error
+
+You raise an error by doing a combination of 2 things: `throw` and `new YourException`. Throwing an error will record the line from which it was raised (stacktrace)
 
 #### Handling
 
@@ -264,6 +270,10 @@ Pressing `F10` or `Step Over` button, will move to the next line of code at the 
 
 Pressing `F11` or `Step Into` button, will either move to the next line of code at the same function or, if it calls any other function, goes inside the the first line of that function.
 
+#### Get Out
+
+Pressing `Shift+F11` or `Step Out` will move to the next line of code, but outside of the function currently being executed.
+
 #### Go Back
 
 Almost like going back in time, you can go back to the previous executed line of code. You will not revert the state, but you will be able to execute the code once again, from before. All you have to do is to hold the curson at current line of code under execution and then drag it over the next line you want it to execute.
@@ -274,8 +284,6 @@ You could use it to jump over a few lines of code or go back.
 
 ![Time Magician](./images/month1/Time-Magician.png)
 
-#### Get Out
-
 All of those buttons can be seen here:
 
 ![debugging-menu](./images/month1/debugging-menu.png)
@@ -284,6 +292,23 @@ All of those buttons can be seen here:
 2. step into
 3. step over
 4. step out
+
+### Where Are You Now?
+
+When you start adding multiple functions to your program, it might be difficult to navigate where your running code is at. However, it's not as big as an issue as you think- we always keep track of a `Call Stack`. It is a constantly updated history log, which tells what it took to reach the current line where you are. Specifically, which functions led to the place you are at.
+
+For example, we have a program like this:
+
+![Call Stack Situation](./images/month1/call-stack-situation.png)
+
+Breaking is put on `Console.WriteLine("Bar");`. If we run the program, in the `Call Stack` window we will see the following:
+
+![Call Stack](./images/month1/call-stack.png)
+
+In this case, we can see the story of our application. To get to where we are, we went to:
+1) Line 20- inside `Main`
+2) Line 26- inside `FooBar`
+3) Line 36- inside `Bar`
 ___
 
 ## Homework
@@ -301,6 +326,10 @@ Users.txt file should be at the same directory as the application start .exe.
 
 - If there is no `Users.txt` file- the application should not throw "`UsersNotFoundException`.
 - If a `Users.text` file contains duplicate users, throw a `DuplicateUserCredentialsException`.
+
+### Restrictions
+
+- Don't use `File` class static methods.
 
 ## Did You Understand the Topic?
 
