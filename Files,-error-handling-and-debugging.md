@@ -78,9 +78,11 @@ These reads are optional for beginners, but if you are planning to go deep into 
 
 When you start familiarising more with files, text specifically, you will notice that some characters will not be saved properly in files. That's because some characters require a specific encoding. You can read more about it here:  
 
-[Encoding lesson slides from bootcamp v1](https://docs.google.com/presentation/d/1xLch_r4sAV47Eek8fzDh2tY9DMgTVGoMe2Sb6CP_3hk/edit?usp=sharing)  
-[Encoding lesson code example from boot camp v1](https://github.com/csinn/CSharp-From-Zero-To-Hero/blob/Chapter1/Lesson/Encoding/Src/BootCamp.Chapter/Program.cs)  
-[Encoding lesson video](https://youtu.be/SykWr2LAr0s)
+Encoding lesson from boot camp v1:
+
+- [Slides](https://docs.google.com/presentation/d/1xLch_r4sAV47Eek8fzDh2tY9DMgTVGoMe2Sb6CP_3hk/edit?usp=sharing)  
+- [Code examples](https://github.com/csinn/CSharp-From-Zero-To-Hero/blob/Chapter1/Lesson/Encoding/Src/BootCamp.Chapter/Program.cs)  
+- [Video](https://youtu.be/SykWr2LAr0s)  
 
 ### Byte & Binary
 
