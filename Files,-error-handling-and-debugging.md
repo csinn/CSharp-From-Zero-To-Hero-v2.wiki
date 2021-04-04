@@ -162,33 +162,91 @@ You raise an error by doing a combination of 2 things: `throw` and `new YourExce
 
 #### Handling
 
+An unhandled exception will break your application. You can handle an exception using a `try`-`catch` statement.
+
+```cs
+try
+{
+  // code that throws an error
+}
+catch
+{
+    // ignore error
+}
+```
+
+The above code will handle the exception by simply ignoring it. In most cases, we need to know what the error is and handle it accordingly. Therefore, a better version of this would be:
+```cs
+try
+{
+  // code that throws an error
+}
+catch(Exception ex)
+{
+    Console.WriteLine(ex.Message);
+}
+```
+
+This kind of error handling is also not the best, because it also kind of ignores it- it just reports that an error happened. Usually, an error should lead to another handling action and if no action is needed, it's better to let the application crash then let it continue in an invalid state.
+
+Catching `Exception` is sometimes not the best solution, sometimes we might want to handle a specific error, rather than all. Actually, code could have multiple `catch` blocks. For example:
+
+```cs
+try
+{
+  // error
+}
+catch(Exception1 exception)
+{
+
+}
+catch(Exception2 exception)
+{
+
+}
+catch(Exception exception)
+{
+
+}
+```
+
+In this case, we will first handle `Exception1`, then `Exception2` and if neither of them was handled- we will handle a general `Exception`.
+
+#### Custom Exceptions
+
+It would be handy to have our problem space-specific exception which would give details on what went wrong. Just by looking at their name and a few hints we would be having a much easier job of determining what went wrong.
+How do you make your own exceptions?
+You will need to create a new, non-static class which derives from an `Exception`:
+
+```cs
+class MyException : Exception
+{
+    public MyException(string details) : MyException(details)
+    {
+    }
+}
+```
+
 #### Must Execute
 
-#### Tips
+In some cases, ragardless of code succeeding or failing, we might want to do something. For example logging that the function was executed. We can do that by using a `finally` block:
 
-## You Might Also Be Interested In
+```cs
+try
+{
+     // some code
+}
+catch
+{
 
-These reads are optional for beginners, but if you are planning to go deep into programming, it's recommended that you go through it at least once.
+}
+finally
+{
+    Console.WriteLine("Done");
+}
+```
 
-### Encoding
-
-When you start familiarising more with files, text specifically, you will notice that some characters will not be saved properly in files. That's because some characters require a specific encoding. You can read more about it here:  
-
-Encoding lesson from boot camp v1:
-
-- [Slides](https://docs.google.com/presentation/d/1xLch_r4sAV47Eek8fzDh2tY9DMgTVGoMe2Sb6CP_3hk/edit?usp=sharing)  
-- [Code examples](https://github.com/csinn/CSharp-From-Zero-To-Hero/blob/Chapter1/Lesson/Encoding/Src/BootCamp.Chapter/Program.cs)  
-- [Video](https://youtu.be/SykWr2LAr0s)  
-
-### Byte & Binary
-
-`Binary` is unlikely to be used as-is when you program in C#. But it is quite fundamental knowledge that will supplement your understanding of programming.
-
-[What Is Binary - Computerphille](https://youtu.be/thrx3SBEpL8)
-
-`Byte` is a fundamental unit of data. This is more a genesis story, rather than a necessity for you to use it. Great to supplement your understanding.
-
-[What Is Byte - Computerphille](https://youtu.be/ixJCo0cyAuA)  
+Code in this case can be an error or a success- but `Done` will be printed regardless because `finally` block will always execute.
 
 ## Debugging
 
@@ -309,6 +367,32 @@ In this case, we can see the story of our application. To get to where we are, w
 1) Line 20- inside `Main`
 2) Line 26- inside `FooBar`
 3) Line 36- inside `Bar`
+___
+
+## You Might Also Be Interested In
+
+These reads are optional for beginners, but if you are planning to go deep into programming, it's recommended that you go through it at least once.
+
+### Encoding
+
+When you start familiarising more with files, text specifically, you will notice that some characters will not be saved properly in files. That's because some characters require a specific encoding. You can read more about it here:  
+
+Encoding lesson from boot camp v1:
+
+- [Slides](https://docs.google.com/presentation/d/1xLch_r4sAV47Eek8fzDh2tY9DMgTVGoMe2Sb6CP_3hk/edit?usp=sharing)  
+- [Code examples](https://github.com/csinn/CSharp-From-Zero-To-Hero/blob/Chapter1/Lesson/Encoding/Src/BootCamp.Chapter/Program.cs)  
+- [Video](https://youtu.be/SykWr2LAr0s)  
+
+### Byte & Binary
+
+`Binary` is unlikely to be used as-is when you program in C#. But it is quite fundamental knowledge that will supplement your understanding of programming.
+
+[What Is Binary - Computerphille](https://youtu.be/thrx3SBEpL8)
+
+`Byte` is a fundamental unit of data. This is more a genesis story, rather than a necessity for you to use it. Great to supplement your understanding.
+
+[What Is Byte - Computerphille](https://youtu.be/ixJCo0cyAuA)  
+
 ___
 
 ## Homework
