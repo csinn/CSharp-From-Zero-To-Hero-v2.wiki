@@ -146,6 +146,17 @@ After a reader call this: `reader.Dispose()`.
 
 As a rule of thumb, if a type has a method `Dispose`, it is near always intended to be called right after you are done using that type.
 
+There is a shorter way of cleaning up unmanaged resources (or rather a safer way). Where possible, prefer to do the following:
+
+```cs
+using(var unamnagedResource = new UnamangedResource())
+{
+    // user unmanaged resource
+}
+```
+
+Using block will dispose of the resource automatically after it leaves the using scope.
+
 ___
 
 ## Errors and How to Handle Them
