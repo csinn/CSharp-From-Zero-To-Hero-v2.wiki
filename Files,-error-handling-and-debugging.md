@@ -299,7 +299,7 @@ When you start adding multiple functions to your program, it might be difficult 
 
 For example, we have a program like this:
 
-![Call Stack Situation](./images/month1/call-stack-situation.png)
+![Call Stack Situation](./images/month1/Call-Stack-Situation.png)
 
 Breaking is put on `Console.WriteLine("Bar");`. If we run the program, in the `Call Stack` window we will see the following:
 
