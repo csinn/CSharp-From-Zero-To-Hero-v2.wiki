@@ -854,6 +854,10 @@ Create a method for each operation:
 - Remove element at a given index of an array
 - Login: takes username and password. If they match a hidden username and password- a message "Logged in!" is printed. Username capitalization does not matter, password capitalization must match.
 
+### Restrictions
+
+- Don't use `Array.Sort()`
+
 ## Did you understand the topic?
 
 - Why do we need an if statement?
