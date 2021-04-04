@@ -1,6 +1,6 @@
 ## File
 
-A file is a computer resource to store data. It can contain any kind of, be in mixed formats. However, to make sense out of a file, we usually don't mix different formats within the same file.  
+A file is a computer resource to store data. It can contain any kind of information, be in mixed formats. However, to make sense out of a file, we usually don't mix different formats within the same file.  
 
 ### File Extension
 
@@ -10,11 +10,43 @@ A file extension is just a part of a file name.
 
 ### Directory
 
-A directory is a kind of file that contains other files. 
+A directory is a kind of file that contains other files. There are many cases when even files with extensions are actually directories (for example .docx, .zip...). The only key difference between a directory and a file is that a directory can contain other files (or directories).
 
 ### Reading & Writing
 
+There are multiple ways how you can work with files in C#. However, the most simple one is through `File` class.
+
+- `File.ReadAllText(path)`- reads contents of a file at a given `path` (as a string).
+- `File.WriteAllText(path, text)`- writes `text` to a file at a given `path`.
+
+There are variations of how a file could be written or read: you can read lines (string[]), raw bytes (byte[]), etc... However, for most simple cases, `ReadAllText` and `WriteAllText` (or ..`AllLines`) will be enough.
+
 #### Path
+
+A path is where the file is located. Let's try to local a hidden file called "Invisible Man" in our wiki. We are here:
+
+![wiki root](./images/month1/wiki-root.png)
+
+##### Hidden Files
+
+Let me tell you a secret: the Invisible Man hides in the `month1/images` folder:
+
+![images](./images/month1/images.png)
+
+However, even if you go to that folder, you might miss him (he is that well hidden!). The actual reason is that our file is a hidden file. If you are in Windows 10, you can unhide hidden files using the menu item -> View -> "Hidden Items" (make sure it's checked). While you're there, also make sure "File name extensions" are checked as well. You should see file extensions AND the `invisible-man.jpg` :)
+
+![revealed](./images/month1/reavelaed.png)
+
+![Invisible-Man](./images/month1/invisible-man.jpg)
+
+##### Absolute
+
+A file could be located by full path- starting from the root of the disc all the way to the place it is at. This kind of path is called `absolute path` (or full).
+
+##### Relative
+
+
+
 
 #### Verbatim String
 
