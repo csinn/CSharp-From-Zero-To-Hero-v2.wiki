@@ -70,6 +70,27 @@ A directory is a kind of file that contains other files.
 
 #### Tips
 
+## You Might Also Be Interested In
+
+These reads are optional for beginners, but if you are planning to go deep into programming, it's recommended that you go through it at least once.
+
+### Encoding
+
+When you start familiarising more with files, text specifically, you will notice that some characters will not be saved properly in files. That's because some characters require a specific encoding. You can read more about it here:  
+
+[Encoding lesson slides from bootcamp v1](https://docs.google.com/presentation/d/1xLch_r4sAV47Eek8fzDh2tY9DMgTVGoMe2Sb6CP_3hk/edit?usp=sharing)  
+[Encoding lesson code example from boot camp v1](https://github.com/csinn/CSharp-From-Zero-To-Hero/blob/Chapter1/Lesson/Encoding/Src/BootCamp.Chapter/Program.cs)
+
+### Byte & Binary
+
+`Binary` is unlikely to be used as-is when you program in C#. But it is quite fundamental knowledge that will supplement your understanding of programming.
+
+[What Is Binary - Computerphille](https://youtu.be/thrx3SBEpL8)
+
+`Byte` is a fundamental unit of data. This is more a genesis story, rather than a necessity for you to use it. Great to supplement your understanding.
+
+[What Is Byte - Computerphille](https://youtu.be/ixJCo0cyAuA)  
+
 ## Homework
 
 You have a file called `Users.txt`. It contains usernames and passwords.
