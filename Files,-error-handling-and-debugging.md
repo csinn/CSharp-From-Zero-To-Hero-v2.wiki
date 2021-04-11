@@ -1,6 +1,6 @@
 ## File
 
-A file is a computer resource to store data. It can contain any kind of information, be in mixed formats. However, to make sense out of a file, we usually don't mix different formats within the same file.  
+A file is a computer resource to store data. It can contain any kind of information and in any kind of format. However, to make sense out of a file, we usually don't mix different formats within the same file.  
 
 ### File Extension
 
@@ -14,16 +14,16 @@ A directory is a kind of file that contains other files. There are many cases wh
 
 ### Reading & Writing
 
-There are multiple ways how you can work with files in C#. However, the most simple one is through `File` class.
+There are multiple ways to work with files in C#. However, the most simple one is through the `File` class.
 
 - `File.ReadAllText(path)`- reads contents of a file at a given `path` (as a string).
 - `File.WriteAllText(path, text)`- writes `text` to a file at a given `path`.
 
-There are variations of how a file could be written or read: you can read lines (string[]), raw bytes (byte[]), etc... However, for most simple cases, `ReadAllText` and `WriteAllText` (or ..`AllLines`) will be enough.
+There are various ways a file can be written or read: you can read lines (string[]), raw bytes (byte[]), etc... However, for most simple cases, `ReadAllText` and `WriteAllText` (or ..`AllLines`) will be enough.
 
 #### Path
 
-A path is where the file is located. Let's try to local a hidden file called "Invisible Man" in our wiki. We are here:
+A path is where the file is located. Let's try to locate a hidden file called "Invisible Man" in our wiki. We are here:
 
 ![wiki root](./images/month1/wiki-root.png)
 
@@ -43,15 +43,15 @@ However, even if you go to that folder, you might miss him (he is that well hidd
 
 Back to the problem!
 
-A file could be located by full path- starting from the root of the disc all the way to the place it is at. This kind of path is called `absolute path` (or full).
+A file could be located by full path- starting from the root of the disk all the way to the place it is at. This kind of path is called an `absolute path` (or full path).
 
 We can see the exact path from the screenshots of before. All we have to do is to append the file name itself. The absolute (full) path is: `C:\Users\ITWORK\source\repos\CSharp-From-Zero-To-Hero-v2.wiki\images\month1\invisible-man.jpg`.
 
-It's easier to access files through an absolute path, because there is no thinking involved- you just go directly to the needed place. However, when you have install your application to somewhere else, you should consider that a path might be different.
+It's easier to access files through an absolute path because there is no thinking involved- you just go directly to the needed place. However, when you have to install your application to somewhere else, you should consider that a path might be different.
 
 ##### Relative
 
-`Relative path`- is a path which point to a file already starting form some location. What location? The location the program is running at. For example, let's say our program is running at the wiki root (from the screenshot at the start of this paragraph): `C:\Users\ITWORK\source\repos\CSharp-From-Zero-To-Hero-v2.wiki`. Given we are at this location, what do we need to reach our final destination: `C:\Users\ITWORK\source\repos\CSharp-From-Zero-To-Hero-v2.wiki\images\month1\invisible-man.jpg`? We need to go to `images\month1\invisible-man.jpg`- that's the relative path of the `invisible-man.jpg`. Relative path is nothing more than paths concatination, appending it to the current location.
+`Relative path`- is a path which points to a file already starting from some location. What location? The location the program is running at. For example, let's say our program is running at the wiki root (from the screenshot at the start of this paragraph): `C:\Users\ITWORK\source\repos\CSharp-From-Zero-To-Hero-v2.wiki`. Given we are at this location, what do we need to reach our final destination: `C:\Users\ITWORK\source\repos\CSharp-From-Zero-To-Hero-v2.wiki\images\month1\invisible-man.jpg`? We need to go to `images\month1\invisible-man.jpg`- that's the relative path of the `invisible-man.jpg`. Relative path is nothing more than paths concatenation, appending it to the current location.
 
 There are more ways than that to access the file relatively. You could also do:
 
@@ -67,7 +67,7 @@ Another way of doing the same is writing this:
 `..\CSharp-From-Zero-To-Hero-v2.wiki\images\month1\invisible-man.jpg`
 ```
 
-`..`- are "go up" symbols. It goes one folder up. In our case, going up means we are outside of the repository, therefore we need to come back to it (`\CSharp-From-Zero-To-Hero-v2.wiki`) and then proceed as usually.
+`..`- are "go up" symbols. It goes one folder up. In our case, going up means we are outside of the repository, therefore we need to come back to it (`\CSharp-From-Zero-To-Hero-v2.wiki`) and then proceed as usual.
 
 There is one last way of trying to do the same thing- but this time it won't work. If you write `\images\month1\invisible-man.jpg`- you will fail, because writing plain `\` at the start means starting from the root of a disk.
 
@@ -95,7 +95,7 @@ var path = "images\\month1\\invisible-man.jpg";
 
 #### Verbatim string
 
-There is a way to make storing a path more readable. We can make use a verbatin string. It cancels out special characters and it also formats string as-is. We can mark a string a verbatim using `@""`.
+There is a way to make storing a path more readable. We can make use a verbatim string. It cancels out special characters and it also formats string as-is. We can mark a string a verbatim using `@""`.
 
 For example, the same path can now be rewritten like this:
 
@@ -111,7 +111,7 @@ Byte is 8 bits (bit is 0 or 1)- which allows us to store any character as a numb
 
 ### Stream
 
-Is a class which gives a lot of control on a `byte[]`. `Stream` is not a `byte[]`, but every `Stream` encapsulates exactly 1 `byte[]`. 
+Is a class which gives a lot of control of a `byte[]`. `Stream` is not a `byte[]`, but every `Stream` encapsulates exactly 1 `byte[]`. 
 
 `Stream` is made for reading and writing to/from a `byte[]`.
 
@@ -139,34 +139,34 @@ var contents = reader.ReadToEnd();
 
 If you run the `Stream` code above, you will actually get an error: `Unhandled exception. System.IO.IOException: The process cannot access the file`. This happens because the writer was not properly cleaned up and is still open at the time reader is reading it. In other words- one process is locking it and thus the other process cannot proceed.
 
-In order to solve this problem, we should cleanup after ourselves. Why is the cleanup needed? Not everything is a managed environment and a program cannot possible guess your intentions- whether you will come back or not to the same file or if you want to delete or close a file in a system. Therefore, it just gives you an error hinting that you should be closing a file before using it. Resources which require a manual cleanup are called `unamanged`. We clean them up using `IDisposable.Dispose`.
+In order to solve this problem, we should cleanup after ourselves. Why is the cleanup needed? Not everything is a managed environment and a program cannot possibly guess your intentions- whether you will come back or not to the same file or if you want to delete or close a file in a system. Therefore, it just gives you an error hinting that you should be closing a file before using it. Resources which require a manual cleanup are called `unmanaged`. We clean them up using a method named `IDisposable.Dispose`.
 
 After a write call this: `writer.Dispose()`,
 After a reader call this: `reader.Dispose()`.
 
-As a rule of thumb, if a type has a method `Dispose`, it is near always intended to be called right after you are done using that type.
+As a rule of thumb, if a type has a method `Dispose`, it is nearly always intended to be called right after you are done using that type.
 
 There is a shorter way of cleaning up unmanaged resources (or rather a safer way). Where possible, prefer to do the following:
 
 ```cs
-using(var unamnagedResource = new UnamangedResource())
+using(var unmanagedResource = new UnmanagedResource())
 {
-    // user unmanaged resource
+    // use unmanaged resource
 }
 ```
 
 Using block will dispose of the resource automatically after it leaves the using scope. It will do so regardless of the code in the using block finishing with an exception. In other words, it is equivalent of:
 
 ```cs
-  UnamangedResource unamnagedResource;
+  UnmanagedResource unmanagedResource;
   try
   {
-    unamangedResource = new UnamangedResource();
+    unmanagedResource = new UnmanagedResource();
     // the using block...
   }
   finally
   {
-    if(unamangedResource != null)
+    if(unmanagedResource != null)
     {
        unmanagedResource.Dispose();
     }
@@ -214,7 +214,7 @@ catch(Exception ex)
 }
 ```
 
-This kind of error handling is also not the best, because it also kind of ignores it- it just reports that an error happened. Usually, an error should lead to another handling action and if no action is needed, it's better to let the application crash then let it continue in an invalid state.
+This kind of error handling is also not the best, because it also kind of ignores it- it just reports that an error happened. Usually, an error should lead to another handling action and, if no action is needed, it's better to let the application crash then let it continue in an invalid state.
 
 Catching `Exception` is sometimes not the best solution, sometimes we might want to handle a specific error, rather than all. Actually, code could have multiple `catch` blocks. For example:
 
@@ -256,7 +256,7 @@ class MyException : Exception
 
 #### Must Execute
 
-In some cases, ragardless of code succeeding or failing, we might want to do something. For example logging that the function was executed. We can do that by using a `finally` block:
+In some cases, regardless of code succeeding or failing, we might want to do something. For example logging that the function was executed. We can do that by using a `finally` block:
 
 ```cs
 try
@@ -273,11 +273,11 @@ finally
 }
 ```
 
-Code in this case can be an error or a success- but `Done` will be printed regardless because `finally` block will always execute.
+Code in this case can be an error or a success- but `Done` will be printed regardless because the `finally` block will always execute.
 
 #### Fail early
 
-Should you handle all errors? Maybe it's better to silently ignore them? Don't be affraid of errors in your application- they signal that something went wrong and if you don't know how to handle it- don't. Allow your application to call for help instead of sweeping all the problems under a rug.
+Should you handle all errors? Maybe it's better to silently ignore them? Don't be afraid of errors in your application- they signal that something went wrong and if you don't know how to handle it- don't. Allow your application to call for help instead of sweeping all the problems under a rug.
 
 Don't be this guy:
 
@@ -293,17 +293,17 @@ Debugging is an act of inspecting an ongoing program state as you go through it 
 
 ### Put a Breakpoint
 
-Debugging by itself will just run a program. If you want for it to pause, you will need to place a **breakpoint**- when debugging it tells the program to stop at that line. You can place one by clicking at the left edge of the code editor. That will make a red dot appear next to a line number.
+Debugging by itself will just run a program. If you want it to pause, you will need to place a **breakpoint**- when debugging it tells the program to stop at that line. You can place one by clicking at the left edge of the code editor. That will make a red dot appear next to a line number.
 
 ![breakpoint](./images/month1/breakpoint.png)
 
 ### Start Debugging
 
-We have a breakpoint- that means we can test how debugging works! Either hit `F5` or run application button (as long as debug mode is selected):
+We have a breakpoint- that means we can test how debugging works! Either hit `F5` or the run application button (as long as debug mode is selected):
 
 ![start-debug](./images/month1/Start-Debug.png)
 
-Your IDE window will slightly change. On the right side, you will see a "Diagnostic Tools" window. Pay no attention to it for now- outside the scope of this lesson. However what you should focus on is the bottom part.
+Your IDE window will change slightly. On the right side, you will see a "Diagnostic Tools" window. Pay no attention to it for now- it is outside the scope of this lesson. However what you should focus on is the bottom part.
 
 What do we see at the bottom part? We see 3 essential tabs that appear only in debug mode: `Autos`, `Locals` and `Watch`.
 
@@ -345,9 +345,9 @@ But wait, there is more! You can even write custom expressions to evaluate code 
 
 ### Intermediate Window
 
-Lastly there is one more window- `Intermediate Window`. It  allows you to execute any code against a pause application, without the need of restarting it or writing that code temporary, executing, then deleting. Intermediate window is often replaced by just a watch, but it makes sense to us it over a watch when you just want to execute code rather than getting some value.
+Lastly there is one more window- `Intermediate Window`. It  allows you to execute any code against a paused application, without the need of restarting it or writing that code temporarily, executing, then deleting. Intermediate window is often replaced by just a watch, but it makes sense to use it over a watch when you just want to execute code rather than getting some value.
 
-Here you can see how we wrote "Hello" to a new file. Instead of a "Hello" we can pick any local variable and it would word the same way.
+Here you can see how we wrote "Hello" to a new file. Instead of a "Hello" we can pick any local variable and it would work the same way.
 
 ![intermediate](./images/month1/intermediate.png)
 
@@ -373,7 +373,7 @@ Pressing `Shift+F11` or `Step Out` will move to the next line of code, but outsi
 
 #### Go Back
 
-Almost like going back in time, you can go back to the previous executed line of code. You will not revert the state, but you will be able to execute the code once again, from before. All you have to do is to hold the curson at current line of code under execution and then drag it over the next line you want it to execute.
+Almost like going back in time, you can go back to the previous executed line of code. You will not revert the state, but you will be able to execute the code once again, from before. All you have to do is to hold the cursor at the current line of code under execution and then drag it over the next line you want it to execute.
 
 You could use it to jump over a few lines of code or go back.
 
@@ -398,7 +398,7 @@ For example, we have a program like this:
 
 ![Call Stack Situation](./images/month1/Call-Stack-Situation.png)
 
-Breaking is put on `Console.WriteLine("Bar");`. If we run the program, in the `Call Stack` window we will see the following:
+A breakpoint is put on `Console.WriteLine("Bar");`. If we run the program, in the `Call Stack` window we will see the following:
 
 ![Call Stack](./images/month1/call-stack.png)
 
@@ -414,7 +414,7 @@ These reads are optional for beginners, but if you are planning to go deep into 
 
 ### Encoding
 
-When you start familiarising more with files, text specifically, you will notice that some characters will not be saved properly in files. That's because some characters require a specific encoding. You can read more about it here:  
+When you start to become more familiar with files, text specifically, you will notice that some characters will not be saved properly in files. That's because some characters require a specific encoding. You can read more about it here:  
 
 Encoding lesson from boot camp v1:
 
@@ -437,7 +437,7 @@ ___
 ## Homework
 
 You have a file called `Users.txt`. It contains usernames and passwords.
-A user open your application and they have 3 options:
+A user opens your application and they have 3 options:
 
 1. Login- enter their username and password, which should match any one line in `Users.txt`. Successful login will result in "Hello!" printed.
 2. Register- enter their username and password, which should append their credentials at the end of the file. In case of a duplicate user- try again.
@@ -467,10 +467,10 @@ Users.txt file should be at the same directory as the application start .exe.
 - What specifics should a string, which stores file path variable have?
 - How to read/write to a file in the most simple way possible?
 - What are unmanaged resources?
-- What to do with unamanged resources after we no longer need them?
+- What to do with unmanaged resources after we no longer need them?
 - What is a stacktrace?
 - What is a call stack?
 - What is an intermediate window?
-- What is a difference between autos, locals and watch windows?
+- What is the difference between autos, locals and watch windows?
 - Is it possible to go to a previous line when debugging?
 - Why do we need debugging?
