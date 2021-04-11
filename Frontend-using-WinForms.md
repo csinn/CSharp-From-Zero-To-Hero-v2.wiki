@@ -127,7 +127,7 @@ A control is a visual element in a form. It is a class which has certain traits 
 
 Is the most basic one- used for editing text. Usually meant just for a single or a few words.
 
-![Empty-Form](./images/month1/Empty-Form.png)
+![TextBox](./images/month1/TextBox.png)
 
 #### RichTexBox
 
