@@ -205,7 +205,7 @@ Open `Form1.cs` file. It will open the WinForms design window. Here, you can dra
 
 In order to modify the properties of, let's say a button, right click it. Let's change the name of our button to: "Convert". It's also a good idea to give a meaningful name to the control itself- instead of `Button1`, let's renamed it to `ConvertButton`.
 
-![Toolbox](.\images\month1\Button-Properties.png)
+![Button-Properties](.\images\month1\Button-Properties.png)
 
 ##### Anchor
 
