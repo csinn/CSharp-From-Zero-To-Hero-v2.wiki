@@ -431,7 +431,7 @@ Users.txt file should be at the same directory as the application start .exe.
 
 ### Errors
 
-- If there is no `Users.txt` file- the application should not throw "`UsersNotFoundException`.
+- If there is no `Users.txt` file- the application should throw "`UsersNotFoundException`.
 - If a `Users.text` file contains duplicate users, throw a `DuplicateUserCredentialsException`.
 
 ### Restrictions
