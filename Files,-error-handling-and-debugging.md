@@ -155,7 +155,23 @@ using(var unamnagedResource = new UnamangedResource())
 }
 ```
 
-Using block will dispose of the resource automatically after it leaves the using scope.
+Using block will dispose of the resource automatically after it leaves the using scope. It will do so regardless of the code in the using block finishing with an exception. In other words, it is equivalent of:
+
+```cs
+  UnamangedResource unamnagedResource;
+  try
+  {
+    unamangedResource = new UnamangedResource();
+    // the using block...
+  }
+  finally
+  {
+    if(unamangedResource != null)
+    {
+       unmanagedResource.Dispose();
+    }
+  }
+```
 
 ___
 
