@@ -110,12 +110,11 @@ Form is a window. For every new window in your applciation you will have to crea
 
 ### Controls
 
-
 #### Tool Box
 
 By default, opening a form should reveal a toolbox, however if it doesn't, go to "View" and select "Toolbox". It will open the Toolbox window which I recommend that you pin. 
 
-![Toolbox](.\images\month1\Toolbox.png)
+![Toolbox](./images/month1/Toolbox.png)
 
 Expand Common Winforms Control because that's what we will be using.
 
@@ -205,7 +204,7 @@ Open `Form1.cs` file. It will open the WinForms design window. Here, you can dra
 
 In order to modify the properties of, let's say a button, right click it. Let's change the name of our button to: "Convert". It's also a good idea to give a meaningful name to the control itself- instead of `Button1`, let's renamed it to `ConvertButton`.
 
-![Button-Properties](.\images\month1\Button-Properties.png)
+![Button-Properties](./images/month1/Button-Properties.png)
 
 ##### Anchor
 
@@ -213,7 +212,7 @@ There are many properties, one of the more interesting ones is an anchor. It def
 
 For example, here we defined a control which will expand with the parent moved to the following directions: up, down, left.
 
-![Anchor](.\images\month1\Anchor.png)
+![Anchor](./images/month1/Anchor.png)
 
 Using it is a must if our form can change in size.
 
