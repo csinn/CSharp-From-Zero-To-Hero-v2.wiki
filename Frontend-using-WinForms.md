@@ -233,6 +233,12 @@ private void HelpButton_Click(object sender, EventArgs e)
 
 And that's really all you need to know for now in order to get started with Winforms! Enjoy!
 
+### Last Words on Winforms
+
+WinForms is considered to be a little bit of a legacy thing. It is windows-only, created over 20 years ago. However, if you are not making big things, if you just want to make a quick application for yourself or the team, if you just want to try a new thing out and get an understand of a frontend is- it is great. Winforms is the most simple way of making applications with some client.
+
+If you want to make on-the-shelf kind-of applications, consider other options like: UWP, WPF, Xamarin Forms, MAUI (all of those are in .NET ecosystem).
+
 ## Howework
 
 Take the recipe app done in [lesson 4]() and finish it implementing what is required in [International Recipe Converter problem](https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/International-Recipe-Converter).
@@ -246,3 +252,4 @@ Take the recipe app done in [lesson 4]() and finish it implementing what is requ
 - What is Winforms?
 - What is an event and how to handle them in Winforms?
 - Why do we need an anchor?
+- Should you avoid WinForms?
