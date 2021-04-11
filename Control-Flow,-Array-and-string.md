@@ -684,14 +684,14 @@ A full example is here:
 var sb = new StringBuilder();
 for(int i = 0; i < 10; i++)
 {
-  sb.Append(i.ToString);
+  sb.Append(i.ToString());
 }
 
 string result = sb.ToString();
 Console.WriteLine(result);
 ```
 
-This prints `12345678910`.
+This prints `123456789`.
 
 ### Array To string
 
