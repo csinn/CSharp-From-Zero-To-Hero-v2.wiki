@@ -15,19 +15,19 @@
     <summary>Webservices, databases and Git</summary>
     <a href="???">Problem 2: Your Online Shopping List</a>
     <br>
-    <a href="???">Lesson 1: RESTful, objects and JSON</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/RESTful,-Objects-and-JSON">Lesson 1: RESTful, objects and JSON</a>
     <br>
-    <a href="???">Lesson 2: Code versioning</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Code-versioning">Lesson 2: Code versioning</a>
     <br>
-    <a href="???">Lesson 3: OOP</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/OOP">Lesson 3: OOP</a>
     <br>
-    <a href="???">Lesson 4: Understanding WebApi & Dependency Injection</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Understanding-WebApi-and-Dependency-Injection">Lesson 4: Understanding WebApi & Dependency Injection</a>
     <br>
-    <a href="???">Lesson 5: TDD</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/TDD">Lesson 5: TDD</a>
     <br>
-    <a href="???">Lesson 6: Database- EF Code First</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Database--EF-Code-First">Lesson 6: Database- EF Code First</a>
     <br>
-    <a href="???">Lesson 7: Database- EF Db First & SQL</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Database--EF-Db-First-and-SQL">Lesson 7: Database- EF Db First & SQL</a>
     <br>
 </details>
 <details>
