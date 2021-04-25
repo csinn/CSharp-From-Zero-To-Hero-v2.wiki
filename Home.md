@@ -12,7 +12,7 @@
     <br>
 </details>
 <details>
-    <summary>RESTful Webservices</summary>
+    <summary>RESTful Web API and More Fundamentals</summary>
     <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Your-Online-Shopping-List">Problem 2: Your Online Shopping List</a>
     <br>
     <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/RESTful,-Objects-and-JSON">Lesson 1: RESTful, objects and JSON</a>
