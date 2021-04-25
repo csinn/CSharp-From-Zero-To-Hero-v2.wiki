@@ -55,11 +55,11 @@ Let's say we have 2 people. One of them is Tom- male, 28 years, id 1. Another on
 `{}`- marks an object  
 `""`- property name or its text(or date) value  
 `[]`- array  
-`:`- property:value delimeter
-`,`- property seperator
-`null`- unknown
+`:`- property:value delimiter  
+`,`- property seperator  
+`null`- unknown  
 
-For example, representing Tom and Juliet in json looks like this:
+For example, representing Tom and Juliet in JSON looks like this:
 
 ```json
 [
@@ -85,11 +85,11 @@ For example, representing Tom and Juliet in json looks like this:
 ]
 ```
 
-JSON does not support comments. If you really need to write one, you can always use an ignored field, for example `"_comment": "this is not very recommended"`.
+JSON does not support comments. If you really need to write one, you can always use an ignored field, for example `"_comment": "This is not very recommended"`.
 
 #### XML
 
-[XML](https://en.wikipedia.org/wiki/XML) - stands for Extensible Markup Language. It's the file format used most widely in request body prior to JSON. It does have way more overhead, because of the way tags are organized and for the fact that it supports more than just having data in it (there is a capability of running actual scripts inside).
+[XML](https://en.wikipedia.org/wiki/XML) - stands for Extensible Markup Language. It's the file format used most widely in a request body prior to JSON. It does have way more overhead, because of the way tags are organized and for the fact that it supports more than just having data in it (there is a capability of running actual scripts inside).
 
 XML is very similar to HTML in that every property has an opening and a closing tag and a value in between. Like this: `<mytag>My value</mytag>`.
 
@@ -202,7 +202,7 @@ Deletes person with Id 3.
 
 ### Headers
 
-[HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers) carry additional information sent with requests. By themselves, headers don't really do anything, however different tools and client libraries use them differently and therefore it's important to stick conventional ways of adding them. Some headers are universal (works with any HTTP verb) other are specific to some response, request or content. Custom HTTP headers can also be sent. Here is [the list of the most common headers](https://www.ionos.com/digitalguide/hosting/technical-matters/http-header/). However, I would like to emphasis on a few.
+[HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers) carry additional information sent with requests. By themselves, headers don't really do anything, however, different tools and client libraries use them differently and therefore it's important to stick to conventional ways of adding them. Some headers are universal (works with any HTTP verb) others are specific to some response, request or content. Custom HTTP headers can also be sent. Here is [the list of the most common headers](https://www.ionos.com/digitalguide/hosting/technical-matters/http-header/). However, I would like to emphasise a few.
 
 #### Accept
 
@@ -281,7 +281,7 @@ Let's create a 2 requests to play around with 2 different APIs.
 
 1. Create a new request and name it "Get sentimental analysis".
 2. Select HTTP Method: `POST`
-3. Copy `https://sentim-api.herokuapp.com/api/v1/` and paste it right next to HTTP verb.
+3. Copy `https://sentim-api.herokuapp.com/api/v1/` and paste it right next to an HTTP verb.
 4. Click on `Body` tab and paste the following:
    
    ```json
@@ -297,12 +297,12 @@ Let's create a 2 requests to play around with 2 different APIs.
 
 #### Example 2: API-Key-Protected Movie Critics API
 
-For this example, you will need an api key requested in https://developer.nytimes.com/my-apps/. API-Key is how many API providers allow random people accessing their API in a controlled way. Through those keys they can identify their callers, charge them or block them (for too many calls).
+For this example, you will need an API key requested in https://developer.nytimes.com/my-apps/. API-Key is how many API providers allow random people to access their API in a controlled way. Through those keys, they can identify their callers, charge them or block them (for too many calls).
 
 1. Create a new request and name it "Get Critics".
 2. Select HTTP Method: `GET`
 3. Copy `https://api.nytimes.com/svc/movies/v2/critics/all.json` and paste it right next to HTTP verb.
-4. Click `Authorization` tab and select `Type` to be `API Key`. Assign the following:
+4. Click an `Authorization` tab and select `Type` to be `API Key`. Assign the following:
    Key: api-key  
    Value: paste your api key  
    Add to: query params (that's what that API's specification requires)
@@ -314,15 +314,15 @@ For this example, you will need an api key requested in https://developer.nytime
 
 ## Object
 
-Before we continue, we should take a step back into the world of C#. We already know that requet body is often of JSON format- a way to structure data as an "object". What is an object?
+Before we continue, we should take a step back into the world of C#. We already know that request body is often of JSON format- a way to structure data as an "object". What is an object?
 
 **Object**- is a holder of logic and data. For requests and responses- we model objects to hold data-only.
 
 What relation does a class have with an object? **Class**- is a blueprint: it defines what an object **has** (data) and what it **can do** (logic). In other words, using classes, we can create new objects.
 
-We will never expose data directly, it will always be done through `{get;set}` methods- properties.
+We will never expose data directly, it will always be done through `{get;set}` methods- properties. A framework also usually does some magic using properties and not fields (no get;set methods), therefore it is not just a nice way of saying what you can do with a field. For example, if you don't make model fields as properties- you won't be read/send the body sent by the server.
 
-For example, creating people based on a data of before will require a `Person` class:
+For example, creating people based on data of before will require a `Person` class:
 
 ```cs
 class Person
@@ -365,17 +365,17 @@ Ohhh... It printed a class name instead of the data which the object has.
 
 C# is not designed to print data of class objects. There are ways how you can achieve that, but for now we will do it manually: `Console.WriteLine($"Name: {juliet.Name}, Age: {juliet.Age}");`
 
-Note: Will will talk a lot more about Object Oriented Programming (OOP), but for now it's enough to understand what is an object, the difference from a class and how are they useful.
+Note: Will will talk a lot more about Object-Oriented Programming (OOP), but for now it's enough to understand what is an object, the difference from a class and how are they useful.
 
 ### Why Bother With Objects When We Have Static?
 
-Objects allow us grouping the related data and logic per short-lived instances. That's quite a difference compared with static- which causes a class to have a global state- "one" object.
+Objects allow us to group the related data and logic per short-lived instances. That's quite a difference compared with static- which causes a class to have a global state- "one" object.
 
-In many cases, there is more than just one big thing and we want keep track of multiple objects simultaniously. There is more than 1 person in the world, more than 1 book, etc...
+In many cases, there is more than just one big thing and we won't keep track of multiple objects simultaneously. There is more than 1 person in the world, more than 1 book, etc...
 
 ## Serialization
 
-Serialization is an act of making conversions from/to and object from/to a stream of bytes (for example a json or xml).
+A serialization is an act of making conversions from/to and object from/to a stream of bytes (for example a JSON or XML).
 
 In .NET, there are multiple ways to achieve it, but 2 ways stick out:
 - Using System.Text.Json - the native way in .NET of doing it
@@ -383,7 +383,7 @@ In .NET, there are multiple ways to achieve it, but 2 ways stick out:
 
 ### Serializing
 
-Takes an objects and converts it to a string (for example json).
+Takes an object and converts it to a string (for example JSON).
 
 #### System.Text.Json
 
@@ -395,7 +395,7 @@ Takes an objects and converts it to a string (for example json).
 
 ### Deserializing
 
-Take a string (for example json) and attempts to convert it back to an object. 
+Take a string (for example JSON) and attempts to convert it back to an object. 
 
 #### System.Text.Json
 
@@ -407,11 +407,11 @@ Take a string (for example json) and attempts to convert it back to an object.
 
 ## ASP.NET Core WebApi
 
-ASP.NET Core is a framework which enables the making all kinds of web applications including websites and webservices. Specifically, WebApi is a template used for making RESTful web services.
+ASP.NET Core is a framework that enables the making of all kinds of web applications including websites and web services. Specifically, WebApi is a template used for making RESTful web services.
 
 ### New WebApi
 
-Create a new project using WebApi template. Call it "ShoppingListApi". Select Api template in the next window.
+Create a new project using the WebApi template. Call it "ShoppingListApi". Select API template in the next window.
 
 ![Times Movie Cirtics](./images/month1/WebApp.png)
 
@@ -419,9 +419,9 @@ A new project will be created. Delete the existing controller and anything `Weat
 
 ### Controller
 
-A controller is what defines endpoints accessible from HTTP requets. It's the in between HTTP and business logic. The purpose of a controller is to take an HTTP request, forward that to a component which can handle it and the return the results back in HTTP response.
+A controller is what defines endpoints accessible from an HTTP request. It's the in-between HTTP and business logic. The purpose of a controller is to take an HTTP request, forward that to a component that can handle it and return the results back in an HTTP response.
 
-Create a new controller. It's just a class which derives from (`:`) a `ControllerBase` and has some attributes on it. Call it `ShoppingListController`.
+Create a new controller. It's just a class that derives from (`:`) a `ControllerBase` and has some attributes on it. Call it `ShoppingListController`.
 
 ```cs
 [ApiController]
@@ -431,7 +431,7 @@ public class ShoppingListController : ControllerBase
 }
 ```
 
-`[ApiController]`- ASP.NET Core identifies this class as such and add API-specific behavior.
+`[ApiController]`- ASP.NET Core identifies this class as such and adds API-specific behaviour.
 
 `[Route("api/[controller]")]`- controller endpoints will start with `api/shoppinglist`.
 
@@ -449,7 +449,7 @@ public IActionResult Create(ShoppingList shoppingList)
 }
 ```
 
-`IActionResult`- is used in order to return any kind of http message. Sometimes, it might be `Ok` with a body, sometimes an empty okay, in other cases a bad request or internal server error. IActionResult gives us flexibility and return different response types, rather than having to be coupled to just one. Therefore, always apply this type over any other specific type. For example, if we were to return a Person when getting one- we would not be able to return a specific error if something went wrong (other than internal server error).
+`IActionResult`- is used in order to return any kind of HTTP message. Sometimes, it might be `Ok` with a body, sometimes an empty okay, in other cases a bad request or internal server error. IActionResult gives us flexibility and returns different response types, rather than having to be coupled to just one. Therefore, always apply this type over any other specific type. For example, if we were to return a Person when getting one- we would not be able to return a specific error if something went wrong (other than internal server error).
 
 `[HttpPost]` will require `POST` as an HTTP verb.
 
@@ -485,9 +485,9 @@ public IActionResult Delete(int shoppingListId)
 
 Use the `Person` and `Pet` classes from before, but this time also add a SpouseId property. Also add a method: `public void Marry(Person other person)` which marries two people (hint- requirement 6 below).
 
-Create endpoint for each operation:
+Create an endpoint for each operation:
 1. Add person
-2. Add pet to an existing person
+2. Add a pet to an existing person
 3. Remove person
 4. Remove pet from an existing person
 5. Update an existing person data
@@ -496,3 +496,23 @@ Create endpoint for each operation:
 If an operation is not possible, return an appropriate HTTP status code. Demonstrate each request and response using Postman.
 
 ## Did you understand the topic?
+
+- What is a RESTful web service?
+- What is a web service and how is that different from REST?
+- What is an HTTP verb?
+- What is the difference between a request body and a request itself?
+- Why do we need HTTP headers?
+- What is wrong if you get a status code:
+   - 405
+   - 415
+   - 404
+   - 500
+   - 401
+   - 403
+- Why is Postman a useful tool?
+- How to turn a class into a controller?
+- How is PUT different from PATCH?
+- How is POST different from PUT?
+- What is a class and what is an object?
+- What is a JSON?
+- What is serialization/deserialization? 
