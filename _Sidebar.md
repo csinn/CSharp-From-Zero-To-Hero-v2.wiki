@@ -15,19 +15,19 @@
     <summary>Webservices, databases and Git</summary>
     <a href="???">Problem 2: Your Online Shopping List</a>
     <br>
-    <a href="???">RESTful, objects and JSON</a>
+    <a href="???">Lesson 1: RESTful, objects and JSON</a>
     <br>
-    <a href="???">Code versioning</a>
+    <a href="???">Lesson 2: Code versioning</a>
     <br>
-    <a href="???">OOP</a>
+    <a href="???">Lesson 3: OOP</a>
     <br>
-    <a href="???">Understanding WebApi & Dependency Injection</a>
+    <a href="???">Lesson 4: Understanding WebApi & Dependency Injection</a>
     <br>
-    <a href="???">TDD</a>
+    <a href="???">Lesson 5: TDD</a>
     <br>
-    <a href="???">Database: Code First</a>
+    <a href="???">Lesson 6: Database- EF Code First</a>
     <br>
-    <a href="???">Database: Db First & SQL</a>
+    <a href="???">Lesson 7: Database- EF Db First & SQL</a>
     <br>
 </details>
 <details>
