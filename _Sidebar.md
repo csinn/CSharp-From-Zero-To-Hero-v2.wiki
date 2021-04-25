@@ -13,16 +13,40 @@
 </details>
 <details>
     <summary>Webservices, databases and Git</summary>
-    <a href="???">???</a>
+    <a href="???">Problem 2: Your Online Shopping List</a>
+    <br>
+    <a href="???">RESTful, objects and JSON</a>
+    <br>
+    <a href="???">Code versioning</a>
+    <br>
+    <a href="???">OOP</a>
+    <br>
+    <a href="???">Understanding WebApi & Dependency Injection</a>
+    <br>
+    <a href="???">TDD</a>
+    <br>
+    <a href="???">Database: Code First</a>
+    <br>
+    <a href="???">Database: Db First & SQL</a>
     <br>
 </details>
 <details>
     <summary>React I</summary>
-    <a href="???">???</a>
+    <a href="???">Basics of HTML & CSS</a>
+    <br>
+    <a href="???">Basics of JavaScript</a>
+    <br>
+    <a href="???">React: Functional Components</a>
+    <br>
+    <a href="???">Fullstack: Integration with Backend</a>
     <br>
 </details>
 <details>
     <summary>React II</summary>
+    <a href="???">Introducing: Typescript</a>
+    <br>
+    <a href="???">Managing State</a>
+    <br>
     <a href="???">???</a>
     <br>
 </details>
