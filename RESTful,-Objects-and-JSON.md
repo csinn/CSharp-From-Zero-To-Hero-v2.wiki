@@ -351,19 +351,113 @@ Objects allow us grouping the related data and logic per short-lived instances. 
 
 In many cases, there is more than just one big thing and we want keep track of multiple objects simultaniously. There is more than 1 person in the world, more than 1 book, etc...
 
+## Serialization
+
+Serialization is an act of making conversions from/to and object from/to a stream of bytes (for example a json or xml).
+
+In .NET, there are multiple ways to achieve it, but 2 ways stick out:
+- Using System.Text.Json - the native way in .NET of doing it
+- Using Newtonsoft.Json library- the most popular way of doing it- happened before .NET had a native way of serializing data.
+
+### Serializing
+
+Takes an objects and converts it to a string (for example json).
+
+#### System.Text.Json
+
+`JsonSerializer.Serialize(obj);`
+
+#### Newtonsoft.Json
+
+`JsonConvert.SerializeObject(object);`
+
+### Deserializing
+
+Take a string (for example json) and attempts to convert it back to an object. 
+
+#### System.Text.Json
+
+`JsonSerializer.Deserialize<ObjectType>(json);`
+
+#### Newtonsoft.Json
+
+`JsonConvert.DeserializeObject<ObjectType>(json);`
+
 ## ASP.NET Core WebApi
 
 ASP.NET Core is a framework which enables the making all kinds of web applications including websites and webservices. Specifically, WebApi is a template used for making RESTful web services.
 
 ### New WebApi
 
+Create a new project using WebApi template. Call it "ShoppingListApi". Select Api template in the next window.
+
+![Times Movie Cirtics](./images/month1/WebApp.png)
+
+A new project will be created. Delete the existing controller and anything `WeatherForecast`-related.
+
 ### Controller
 
-### Get
+A controller is what defines endpoints accessible from HTTP requets. It's the in between HTTP and business logic. The purpose of a controller is to take an HTTP request, forward that to a component which can handle it and the return the results back in HTTP response.
+
+Create a new controller. It's just a class which derives from (`:`) a `ControllerBase` and has some attributes on it. Call it `ShoppingListController`.
+
+```cs
+[ApiController]
+[Route("api/[controller]")]
+public class ShoppingListController : ControllerBase
+{
+}
+```
+
+`[ApiController]`- ASP.NET Core identifies this class as such and add API-specific behavior.
+
+`[Route("api/[controller]")]`- controller endpoints will start with `api/shoppinglist`.
+
+`: ControllerBase` - enables the use of controller-specific methods.
 
 ### Post
 
+Add a method to create a shopping list:
+
+```cs
+[HttpPost]
+public IActionResult Create(ShoppingList shoppingList)
+{
+    return Ok();
+}
+```
+
+`IActionResult`- is used in order to return any kind of http message. Sometimes, it might be `Ok` with a body, sometimes an empty okay, in other cases a bad request or internal server error. IActionResult gives us flexibility and return different response types, rather than having to be coupled to just one. Therefore, always apply this type over any other specific type. For example, if we were to return a Person when getting one- we would not be able to return a specific error if something went wrong (other than internal server error).
+
+`[HttpPost]` will require `POST` as an HTTP verb.
+
+### Get
+
+Add a method to get a shopping list:
+
+```cs
+[HttpGet]
+public IActionResult Get()
+{
+    // Code
+}
+```
+
+`[HttpGet]` will require `GET` as an HTTP verb.
+
 ### Delete
+
+Add a method to delete a shopping list:
+
+```cs
+[HttpDelete("{id}")]
+public IActionResult Delete(int shoppingListId)
+{
+    // code
+}
+```
+
+`[HttpDelete]` will require `DELETE` as an HTTP verb.
 
 ## Homework
 
@@ -378,3 +472,5 @@ Create endpoint for each operation:
 6. Marry two people
 
 If an operation is not possible, return an appropriate HTTP status code. Demonstrate each request and response using Postman.
+
+## Did you understand the topic?
