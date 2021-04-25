@@ -233,6 +233,28 @@ Specifies the type of body we send.
 
 We will be mostly sending JSON, therefore: `application/json`. Note that this is the same as `Accept`.
 
+### HTTP Status Codes
+
+Every HTTP Request will result in some HTTP Response. There almost a hundred of [HTTP Status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) which indicate the outcome of a request. Let's have a look at the most common ones:
+
+#### 2xx
+
+Request succeeded.
+
+#### 200 - OK
+
+#### 4xx
+
+Request did not even start being executed, it's bad in some way.
+
+#### 404 - Not Found
+
+#### 5xx
+
+Request itself is fine, but server failed executing it.
+
+#### 500 - Internal Server Error
+
 ## Postman
 
 Is a tool to send HTTP requests. You can [download it for free here](https://www.postman.com/downloads/).
