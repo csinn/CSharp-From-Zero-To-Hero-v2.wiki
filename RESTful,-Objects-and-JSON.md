@@ -235,7 +235,7 @@ We will be mostly sending JSON, therefore: `application/json`. Note that this is
 
 ### HTTP Status Codes
 
-Every HTTP Request will result in some HTTP Response. There almost a hundred of [HTTP Status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) which indicate the outcome of a request. Let's have a look at the most common ones:
+Every HTTP Request will result in some HTTP Response. There almost a hundred of [HTTP Status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) which indicate the outcome of a request. Let's have a look at the most common ones:
 
 #### 2xx
 
@@ -449,7 +449,7 @@ public IActionResult Create(ShoppingList shoppingList)
 }
 ```
 
-`IActionResult`- is used in order to return any kind of HTTP message. Sometimes, it might be `Ok` with a body, sometimes an empty okay, in other cases a bad request or internal server error. IActionResult gives us flexibility and returns different response types, rather than having to be coupled to just one. Therefore, always apply this type over any other specific type. For example, if we were to return a Person when getting one- we would not be able to return a specific error if something went wrong (other than internal server error).
+`IActionResult`- is used in order to return any kind of HTTP message. Sometimes, it might be `Ok` with a body, sometimes an empty okay, in other cases a bad request or internal server error. [IActionResult](https://docs.microsoft.com/en-us/aspnet/core/web-api/action-return-types?view=aspnetcore-5.0#iactionresult-type) gives us flexibility and returns different response types, rather than having to be coupled to just one. Therefore, always apply this type over any other specific type. For example, if we were to return a Person when getting one- we would not be able to return a specific error if something went wrong (other than internal server error).
 
 `[HttpPost]` will require `POST` as an HTTP verb.
 
