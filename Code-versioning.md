@@ -288,3 +288,9 @@ There is a [cool website to teach you all about branching](https://learngitbranc
 ### Git Flow Guide
 
 Atlassian has made [a guide on how to properly work using Git- GitFlow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow). It teaches a workflow that you should follow on a daily basis.
+
+### Guide To Code Review
+
+It is important to be able to both prepare code in an easy-to-review state and be able to review it in a polite way. 
+
+There is a nice [guide by a Google engineer with their practices](https://github.com/google/eng-practices/tree/master/review) 
