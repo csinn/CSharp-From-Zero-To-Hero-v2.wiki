@@ -55,7 +55,7 @@ However, if you changed any of the added files, they are already staged and for 
 
 Repository is the last place where files in git end up. It's divided in two areas called local and remote repository.
 
-### Local
+#### Local
 
 As mentioned before, files in staging area are ready to be commited. But what is a commit? A commit is a changelist with a message summarising what was changed.
 Changes that are commited end up in local repository. You can commit the changes with this command:
@@ -66,12 +66,12 @@ git commit -m "Meaningful message"
 
 Commit moves files from staging area to local repository
 
-### Remote
+#### Remote
 
 Remote is just like your local repository, but except it being native to your local machine, it's native to whatever git hosting service you are using.
 In other words, remote repository has is like local repository of some commit. Like local repository, it holds all the changes in history.
 
-### File statuses
+## File statuses
 
 - **Untracked**- does not exist outside your local environment.  
 - **Unmodified**- being tracked by git, but has no local changes and so can be ignored for now.  
