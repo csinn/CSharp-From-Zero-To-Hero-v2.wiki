@@ -1,21 +1,28 @@
-# What is git?
+## What is Code Versioning?
 
-Git is code versioning system. It supports having a history of all the changes that happened at any given time for files that were placed in it.
-Git works on both local and remote levels, so you can even use it without any website, just on your local machine.
-## How do you work with git?
-There are many different ways to work with git. Don't be intimidated by all the options that there are.
-For 95% of all the use cases, basic git commands or tools are good enough and are not hard to get used to. 
+**Code versioning** is a way to store code in a secure and organized way. It allows having multiple versions of code available to us at any time and to come back to any version or add a new version at ease.
+
+Have you ever lost the code on which you have been working on a long time ago? Had you made good progress, but then a mistake and wanted to go back, but couldn't because the changes were made across multiple places after closing the application. If done right, code version solves such problems.
+
+## What is Git?
+
+**Git is a code versioning system**. It supports tracking the changes of code.
+
+**Git has its own language**- a command line integration which we use to version code. You don't have to learn the commands, because there are visual tooling alternatives. However, being savvy with git commands will come in handy when encountering difficult situations. As a beginner, it's okay if you just use visual tooling.
+
+### What is GitHub?
+
+**GitHub is a Git host**. It offers a remote repository for versioning code. 
 
 ### Git Bash
 
-The most direct way is by using git bash.
-However, working with git bash requires you to memorize all sorts of different commands and might be intimidating.
+**Git Bash** is a command-line tool for Git. 
 
 TODO: finish
 
 ### Visual studio
 
-Visual studio with git extensions supports working with git and most common of its' host: github, azure...
+Visual Studio integrates with many code versioning systems, including git. In fact, it has extra support even for GitHub.
 If you are interested about working with Github in Visual Studio here is a step by step flow:  
 
 [Gitflow for Visual Studio](Github-In-Vs)
