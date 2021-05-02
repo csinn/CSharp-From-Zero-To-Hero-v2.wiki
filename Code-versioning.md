@@ -1,8 +1,6 @@
 ## What is Code Versioning?
 
-**Code versioning** is a way to store code in a secure and organized way. It allows having multiple versions of code available to us at any time and to come back to any version or add a new version at ease.
-
-Another gigantic benefit of code versioning is the fact that it enables multiple people to work on the same codebase with little to no effort.
+**Code versioning** is a way to store code in a secure and organized way. It **allows having multiple versions of code** available to us at any time and to **come back to any version** or **add a new version** at ease.
 
 Have you ever lost the code on which you have been working a long time ago? Had you made good progress, but then a mistake and wanted to go back, but couldn't because the changes were made across multiple places after closing the application. Are you in a team and looking for and struggle to work together? If done right- code version solves such problems.
 
@@ -23,11 +21,15 @@ Have you ever lost the code on which you have been working a long time ago? Had 
 ### Visual studio
 
 Visual Studio integrates with many code versioning systems, including git. In fact, it has extra support even for GitHub.
+
+[Team Menu in Visual Studio]
+Code versioning in VS can be found in Team menu.
+
 Here is a [a guide to work with Git in Visual Studio](Github-In-Vs)
 
 ### Tortoise Git
 
-
+Tortoise Git is a tool to integrate with Git natively, through windows explorer extensions. If you right-click on an empty space while inside a directory, you will get a 
 
 ## Git is just 3 areas
 
