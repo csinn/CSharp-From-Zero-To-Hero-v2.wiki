@@ -150,6 +150,38 @@ Branches are deviations of commits.
 
 Usually, they are used for any new work: feature, bug fix, documentation, etc. After all, every change is potentially a breaking one and we want to avoid that by isolating our changes in a safe place- a branch.
 
+### Fork
+
+**Fork is a copy of a repository, in which you can do changes independently from the original**. This is the way to go when you don't own the repository, yet you want to contribute to it. Open source happens through forks, because random people can make contributions.
+
+Fork to a repository is like a branch to a commit- mirroring everything, but at a different scope.
+
+Each Git host will have their own way of implementing forking, it's more of a GUI interaction thing rather than a Git command.
+
+![Fork](images/month2/Fork.png)
+Doing fork in GitHub.
+
+#### Request For Changes
+
+Let's say you made a change and would like to integrate it into the original repository? What's next?
+
+Before answering that, it's important to understand two terms:
+
+- **Origin- a repository which you own**
+- **Upstream- a repository which you don't own, but is either the original or a fork**
+
+You can synchronize with either and upstream or an origin, but you cannot push changes directlty to an upstream because you don't have access to it.
+
+Let's say you are happy with your changes- do the usual- stage, commit and push them. Lastly, create a **new Pull Request- a request for change**.
+
+How to do it will also depend on a Git Host.
+
+![New Pull Request](images/month2/New-Pr.png)
+New PR in GitHub
+
+![PR targets](images/month2/PR-Targets.png)
+PR targets: 2- Source (which repository provides changes) and 1- Target (to which repository will it be merged)
+
 ### Git Merge
 
 Merge takes 2 branches (or/and repositories) and combines their histories.
