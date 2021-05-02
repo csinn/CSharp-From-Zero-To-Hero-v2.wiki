@@ -5,6 +5,7 @@ Git works on both local and remote levels, so you can even use it without any we
 ## How do you work with git?
 There are many different ways to work with git. Don't be intimidated by all the options that there are.
 For 95% of all the use cases, basic git commands or tools are good enough and are not hard to get used to. 
+
 ### Git Bash
 
 The most direct way is by using git bash.
