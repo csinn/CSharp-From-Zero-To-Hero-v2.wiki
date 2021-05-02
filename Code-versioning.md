@@ -188,7 +188,42 @@ A successful merge will require a commit (becuase it is yet another change) and 
 
 ![Successful Merge](images/month2/GotenksGood.png)
 
+### Mistakes Were Made?
+
+Mistakes will happen. And that is fine, as long as you learn from them. What matters, is to be able to amend.
+
+![No Ragrets](images/month2/NoRegrets.jpg)
+Fixing mistakes with git is easier than fixing a mispelled word on a tattoo. It's effective, in fact maybe even too effective.
+
+Reset is the command which allows us to undo stuff.
+
+Remember when earlier we established that Git is just moving between 3 areas? Reset is a great example of that.
+
+#### Soft Reset
+
+Undoes commits. So files move from repository to a staging area.
+
+#### Mixed Reset
+
+Undoes staging. So files move from repository to a working directory
+
+#### Hard Reset
+
+Undoes local changes. So files are deleted locally as well as from a repository.
+
+In case such files are already pushed to a remote repository, you will need to run a forced git push command
+
+```
+git push -f
+```
+
+Which specifices that you are fine with losing changes. This is a command which cannot be undone, be extremely careful!
+
+![Danger](images/month2/Danger.png)
+
 ## Git Tools
+
+This section has a detailed guide on how to work with all the above discussed concepts.
 
 ### Visual Studio
 
@@ -205,6 +240,14 @@ Tortoise Git is a tool to integrate with Git natively, through windows explorer 
 ![Tortoise Git Menu](images/month2/TortoiseGit.png)
 
 Here is [a guide to Tortoise Git](https://www.softwaretestinghelp.com/tortoisegit-tutorial/)
+
+### Git Kraken
+
+Git Kraken is a third party tool which many people recommend for its nice looks and simplicity.
+
+![Git Kraken](images/month2/gitkraken.png)
+
+Here is [a guide of how to use Git Kraken](Git-Kraken)
 
 ### Learn Git Branching
 
