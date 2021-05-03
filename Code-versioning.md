@@ -294,3 +294,7 @@ Atlassian has made [a guide on how to properly work using Git- GitFlow](https://
 It is important to be able to both prepare code in an easy-to-review state and be able to review it in a polite way. 
 
 There is a nice [guide by a Google engineer with their practices](https://github.com/google/eng-practices/tree/master/review) 
+
+## Homework
+
+Create a PR for previous lesson homework.
