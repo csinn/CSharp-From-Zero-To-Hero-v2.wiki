@@ -1,5 +1,3 @@
-# UML
-
 ## Introduction
 
 UML is a unified modelling language, used for defining parts of software through diagrams.
