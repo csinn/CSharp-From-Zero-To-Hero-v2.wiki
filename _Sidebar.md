@@ -50,3 +50,8 @@
     <a href="???">???</a>
     <br>
 </details>
+<details>
+    <summary>Extras</summary>
+    <a href="UML">UML</a>
+    <br>
+</details>
