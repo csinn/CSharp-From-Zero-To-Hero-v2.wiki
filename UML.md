@@ -21,6 +21,7 @@ A references B (either as an argument, in method body or as a return).
 #### Association
 
 A has B. There can be many of A, B, 1 or each, etc. The relation in terms of how many of them is there on each side is called a *cardinality*.
+
 ![Cardinality](https://cdn-images.visual-paradigm.com/guide/uml/uml-class-diagram-tutorial/11-associations-with-different-multiplicies.png)
 
 ##### Aggregation
