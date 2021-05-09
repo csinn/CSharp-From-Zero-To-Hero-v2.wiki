@@ -1,1 +1,540 @@
-a
+## Introduction
+
+Imagine if I asked you about a car: what is a it made of, what can you do with it? You would start by saying that every car has a body, engine. It can move, has a varying speed, position... What if I asked you to create such a Car? How would you design it?
+
+![Car Blueprint](./images/month2/Car-Blueprint.png)
+
+**Object-Oriented Programming (OOP)** is a programming paradigm, which allows us to model real-world concepts (like the car above) into code.
+
+## Class
+
+**Class** is a blueprint. It defines a design of object: what it has and what it can do.
+
+Here is a class `Car`:
+
+```cs
+public class Car
+{
+    // What does it have?
+    // What can we do with it?
+}
+```
+
+### What Does it Have?
+
+The first big part of a class are fields.
+A **field** is almost like a variable, but inside a class. We use fields to define what data a class has.
+
+Let's model the answer of the first question: `What does a car have? It has a location, current and maximum speed.`
+
+```cs
+public class Car
+{
+    // What does a car have?
+    // X, Y and Z are parts of a 3D point
+    double X;
+    double Y;
+    double Z;
+    float CurrentSpeed;
+    float MaxSpeed;
+}
+```
+
+### What Can We Do With It?
+
+The second big part of a class is methods. A **method** is a function inside a class. We use methods to define class behavior.
+
+Let's model the answer to the second question: `What can we do with a car? It can move.`
+
+```cs
+public class Car
+{
+    // What does a car have?
+    // ...
+
+    // What can we do with a car?
+    void MoveTo(double x, double y, double z)
+    {
+        // In reality we should also increment current speed and involve time.
+        // For simplicity sake- we won't.
+        X = x; 
+        Y = y; 
+        Z = z;
+    }
+}
+```
+
+## Object
+
+Most classes we wrote were static. We could call functions directly from a class and even if there was a state, it was shared (global). What if we wanted to have the same class, but with multiple different states? How to create a local scope for a class state?
+
+**Object**- is an instance of a class. It's the outcome of a specific state applied against a class. Multiple objects can coexist.
+
+### New Object
+
+We create an object using `new` keyword. We can treat an object just like a variable.
+
+--
+
+We want to be heroes- let's pretend we're Batman/Batwoman and create ourselves a Batmobile!
+
+```cs
+var batmobile = new Car();
+```
+
+What state does the batmobile have? `new Car()` sets default values to fields of a car.
+
+
+### Class Members
+
+Methods and fields are **class members**. We can call a class member using a dot(`.`). For example, let's try to make the batmobile move:
+
+```cs
+batmobile.MoveTo(1,1,0);
+```
+
+And... it doesn't work? Trying to call `MoveTo` will result in an error message: `'Car.MoveTo(double, double, double)' is inaccessible due to its protection level`. Private what?
+
+### Access Modifiers
+
+Class members have an **access modifier**- which tells whether they can be accessed from the outside or not.
+
+There are many access modifiers, but for now it's enough to know 2. Both answer the question: `Can a class member be accessed from outside of it`:
+- **public**- yes
+- **private**- no
+
+If no modifier is specified, a member will be private. That's why we got that error.
+
+#### Picking The Right Access Modifiers
+
+How to decide, what access modifier is the most appropriate? You should strive to expose only the minimum needed for others to interact with a class. **If a class member doesn't have to be public, keep it private**. 
+
+It's best practice to specify access modifier private members as well, regardless of it working the same way without one. Let's fix the `Car` class:
+
+```cs
+public class Car
+{
+    // What does a car have?
+
+    // X, Y and Z are parts of a 3D point
+    public double X;
+    public double Y;
+    public double Z;
+
+    public string Body;
+    public float CurrentSpeed;
+    
+    private float MaxSpeed;
+
+    // What can we do with it?
+    public void MoveTo(double x, double y, double z)
+    {
+        //...
+    }
+}
+```
+
+Calling `MoveTo` now works.
+
+We chose `X`, `Y`, `Z` to be public, because it is important to be able to locate a car. `Body` is public as well, because car looks are important to the public. Is a car speeding? We won't know that unless we expose `CurrentSpeed` as public.
+
+`MaxSpeed` was the only thing private, because it is just an internal constraint, which doesn't give much value for public use.
+
+Please note: how we design our car is up to us and in some cases `MaxSpeed` might be variable or needed for public use. It's all about the subject area.
+
+### Constructor
+
+A **constructor (ctor in short)** is a special method used to create new objects and setting their initial state. Every class must have at least one ctor.
+
+In our case, we did not write our own ctor, yet we were still able to initialize an instance of a class. How? When a class doesn't have any ctor, it will be assigned a **default ctor**- empty, parameterless thing which assigns default values and does nothing else. As soon as we write our own ctor, the default one is replaced. A class can have multiple ctors.
+
+A constructor has the same syntax as a method, except it does not need a return type (it returns the new object after all).
+
+Car with a custom constructor which does nothing (just sets default values):
+
+```cs
+class Car
+{
+    public Car()
+    {
+
+    }
+}
+```
+
+Is equivalent to this:
+
+```cs
+class Car
+{
+}
+```
+
+What if you made a constructor private? You guessed it- you wouldn't be able to create new objects of that class.
+
+**Constructor is the best way to specify the bare minimums of a valid object**. A car must start with some body and it's specification must include maximum speed. Maximum speed must be more than 0:
+
+```cs
+public class Car
+{
+    // What does a car have?
+    // Fields...
+
+    // A constructor is usually: 
+    // - below fields
+    // - above methods
+    public Car(string body, float maximumSpeed)
+    {
+        ValidateMaximumSpeed(maximumSpeed);
+
+        Body = body;
+        MaximumSpeed = maximumSpeed;
+    }
+
+    // What can we do with it?
+    // Methods...
+    private void ValidateMaximumSpeed(float maximumSpeed)
+    {
+        if(maximumSpeed <= 0)
+        {
+            throw new Exception($"Maximum speed must be greater than 0, but was {maximumSpeed}");
+        }
+    }
+
+}
+```
+
+This enables us to:
+
+```cs
+var batmobile = new Car("Black Batmobile", 400);
+```
+
+![Batmobile](images/month2/Batmobile.png)
+
+## The 4 Pillars of OOP
+
+All that you learned so far is the 20% you need to know for 80% of cases. However, just because you are using classes and objects- doesn't mean that you are following the OOP paradigm. In the next part we will discuss more features of OOP and the pillars on top of which it stands and the problems they solve.
+
+The 4 Pillars are: Encapsulation, Inheritance, Polymorphism and Abstraction.
+
+### Encapsulation
+
+**Encapsulation** is the first pillar of OOP. It says 2 things:
+
+- Group related data and behavior under the same class
+- Hide what you don't need
+
+The benefits of grouping related data and behavior are obvious- that way we can organize code nicely, it becomes intuitive to use and is a good representation of real world concepts.
+
+Hiding members is not so intuitive though. What could go wrong if we made everything public? Having every member public would risk using the object not as intented. For you using your own code- it might be not a problem, but for another person using your code- they are free to mess with it however they want. Follow a rule of thumb- if something can break- it will break. Every public access point is a way of misusing an object and breaking things in between. Hiding members doesn't remove the risk of breaking stuff, but it greately reduces it.
+
+The key point in encapsulation comes down to 2 points: 
+- Data is fragile, it can be invalid very fast.
+- Control data through getter and setter methods.
+
+**Never expose fields directly. Expose them through getter and setter methods.**
+
+#### Getters and Setters
+
+**Getter**- is a method to get a value of a field.  
+**Setter**- is a method to set a value of a field.
+
+Let's prevent direct access to fields through setter and getter methods on a `Car`:
+
+```cs
+public class Car
+{
+    private double X;
+    private double Y;
+    private double Z;
+    private string Body;
+    private float CurrentSpeed;
+    private float MaxSpeed;
+
+    // Ctors
+
+    // Methods
+    public double GetX()
+    {
+        return X;
+    }
+
+    public double GetY()
+    {
+        return Y;
+    }
+
+    public double GetZ()
+    {
+        return Z;
+    }
+
+    public string GetBody()
+    {
+        return Body;
+    }
+
+    public float SetCurrentSpeed(float speed)
+    {
+        CurrentSpeed = speed;
+    }
+
+    public float GetCurrentSpeed()
+    {
+        return speed;
+    }
+}
+```
+
+The whole point of this code is that it prevents doing things that we're not supposed to do with a `Car`. What aren't we supposed to do? We should not change the location of a car one part of a point at the time- therefore there is no setter for individual parts (x,y,z), but only a method `MoveTo(x,y,z)` which assigns the location. Changing a body of a car would mean it needs a complete reword- it almost means it's a new car- therefore also only a getter method is needed. Max speed doesn't have any getter/setter methods- we said it's used only in car internals. Lastly, current speed is controlled by a driver and therefore we would like to change it- through a setter method and get it- through a getter method.
+
+#### Properties
+
+In most langauges, getter and setter methods is how you would implement encapsulation, but C# is unlike most languages. It supports a concept of a **property**- a field, getter and setter methods in one member.
+
+A typical property in C# looks like this:
+
+```cs
+public Type MyProperty{get;set;}
+```
+
+Both getter and setter methods take the access modifier from the property member. They can, however, reduce the access individually. For example if you want to change the value, but only internally, you can:
+
+```cs
+public Type MyProperty{get;private set;}
+```
+
+In other case you might want a read-only property. The value of a readonly property can only be set during object initialization.
+
+```cs
+public Type MyProperty{get;}
+```
+
+Let's refactor the `Car`:
+
+```cs
+public class Car
+{
+    public double X{get;}
+    public double Y{get;}
+    public double Z{get;}
+    public string Body{get;}
+    public float CurrentSpeed{get;set;}
+    private readonly float _maxSpeed;
+    // Ctors
+
+    // Methods
+}
+```
+
+The above code is equivalent to the one we had before. However, note 2 other differences- both in this line: 
+
+```cs
+private readonly float _maxSpeed;
+```
+
+`readonly` is a modifier which can be applied to fields and make them read-only. In other words, it makes fields **immutable**- prevents changing their value both internally and externally.
+
+We renamed `MaxSpeed` to `_maxSpeed` because that's the convention way of naming fields.
+
+### Inheritance
+
+Inheritance is a second pillaro of OOP. As the name implies, it allows a child to take members of a parent. Essentially, inheritance is a great way to model an `is-a` relation both clarifying and reusing a good chunk of code.
+
+Batman/Batwoman need more ways to travel- a car is not enough. They need a bike and a ship. They are all vehicles, but at the same time each introduce something new of their own. A car has 4 wheels, a bike has 2 wheels, a ship has an anchor. Such a scenario is a perfect use case for inheritance.
+
+Let's move all that a `Car` has to a `Vehicle` class.
+
+```cs
+public class Vehicle
+{
+    public double X{get;}
+    public double Y{get;}
+    public double Z{get;}
+    public string Body{get;}
+    public float CurrentSpeed{get;set;}
+    private readonly float _maxSpeed;
+
+    public Car(string body, float maximumSpeed)
+    {
+        Body = body;
+        MaximumSpeed = maximumSpeed;
+    }
+
+    void MoveTo(double x, double y, double z)
+    {
+        X = x; 
+        Y = y; 
+        Z = z;
+    }
+}
+```
+
+Inheritance in C# is done using a colon(`:`) symbol. When we inherit another class, the child class constructor must choose which constructor of a parent will be used during the initialization of a new object and forward data to it. This is done using a `base` keyword (parent ctor is called a base ctor).
+
+Car:
+
+```cs
+public class Car: Vehicle
+{
+    // Oversimplified
+    public string[] Wheels{get;}
+
+    public Car(string body, double maximumSpeed, string[] wheels): base(body, maximumSpeed)
+    {
+        Wheels = wheels;
+    }
+
+    private void ValidateWheels(string[] wheels)
+    {
+        if(wheels.Length != 4)
+        {
+            throw new Exception($"A car must have exactly 4 wheels, but was {wheels.Length}");
+        }
+    }
+}
+```
+
+Creating a new car now requires wheels:
+
+```cs
+var wheels= new string[]{"1", "2", "3", "4"};
+var batmobile = new Car("Batmobile Black", 400, wheels);
+```
+
+A bike will inherit a vehicle in a very similar way:
+
+```cs
+public class Bike: Vehicle
+{
+    // Oversimplified
+    public string[] Wheels{get;}
+
+    public Bike(string body, double maximumSpeed, string[] wheels): base(body, maximumSpeed)
+    {
+        ValidateWheels(wheels);
+        Wheels = wheels;
+    }
+
+    private void ValidateWheels(string[] wheels)
+    {
+        if(wheels.Length != 2)
+        {
+            throw new Exception($"A bike must have exactly 2 wheels, but was {wheels.Length}");
+        }
+    }
+}
+```
+
+![Batbike](images/month2/Batbike.png)
+
+`Bike` and `Car` classes look awfully familiar similar. You might be tempted to reuse Car code in a bike refactoring them. However, stop for a minute and reconsider. Does this logically make sense `a bike is a car`? NO! Both are vehicles- that's what they have in common, but one is not the other. Just because in code they might look similar, they are logically unrelated. And therefore we should not model inheritance between a `Bike` and a `Car` classes.
+
+Duplicate code is not worse than illogical code. Even though there would be less code and it would still work as before from the point of view of a machine- we're not writing code for machines. We are writing code for humans. The whole point of OOP is to simplify things. Just because you are using a tool from the OOP toolbox, does not mean that you are doing it properly. Just because you are using a hammer doesn't mean that you will hit the nail.
+
+#### Virtual
+
+In some cases, a child might need to override the behavior of a parent. A ship class is a good example of that. A ship has an anchor. If an anchor is set- a ship won't move. 
+
+When a parent provides a method with a default behavior for children, but some children might want to override it- you should add **`virtual`** modifier to that method. 
+
+Let's make `Vehicle.MoveTo` method virtual:
+
+```cs
+public virtual void MoveTo(double x, double y, double z)
+{
+    X = x;
+    Y = y;
+    Z = z;
+}
+```
+
+Ship class, overriding `MoveTo` method will look like this:
+
+```cs
+public class Ship: Vehicle
+{
+    private _isAnchored = false;
+
+    public Ship(string body, double maximumSpeed): base(body, maximumSpeed)
+    {
+    }
+
+    public override void MoveTo(double x, double y, double z)
+    {
+        if(_isAnchored) return;
+
+        base.MoveTo();
+    }
+
+    public void SetAnchor()
+    {
+        _isAnchored = true;
+    }
+
+    public void RetrievedAnchor()
+    {
+        _isAnchored = false;
+    }
+}
+```
+
+#### Abstract Classes and Methods
+
+Can a  `Vehicle` exist by itself as such an abstract object? No- we have more specific classes which complete it.
+
+**Abstract**- is a keyword used to specify an incomplete thing. It can be applied to both classes and methods.
+
+`Vehicle` should be an abstract class. It provides a base structure for all vehicles, but does not give enough meaning by itself.
+
+`MoveTo` should be an abstract method. It has to be inside every `Vehicle`, but each vehicle will use it in its own way.
+
+Our `Vehicle` class will now look like this:
+
+```cs
+abstract class Vehicle
+{
+    // Properties
+    // Ctor
+
+    public abstract void MoveTo(double x, double y, double z);
+}
+```
+
+Please note that we didn't provide any body to a method `MoveTo`. After all, we won't implement it in a Vehicle- child classes will provide the implementation.
+
+If you try to class `new Vehicle` now you will get an error message: `Cannot create an instance of abstract class`.
+
+### Polymorphism
+
+
+
+### Abstraction
+
+
+
+### Homework
+
+Animal kingdom is a wonderful way of illustrating OOP concepts. Simulate different behaviors of animals, their interactions using the OOP principles you learned today.
+
+## Did You Understand the Topic?
+
+- Why do we need OOP?
+- What is the difference between a class and an object?
+- What is the difference between a static and non-static classes?
+- Where should you validate an new object state?
+- How many constructors can a class have at most? At least?
+- What happens with the values of fields if you don't set them in a constructor yourself?
+- Can 2 objects of the same class coexist?
+- Why would anyone say there are just 3 pillars of OOP?
+- What is encapsulation?
+- What power does inheritance carry?
+- When should we apply inheritance?
+- Give an example of polymorphism.
+- How is abstraction similar to polymorphism and encapsulation?
+- What is the best Abstraction
+- When should you use an Interface
+- How to prevent class from being initialized? (2 ways)
+- Why do we need virtual methods? Are methods virtual by default?
+- Why is the default access modifier on a class private?
