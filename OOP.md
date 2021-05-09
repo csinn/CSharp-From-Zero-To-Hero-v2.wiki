@@ -8,7 +8,7 @@ Imagine if I asked you about a car: what is a it made of, what can you do with i
 
 ## Class
 
-**Class** is a blueprint. It defines a design of object: what it has and what it can do.
+**Class** is a blueprint. It defines a design of an object: what it **has** and what it **can do**.
 
 Here is a class `Car`:
 
@@ -23,7 +23,7 @@ public class Car
 ### What Does it Have?
 
 The first big part of a class are fields.
-A **field** is almost like a variable, but inside a class. We use fields to define what data a class has.
+A **field** is variable inside a class. We use fields to define data of a class.
 
 Let's model the answer of the first question: `What does a car have? It has a location, current and maximum speed.`
 
@@ -44,7 +44,7 @@ public class Car
 
 The second big part of a class is methods. A **method** is a function inside a class. We use methods to define class behavior.
 
-Let's model the answer to the second question: `What can we do with a car? It can move.`
+Let's model the answer to the second question: `What can we do with a car? We can move it.`
 
 ```cs
 public class Car
@@ -66,13 +66,13 @@ public class Car
 
 ## Object
 
-Most classes we wrote were static. We could call functions directly from a class and even if there was a state, it was shared (global). What if we wanted to have the same class, but with multiple different states? How to create a local scope for a class state?
+Most classes we wrote before were static. We could call functions directly from a static class and even if there was a state, it was shared (global). What if we wanted to have the same class, but with multiple different states? How to create a local scope for a class state?
 
 **Object**- is an instance of a class. It's the outcome of a specific state applied against a class. Multiple objects can coexist.
 
 ### New Object
 
-We create an object using `new` keyword. We can treat an object just like a variable.
+We create an object using a `new` keyword. We can treat an object just like a variable.
 
 --
 
@@ -82,7 +82,7 @@ We want to be heroes- let's pretend we're Batman/Batwoman and create ourselves a
 var batmobile = new Car();
 ```
 
-What state does the batmobile have? `new Car()` sets default values to fields of a car.
+What state does the batmobile have? `new Car()` sets default values to fields of a car. Therefore the location (x,y,z), max and current speed will all be 0.
 
 
 ### Class Members
@@ -93,7 +93,7 @@ Methods and fields are **class members**. We can call a class member using a dot
 batmobile.MoveTo(1,1,0);
 ```
 
-And... it doesn't work? Trying to call `MoveTo` will result in an error message: `'Car.MoveTo(double, double, double)' is inaccessible due to its protection level`. Private what?
+And... it doesn't work? Trying to call `MoveTo` will result in an error message: `'Car.MoveTo(double, double, double)' is inaccessible due to its protection level`. Protection what?
 
 ### Access Modifiers
 
@@ -109,7 +109,7 @@ If no modifier is specified, a member will be private. That's why we got that er
 
 How to decide, what access modifier is the most appropriate? You should strive to expose only the minimum needed for others to interact with a class. **If a class member doesn't have to be public, keep it private**. 
 
-It's best practice to specify access modifier private members as well, regardless of it working the same way without one. Let's fix the `Car` class:
+It's best practice to specify an access modifier for private members as well( regardless of it working the same way without one). Let's fix the `Car` class:
 
 ```cs
 public class Car
@@ -146,7 +146,7 @@ Please note: how we design our car is up to us and in some cases `MaxSpeed` migh
 
 A **constructor (ctor in short)** is a special method used to create new objects and setting their initial state. Every class must have at least one ctor.
 
-In our case, we did not write our own ctor, yet we were still able to initialize an instance of a class. How? When a class doesn't have any ctor, it will be assigned a **default ctor**- empty, parameterless thing which assigns default values and does nothing else. As soon as we write our own ctor, the default one is replaced. A class can have multiple ctors.
+In our case, we did not write our own ctor, yet we were still able to initialize an instance of a class. How? When a class doesn't have any ctor, it will be assigned a **default ctor**- empty, parameterless method which assigns default values and does nothing else. As soon as we write our own ctor, the default one is replaced. A class can have multiple ctors.
 
 A constructor has the same syntax as a method, except it does not need a return type (it returns the new object after all).
 
@@ -172,7 +172,9 @@ class Car
 
 What if you made a constructor private? You guessed it- you wouldn't be able to create new objects of that class.
 
-**Constructor is the best way to specify the bare minimums of a valid object**. A car must start with some body and it's specification must include maximum speed. Maximum speed must be more than 0:
+Prevent invalid state as soon as you can. The soonest you can do it is inside a ctor. **Constructor is the best way to specify the bare minimums of a valid object**.
+
+A car must start with some body and it's specification must include maximum speed. Maximum speed must be more than 0:
 
 ```cs
 public class Car
@@ -211,6 +213,7 @@ var batmobile = new Car("Black Batmobile", 400);
 ```
 
 ![Batmobile](images/month2/Batmobile.png)
+
 
 ## The 4 Pillars of OOP
 
@@ -287,7 +290,7 @@ public class Car
 }
 ```
 
-The whole point of this code is that it prevents doing things that we're not supposed to do with a `Car`. What aren't we supposed to do? We should not change the location of a car one part of a point at the time- therefore there is no setter for individual parts (x,y,z), but only a method `MoveTo(x,y,z)` which assigns the location. Changing a body of a car would mean it needs a complete reword- it almost means it's a new car- therefore also only a getter method is needed. Max speed doesn't have any getter/setter methods- we said it's used only in car internals. Lastly, current speed is controlled by a driver and therefore we would like to change it- through a setter method and get it- through a getter method.
+The whole point of this code is that it prevents doing things that we're not supposed to do with a `Car`. What aren't we supposed to do? We should not change the location of a car one part of a point at the time- therefore there is no setter for individual parts (x,y,z), but only a method `MoveTo(x,y,z)` which assigns the location. Changing a body of a car would mean it needs a complete rework- it almost means it's a new car- therefore only a getter method is needed. Max speed doesn't have any getter/setter methods- we said it's used only in car internals. Lastly, current speed is controlled by a driver and therefore we would like to change it- through a setter method and get it- through a getter method.
 
 #### Properties
 
@@ -336,11 +339,11 @@ private readonly float _maxSpeed;
 
 `readonly` is a modifier which can be applied to fields and make them read-only. In other words, it makes fields **immutable**- prevents changing their value both internally and externally.
 
-We renamed `MaxSpeed` to `_maxSpeed` because that's the convention way of naming fields.
+We renamed `MaxSpeed` to `_maxSpeed` because that's the conventional way of naming fields.
 
 ### Inheritance
 
-Inheritance is a second pillaro of OOP. As the name implies, it allows a child to take members of a parent. Essentially, inheritance is a great way to model an `is-a` relation both clarifying and reusing a good chunk of code.
+**Inheritance** is a second pillar of OOP. As the name implies, it allows a child to take members of a parent. Essentially, inheritance is a great way to model an `is-a` relation both clarifying and reusing a good chunk of code.
 
 Batman/Batwoman need more ways to travel- a car is not enough. They need a bike and a ship. They are all vehicles, but at the same time each introduce something new of their own. A car has 4 wheels, a bike has 2 wheels, a ship has an anchor. Such a scenario is a perfect use case for inheritance.
 
@@ -371,7 +374,7 @@ public class Vehicle
 }
 ```
 
-Inheritance in C# is done using a colon(`:`) symbol. When we inherit another class, the child class constructor must choose which constructor of a parent will be used during the initialization of a new object and forward data to it. This is done using a `base` keyword (parent ctor is called a base ctor). In C#, only one class can be inherited. However, a child class can be inherited as well, infinitely deep.
+Inheritance in C# is done using a colon(`:`) symbol. When we inherit another class, the child class constructor must choose which constructor of a parent will be used during the initialization of a new object and forward data to it. This is done using a `base` keyword (parent ctor is called a base ctor). This isn't necessary only when we have a default constructor in a parent. In C#, only one class can be inherited. However, a child class can be inherited as well, infinitely deep.
 
 Car:
 
@@ -429,7 +432,7 @@ public class Bike: Vehicle
 
 ![Batbike](images/month2/Batbike.png)
 
-`Bike` and `Car` classes look awfully familiar similar. You might be tempted to reuse Car code in a bike refactoring them. However, stop for a minute and reconsider. Does this logically make sense `a bike is a car`? NO! Both are vehicles- that's what they have in common, but one is not the other. Just because in code they might look similar, they are logically unrelated. And therefore we should not model inheritance between a `Bike` and a `Car` classes.
+`Bike` and `Car` classes look awfully similar. You might be tempted to reuse Car code in a bike refactoring them. However, stop for a minute and reconsider. Does this logically make sense `a bike is a car`? NO! Both are vehicles- that's what they have in common, but one is not the other. Just because in code they might look similar, they are logically unrelated. And therefore we should not model inheritance between a `Bike` and a `Car` classes.
 
 Duplicate code is not worse than illogical code. Even though there would be less code and it would still work as before from the point of view of a machine- we're not writing code for machines. We are writing code for humans. The whole point of OOP is to simplify things. Just because you are using a tool from the OOP toolbox, does not mean that you are doing it properly. Just because you are using a hammer doesn't mean that you will hit the nail.
 
@@ -482,13 +485,11 @@ public class Ship: Vehicle
 
 #### Abstract Classes and Methods
 
-Can a  `Vehicle` exist by itself as such an abstract object? No- we have more specific classes which complete it.
-
-**Abstract**- is a keyword used to specify an incomplete thing. It can be applied to both classes and methods.
+Can a `Vehicle` exist by itself? No- we have more specific classes which complete it. **Abstract**- is a keyword used to specify an incomplete thing. It can be applied to both classes and methods.
 
 `Vehicle` should be an abstract class. It provides a base structure for all vehicles, but does not give enough meaning by itself.
 
-`MoveTo` should be an abstract method. It has to be inside every `Vehicle`, but each vehicle will use it in its own way.
+`MoveTo` should be an abstract method. It has to be inside every `Vehicle`, but each vehicle will implement it in its own way.
 
 Our `Vehicle` class will now look like this:
 
@@ -502,9 +503,9 @@ abstract class Vehicle
 }
 ```
 
-Please note that we didn't provide any body to a method `MoveTo`. After all, we won't implement it in a Vehicle- child classes will provide the implementation.
+Please note that we didn't provide any body to a method `MoveTo`. After all, we won't implement it in a Vehicle; Child classes will provide the implementation.
 
-If you try to class `new Vehicle` now you will get an error message: `Cannot create an instance of abstract class`.
+If you try to write `new Vehicle`- you will get an error message: `Cannot create an instance of abstract class`. This is the correct behavior, `Vehilce` is an incomplete parent and we should instead initialize a child which completes the parent. 
 
 ### Polymorphism
 
@@ -524,7 +525,7 @@ Vehicle batship = new Ship("Batship Black", 300);
 Ship batship = new Ship("Batship Black", 300);
 ```
 
-Regardless of definition, we can still use what a `Vehicle` class has, for example:
+Regardless of definition, we can still call shared members of a `Vehicle` class has, for example:
 
 ```cs
 batship.MoveTo(1,1,0);
@@ -546,9 +547,9 @@ A batmobile can be moved as well:
 batship.MoveTo(1,1,0);
 ```
 
-You might wonder: "We can choose either type- so what?". Both a car and a ship have 2 forms, 1 of which is shared. The beauty of it all is that in order to move both, we don't need to care whether it is a `Car` or a `Ship`.
+You might wonder: "We can choose either type- so what?". Both a car and a ship have 2 forms, 1 of which is shared. The beauty of it all is that regardless of the two moving in their own ways, in order to move both, we don't need to care whether it is a `Car` or a `Ship`.
 
-If our hero wanted to call all `Vehicle`s at its location, they could:
+If our hero wanted to call all `Vehicle`s at their location, they could:
 
 ```cs
 Vehicles[] vehicles = {batship, batmobile};
@@ -560,25 +561,26 @@ foreach(var vehicle in vehicles)
 
 We moved both a `batship` and a `batmobile` without caring which one we are moving, because they can be treated as the same type- `Vehicle`.
 
-So what? Imagine if you didn't have the ability to override a `MoveTo` method and would need to pick the right implementation based on the class an object implements. You would need at least one if statement! Polymorphism ensures simplicity and fluidity of code by eliminating the need to care about the specialized types.
+So what? Imagine if you didn't have the ability to override a `MoveTo` method and would need to pick the right implementation based on the class an object implements. You would need at least one if statement! **Polymorphism ensures simplicity and fluidity of code by eliminating the need to care about the specialized types.**
 
 ### Abstraction
 
-Abstraction is the fourth pillar of OOP. Some say that by itself it does not add anything and claim there are just 3 pillars. But abstraction is like a wiring point combining the remaining pillars.
+**Abstraction** is the fourth pillar of OOP. It is the idea: in order to interact with objects, we don't need to know about their implementation.
 
-**Abstraction** is the idea: in order to interact with objects, we don't need to know about their implementation.
+Some say that by itself abstraction does not add anything and claim there are just 3 pillars. But abstraction is like a wiring point combining the remaining pillars: 
 
-Encapsulation helps abstraction by minimizing the details a class consumer should care about.
+- Encapsulation helps abstraction by maximizing the amount of private stuff
+- Inheritance allows generalisation. It's one of the ways of implementing abstraction, because in order to use a child all we have to care about is the parent (polymorphism).
 
-Inheritance allows generalisation. It's one of the ways of implementing abstraction, because in order to use a child all we have to care about is the parent (polymorphism).
+--
 
 What does a batman and batmobile have in common? They can both move. If we wanted to command both in the same way, we could derive both from the same base class `Mover`. However, a batmobile is also vehicle and due to being able to inherit only one class in C#, we cannot achieve what we want yet.
 
-Inheritance is a good to abstract away the structure of things. However, it falls flat in this scenario.
+Inheritance is a poor abstraction, because it often provides implementation with it. What if we don't want any implementation? Is there such a thing as a "pure abstraction"?
 
 #### Interface
 
-When classes do the same thing, but differently (and there is no default implementation), we use an **interface**. Just like an abstract class, it will include methods without a body, but unlike a class- it will not allow any implementation (fields or methods with a body).
+When classes do the same thing, but differently (and there is no default implementation), we should use an **interface**. Just like an abstract class, it will include methods without a body, but unlike a class- it will not allow any implementation (fields or methods with a body).
 
 Interface name should be based on the behavior it abstracts away. We want to move something- thus `Moveable`. In C#, it's conventional to name an interface with a capital `I` at the start. `IMoveable`:
 
@@ -613,7 +615,7 @@ public class Batman: IMoveable
 }
 ```
 
-Also all `Vehicle`s can be moved:
+Let's apply the interface to `Vehicle` as well:
 
 ```cs
 public class Vehicle: IMoveable
@@ -625,7 +627,7 @@ public class Vehicle: IMoveable
 }
 ```
 
-Implementing an interface does not require any special keyword. And as you noticed, given we are in an abstract class, we're not forced implement an interface as long as we have an abstract method for it.
+Implementing an interface does not require any special keyword. And as you noticed, given we are in an abstract class, we're not forced to implement an interface as long as we have an abstract method for it.
 
 So what? Regardless of being two very different things, batman and batmobile can meet in the same location with a single command:
 
@@ -675,6 +677,8 @@ public class Batman: IMoveable, ILocatable
 
 Isn't it a bit strange to see an interface with data (properties)? Actually, interface is an abstraction on behavior and properties are just setter and getter *methods*, therefore interface still works. Don't mix properties on an interface with properties on a class. The difference is that properties on an interface will need to be replicated on every class that implements it, unlike properties on a class.
 
+**Interface is hands down the best abstraction**, because it does not come with any implementation overhead. When in doubt of whether you should use inheritance or an interface, you should probably pick a safe route- an interface.
+
 ## Composition
 
 Before finishing this lesson, it's worth talking about **composition**- making bigger objects from smaller ones. There are 2 use cases for composition:
@@ -716,6 +720,12 @@ public class Vehicle: IMoveable, ILocatable
     }
 }
 ```
+
+## Final Words
+
+Object Oriented Programming is not the answer to all the problems. It is just another tool in your toolbox to solve problems. In different scenarios you will need different tools and you should be open to learning them as long as they solve your problem.
+
+Just using classes and objects don't make you a proficient user of OOP. The essence of OOP lies in understanding that it is not meant for a machine, but for another person to understand. There is another acronym for OOP- POO. **P**rogramming f**O**r **O**thers. It's all about simplicity, modularity and empathy of a reader.
 
 ## Homework
 
