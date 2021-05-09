@@ -516,7 +516,22 @@ If you try to class `new Vehicle` now you will get an error message: `Cannot cre
 
 ### Homework
 
-Animal kingdom is a wonderful way of illustrating OOP concepts. Simulate different behaviors of animals, their interactions using the OOP principles you learned today.
+Your application needs logging. Logging can have 2 sources:
+- File
+- Console
+
+You can log at different levels as well:
+- Info
+- Warn
+- Error
+
+In lesson 4 (recipe application of winforms) add logging for:
+
+- Every exception thrown should also be logged as warning
+- Unhandled exception should be logged as error
+- Based on logs it should be clear what happened throughout the program
+
+Implement both loggers, but choose 1 which will be used consistently throughout the application.
 
 ## Did You Understand the Topic?
 
