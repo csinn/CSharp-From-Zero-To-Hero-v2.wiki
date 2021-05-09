@@ -626,7 +626,6 @@ public class Vehicle: IMoveable
     public abstract void MoveTo(double x, double y, double z);
 }
 ```
-<img src="images/month2/Batman-and-Batmobile.jpg" alt="Batman and Batmobile" width="400" height="225">
 
 Implementing an interface does not require any special keyword. And as you noticed, given we are in an abstract class, we're not forced to implement an interface as long as we have an abstract method for it.
 
@@ -675,6 +674,8 @@ public class Batman: IMoveable, ILocatable
     }
 }
 ```
+
+<img src="images/month2/Batman-and-Batmobile.jpg" alt="Batman and Batmobile" width="400" height="225">
 
 Isn't it a bit strange to see an interface with data (properties)? Actually, interface is an abstraction on behavior and properties are just setter and getter *methods*, therefore interface still works. Don't mix properties on an interface with properties on a class. The difference is that properties on an interface will need to be replicated on every class that implements it, unlike properties on a class.
 
