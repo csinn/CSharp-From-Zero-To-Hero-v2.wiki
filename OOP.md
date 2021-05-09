@@ -761,8 +761,8 @@ Implement both loggers, but choose 1 which will be used consistently throughout 
 - When should we apply inheritance?
 - Give an example of polymorphism.
 - How is abstraction similar to polymorphism and encapsulation?
-- What is the best Abstraction
-- When should you use an Interface
+- What is the best Abstraction?
+- When should you use an Interface?
 - How to prevent class from being initialized? (2 ways)
 - Why do we need virtual methods? Are methods virtual by default?
 - Why is the default access modifier on a class private?
