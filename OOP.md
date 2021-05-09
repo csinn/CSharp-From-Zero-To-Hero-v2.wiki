@@ -675,7 +675,7 @@ public class Batman: IMoveable, ILocatable
 }
 ```
 
-<img src="images/month2/Batman-and-Batmobile.jpg" alt="Batman and Batmobile" width="400" height="225">
+<img src="images/month2/Batman-and-Batmobile.jpg" alt="Batman and Batmobile" width="800" height="450">
 
 Isn't it a bit strange to see an interface with data (properties)? Actually, interface is an abstraction on behavior and properties are just setter and getter *methods*, therefore interface still works. Don't mix properties on an interface with properties on a class. The difference is that properties on an interface will need to be replicated on every class that implements it, unlike properties on a class.
 
