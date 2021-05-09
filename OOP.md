@@ -626,6 +626,7 @@ public class Vehicle: IMoveable
     public abstract void MoveTo(double x, double y, double z);
 }
 ```
+<img src="images/month2/Batman-and-Batmobile.jpg" alt="Batman and Batmobile" width="400" height="225">
 
 Implementing an interface does not require any special keyword. And as you noticed, given we are in an abstract class, we're not forced to implement an interface as long as we have an abstract method for it.
 
