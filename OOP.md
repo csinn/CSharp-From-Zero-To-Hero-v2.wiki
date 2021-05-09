@@ -371,7 +371,7 @@ public class Vehicle
 }
 ```
 
-Inheritance in C# is done using a colon(`:`) symbol. When we inherit another class, the child class constructor must choose which constructor of a parent will be used during the initialization of a new object and forward data to it. This is done using a `base` keyword (parent ctor is called a base ctor).
+Inheritance in C# is done using a colon(`:`) symbol. When we inherit another class, the child class constructor must choose which constructor of a parent will be used during the initialization of a new object and forward data to it. This is done using a `base` keyword (parent ctor is called a base ctor). In C#, only one class can be inherited. However, a child class can be inherited as well, infinitely deep.
 
 Car:
 
@@ -508,11 +508,67 @@ If you try to class `new Vehicle` now you will get an error message: `Cannot cre
 
 ### Polymorphism
 
+**Polymorphism** is the third pillar of OOP. It says that objects, deriving from the same thing can be treated either as concrete or as a base type. In other words- the same object can have multiple (poly) shapes (morph).
 
+In practice, this means that we can create any vehicle by assigning it to a...
+
+... generalised type
+
+```cs
+Vehicle batship = new Ship("Batship Black", 300);
+```
+
+... or a specialized type 
+
+```cs
+Ship batship = new Ship("Batship Black", 300);
+```
+
+Regardless of definition, we can still use what a `Vehicle` class has, for example:
+
+```cs
+batship.MoveTo(1,1,0);
+```
+
+The same applies to a car and any other vehicle:
+
+```cs
+Vehicle batmobile = new Car(...);
+```
+
+```cs
+Car batmobile = new Car(...);
+```
+
+A batmobile can be moved as well:
+
+```cs
+batship.MoveTo(1,1,0);
+```
+
+You might wonder: "We can choose either type- so what?". Both a car and a ship have 2 forms, 1 of which is shared. The beauty of it all is that in order to move both, we don't need to care whether it is a `Car` or a `Ship`.
+
+If our hero wanted to call all `Vehicle`s at its location, they could:
+
+```cs
+Vehicles[] vehicles = {batship, batmobile};
+foreach(var vehicle in vehicles)
+{
+    vehicle.MoveTo(heroX, heroY, heroZ);
+}
+```
+
+We moved both a `batship` and a `batmobile` without caring which one we are moving, because they can be treated as the same type- `Vehicle`.
+
+So what? Imagine if you didn't have the ability to override a `MoveTo` method and would need to pick the right implementation based on the class an object implements. You would need at least one if statement! Polymorphism ensures simplicity and fluidity of code by eliminating the need to care about the specialized types.
 
 ### Abstraction
 
+Abstraction is the fourth pillar of OOP. Some say that by itself it does not add anything, therefore they claim there are just 3 pillars. But abstraction is like a wiring point combining the remaining pillars (we will come back to it at the end of this section).
 
+**Abstraction** is the idea that in order to interact with objects, we don't need to know about their implementation.
+
+What does a batman and batmobile have in common? They can both move. We could derive both from the same 
 
 ### Homework
 
