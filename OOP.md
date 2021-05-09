@@ -564,13 +564,160 @@ So what? Imagine if you didn't have the ability to override a `MoveTo` method an
 
 ### Abstraction
 
-Abstraction is the fourth pillar of OOP. Some say that by itself it does not add anything, therefore they claim there are just 3 pillars. But abstraction is like a wiring point combining the remaining pillars (we will come back to it at the end of this section).
+Abstraction is the fourth pillar of OOP. Some say that by itself it does not add anything and claim there are just 3 pillars. But abstraction is like a wiring point combining the remaining pillars.
 
-**Abstraction** is the idea that in order to interact with objects, we don't need to know about their implementation.
+**Abstraction** is the idea: in order to interact with objects, we don't need to know about their implementation.
 
-What does a batman and batmobile have in common? They can both move. We could derive both from the same 
+Encapsulation helps abstraction by minimizing the details a class consumer should care about.
 
-### Homework
+Inheritance allows generalisation. It's one of the ways of implementing abstraction, because in order to use a child all we have to care about is the parent (polymorphism).
+
+What does a batman and batmobile have in common? They can both move. If we wanted to command both in the same way, we could derive both from the same base class `Mover`. However, a batmobile is also vehicle and due to being able to inherit only one class in C#, we cannot achieve what we want yet.
+
+Inheritance is a good to abstract away the structure of things. However, it falls flat in this scenario.
+
+#### Interface
+
+When classes do the same thing, but differently (and there is no default implementation), we use an **interface**. Just like an abstract class, it will include methods without a body, but unlike a class- it will not allow any implementation (fields or methods with a body).
+
+Interface name should be based on the behavior it abstracts away. We want to move something- thus `Moveable`. In C#, it's conventional to name an interface with a capital `I` at the start. `IMoveable`:
+
+```cs
+public interface IMoveable
+{
+    void MoveTo(double x, double y, double z);
+}
+```
+
+Similar to inheritiance, classes which implement an interface will derive from it (`:`).
+
+A `Batman` class could look like this:
+
+```cs
+public class Batman: IMoveable
+{
+}
+```
+
+If you try to compile this code, it will error: `Interface member IMoveable.MoveTo is not implemented`. Interface is a contract and a contract must be fulfilled, else your code won't compile. In order to fulfill the contract `IMoveable`, we need to implement `MoveTo` method:
+
+```cs
+public class Batman: IMoveable
+{
+    // Properties
+    // Ctors
+    public void Move(double x, double y, double z)
+    {
+        Console.WriteLine("Batman is running");
+    }
+}
+```
+
+Also all `Vehicle`s can be moved:
+
+```cs
+public class Vehicle: IMoveable
+{
+    // properties
+    // ctors
+
+    public abstract void MoveTo(double x, double y, double z);
+}
+```
+
+Implementing an interface does not require any special keyword. And as you noticed, given we are in an abstract class, we're not forced implement an interface as long as we have an abstract method for it.
+
+So what? Regardless of being two very different things, batman and batmobile can meet in the same location with a single command:
+
+```cs
+IMoveable moveables = new []{batman, batmobile};
+
+foreach(var moveable in moveables)
+{
+    moveable.MoveTo(1,1,0);
+}
+```
+
+This illustration also applies to polymorphism. As mentioned before, abstraction is related to all other pillars.
+
+Another benefit of interfaces is that you can implement as many of them as you want. In our case, another common thing that batman and batmobile have in common is that both are locatable. Let's create `ILocatable` interface:
+
+```cs
+public interface ILocatable
+{
+    public double X{get;}
+    public double Y{get;}
+    public double Z{get;}
+}
+```
+
+Implementing the two interfaces will look like this:
+
+```cs
+public class Batman: IMoveable, ILocatable
+{
+    public double X{get; private set;}
+    public double Y{get; private set;}
+    public double Z{get; private set;}
+
+    // Properties
+    // Ctors
+    public void Move(double x, double y, double z)
+    {
+        Console.WriteLine("Batman is running");
+
+        X = x;
+        Y = y;
+        Z = z;
+    }
+}
+```
+
+Isn't it a bit strange to see an interface with data (properties)? Actually, interface is an abstraction on behavior and properties are just setter and getter *methods*, therefore interface still works. Don't mix properties on an interface with properties on a class. The difference is that properties on an interface will need to be replicated on every class that implements it, unlike properties on a class.
+
+## Composition
+
+Before finishing this lesson, it's worth talking about **composition**- making bigger objects from smaller ones. There are 2 use cases for composition:
+
+- Some values are just too closely related together and they fit better under another object
+- Class is too complex and its behavior needs to be split in components
+
+In our scenario, x, y and z form a concept of a location. Therefore, instead of passing 3 variables all the time, we could group them under one class- `Location`:
+
+```cs
+public class Location
+{
+    public double X{get;}
+    public double Y{get;}
+    public double Z{get;}
+
+    public Location(double x, double y, double z)
+    {
+        X = x;
+        Y = y;
+        Z = z;
+    }
+}
+```
+
+The implementation of the two interfaces will now be simplified:
+
+```cs
+public class Vehicle: IMoveable, ILocatable
+{
+    // properties
+    public Location Location{get; private set;}
+    //...
+    // ctor
+
+    public void MoveTo(Location location)
+    {
+        Location = location;
+    }
+}
+```
+
+## Homework
 
 Your application needs logging. Logging can have 2 sources:
 - File
@@ -609,3 +756,4 @@ Implement both loggers, but choose 1 which will be used consistently throughout 
 - How to prevent class from being initialized? (2 ways)
 - Why do we need virtual methods? Are methods virtual by default?
 - Why is the default access modifier on a class private?
+- In OOP sense, is car wreck a vehicle?
