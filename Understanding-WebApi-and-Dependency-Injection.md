@@ -473,6 +473,8 @@ public static class ModuleBSetup
 
 Dependency Inversion is a principle which suggests to depend on abstractions, rather than implementations. It matters, because otherwise our code becomes a coupled mess, making changes will become hard. Dependency injection is a design pattern which implements Dependency Inversion Principle. Usually, we expose dependencies as abstractions in a constructor and inject them once, during the bootstrap of an application. Inversion of Control container helps to manage the lifetimes of dependencies, through 3 scopes: transient, scoped and singleton. In WebApi `ConfigureServices` is the method in which DI happens through `IServiceCollection`. We usually don't pass `IServiceCollection` to other methods- instead, we use extension methods in order to inject the features we want.
 
+Don't blindly apply an interface to every single class. Remember- abstractions are supposed to hide implementation details. If you are making an interface on top of a model- that is usually a bad idea- it does not really hide anything. Also, simple static methods don't need an abstraction as well. DIP through DI is a powerful tool, but with great power comes great responsibility. Use it wisely.
+
 ## Homework
 
 This time, you will have to simulate a WebService which keeps track of your electric bill.
@@ -502,3 +504,4 @@ This time, you will have to simulate a WebService which keeps track of your elec
 - Where does DI happen in WebApi?
 - What is the difference between: Singleton, Transient and Scoped dependencies?
 - How to use `IServiceCollection` to get a dependency?
+- What is an extension method?
