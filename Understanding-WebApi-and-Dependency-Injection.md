@@ -382,17 +382,97 @@ app.Run();
 
 ## Slicing WebApi
 
+WebApi makes heavy use of Dependency Inection. There are two main parts which we can control.
+
 ### Startup
 
-
+All boot strap logic sits in `Statups.cs` class. When complexity grows, you might consider moving the logic elsewhere- for example `/Bootstrap` folder.
 
 #### ConfigureServices
 
+Dependencies are injected in `public void ConfigureServices(IServiceCollection services)` method. If you create a project based on a WebApi template, the only injected thing that you will see is `services.AddControllers();`. Controllers need to be created too after all and that's the way they are set in WebApi. In fact, they are a scoped dependency- they get created per request.
 
+#### Configure
 
-#### Setup
+**Middleware**- is actions which happen before or after something in the request lifetime. You can configure middleware in `public void Configure(IApplicationBuilder app, IWebHostEnvironment env)` method. Default middleware in that method usually involves routing, error page, authorization. In future chapters we may cover it, but it is not something you will be working with on a daily basis.
 
+#### Common Injections and the Power of Extension Methods
 
+You can create a WebApi creating controllers in exactly the way you want and inject any kind of dependencies. However, if you injected everything inside of a `ConfigureServices` method, you would soon be overwhelmed by the amount of dependencies.
+
+Did you notice how services usually does not go as an argument, but instead we always simply call something fromt it? If you hover your mouse over `services.AddControllers()` you will see `(Extension)` written next to it. What are extension methods?
+
+**Extension method**- is a method which allows to extend an existing type. Extend here does not mean inheritance, but it means adding extra behavior, as if it was there all the time.
+
+Extension methods must be inside a static class. The method itself must be static too. Therefore, ideally, you should avoid involving unrelated dependencies in extension methods- just work with one target. Extension method is like a normal method, but the target to extend needs to have a `this` keyword before its type and must be the first argument. Let's make our extension method!:
+
+```cs
+public static class StringExtensions
+{
+    // If input is "kaisinel" it return "Kaisinel".
+    public static string ToName(this string text)
+    {
+        return text[0].ToString().ToUpper() + text.SubString(1);
+    }
+}
+```
+
+When there are too many dependencies, yet they are logically related, we should move them to another static class with an extension method and use that instead of listing all the abstraction and implementations. It's not a detail we want to know all the time, instead, it's more convenient to know what modules are injected. If we want to know more, we will look at the injected module.
+
+For example, this:
+
+```cs
+public void ConfigureServices(IServiceCollection services)
+{
+    // ModuleA
+    services.AddTransient<IDependencyA1, DependencyA1>();
+    services.AddTransient<IDependencyA2, DependencyA2>();
+    services.AddTransient<IDependencyA3, DependencyA3>();
+
+    // ModuleB
+    services.AddTransient<IDependencyB1, DependencyB1>();
+    services.AddTransient<IDependencyB2, DependencyB2>();
+}
+```
+
+Can be refactored to this:
+
+```cs
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddModuleA();
+    services.AddModuleB();
+}
+```
+
+where `AddModuleA` and `AddModuleB` are extension methods to `IServiceCollection` inside `ModuleASetup` and `ModuleBSetup` classes within `/BootStrap` folder:
+
+```cs
+public static class ModuleASetup
+{
+    public static void AddModuleA(this IServiceCollection services)
+    {
+        services.AddTransient<IDependencyA1, DependencyA1>();
+        services.AddTransient<IDependencyA2, DependencyA2>();
+        services.AddTransient<IDependencyA3, DependencyA3>();
+    }
+}
+```
+
+```cs
+public static class ModuleBSetup
+{
+    public static void AddModuleA(this IServiceCollection services)
+    {
+        services.AddTransient<IDependencyB1, DependencyB1>();
+        services.AddTransient<IDependencyB2, DependencyB2>();
+    }
+}
+```
+
+## Summary
+
+Dependency Inversion is a principle which suggests to depend on abstractions, rather than implementations. It matters, because otherwise our code becomes a coupled mess, making changes will become hard. Dependency injection is a design pattern which implements Dependency Inversion Principle. Usually, we expose dependencies as abstractions in a constructor and inject them once, during the bootstrap of an application. Inversion of Control container helps to manage the lifetimes of dependencies, through 3 scopes: transient, scoped and singleton. In WebApi `ConfigureServices` is the method in which DI happens through `IServiceCollection`. We usually don't pass `IServiceCollection` to other methods- instead, we use extension methods in order to inject the features we want.
 
 ## Homework
 
