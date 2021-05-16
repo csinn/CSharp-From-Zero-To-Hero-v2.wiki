@@ -189,9 +189,8 @@ foo.FooBar(); // works!
 Once again, by simply exposing an interface as a dependency in the constructor- we unlocked the possibility of injecting other implementations to that class.
 
 Internally creating dependencies does simplify things, but it is a very short term solution- we get tied with the dependency the `new` creates. **New is glue. Avoid creating dependencies internally.**
-257x165
 
-<image alt="New is glue. Glue monster" src="./images/month2/Glue-Monster.png" width=165px height=257/>
+<img alt="New is glue. Glue monster" src="./images/month2/Glue-Monster.png" width=165px height=257/>
 
 Let's go back to the `ToDo` example and make it DI-compliant:
 
