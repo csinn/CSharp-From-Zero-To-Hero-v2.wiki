@@ -2,13 +2,13 @@
 
 Have you ever used a plug to power some lightbulb up? I have as well. Did you know that there is a lot going on, until the electricity reaches your house?
 
-![The steps electricity takes to reach us](images\month2\how-electricity-gets-to-your-home.jpg)
+![The steps electricity takes to reach us](./images/month2/how-electricity-gets-to-your-home.jpg)
 
 I did not know that!
 
 However, that does not change the outcome- we can both turn the lights on and off knowing just the direct point of interaction- the plug.
 
-![When turning a lamp on and off, we don't need to care about a powerplant](\images\month2\Lamp-Ok.png)
+![When turning a lamp on and off, we don't need to care about a powerplant](./images/month2/Lamp-Ok.png)
 
 Imagine if we didn't have this luxury and had to configure the outlet according to the power plant nearby. Or worse- make a call to it explaining our needs. It might be not a big deal if we had to do it once. But things break. When electric plug breaks- you don't contact your electric provider- you just replace the plug.
 
@@ -22,7 +22,7 @@ If we don't conciously think about the amount of dependencies and complexity whe
 
 Ever-changing requirements is what makes modern software development hard. We're expected to make rapid changes happen. However, changes should not be something to be affraid of- embrace them- they will happen. In big systems, one logical unit usually depends on another, that depends from another and so on, so forth. What happens if an element at the bottom of a chain is no longer needed? -It affects the whole chain!
 
-![ToDoController depends on ToDoService, depends on ToDoRepository](\images\month2\No-DI.png)
+![ToDoController depends on ToDoService, depends on ToDoRepository](./images/month2/No-DI.png)
 
 In code, it looks like this:
 
@@ -191,7 +191,7 @@ Once again, by simply exposing an interface as a dependency in the constructor- 
 Internally creating dependencies does simplify things, but it is a very short term solution- we get tied with the dependency the `new` creates. **New is glue. Avoid creating dependencies internally.**
 257x165
 
-<image alt="New is glue. Glue monster" src=".\images\month2\Glue-Monster.png" width=165px height=257/>
+<image alt="New is glue. Glue monster" src="./images/month2/Glue-Monster.png" width=165px height=257/>
 
 Let's go back to the `ToDo` example and make it DI-compliant:
 
@@ -267,11 +267,11 @@ var controller = new ToDoController(service);
 
 The dependencies pointing in the same direction:
 
-![ToDoController depends on ToDoService, depends on ToDoRepository](\images\month2\No-DI.png)
+![ToDoController depends on ToDoService, depends on ToDoRepository](./images/month2/No-DI.png)
 
 Now have inverted arrows, thus the name- Dependency Inversion:
 
-![Inverted arrows of dependencies](\images\month2\Yes-DI.png)
+![Inverted arrows of dependencies](./images/month2/Yes-DI.png)
 
 The beauty this diagram illustrates is the direction of arrows- always pointing towards an interface. If an interface in between forces the consumer and provider both point to the same place- **they will never have more than one dependency- an interface**.
 
