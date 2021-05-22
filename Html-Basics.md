@@ -410,17 +410,17 @@ For example, this image appear above the logo.
 How to place both in the same line? We can nest an image inside the paragraph:
 
 ```html
-<p display>
+<p>
     By happy, be mindful. Love the life.
-    <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" width=50px display>
+    <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" width=50px>
 </p>
 ```
 
 And see this:
 
-<p display>
+<p>
     By happy, be mindful. Love the life.
-    <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" width=50px display>
+    <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" width=50px>
 </p>
 
 <p style="font-size:2rem">Congratulations! You know the basics of HTML!</p>
