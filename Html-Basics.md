@@ -6,7 +6,7 @@ Make sure you have [Visual Studio Code](https://code.visualstudio.com/) installe
 
 ## Introduction
 
-HTML is a hyper text markup language which allows content to be rendered on websites. The usefulness for is in development is unriveled and it does not really have any competition. It doesn't even matter if you focus on backend- no- it doesn't even matter if you don't program at all- knowing HTML is a good skill to have regardless. Let's learn together by making a personal website!
+HTML is a hypertext markup language, which means that you can make interactive documents- websites. The usefulness for is in development is unriveled and it does not really have any competition. It doesn't even matter if you focus on backend- no- it doesn't even matter if you don't program at all- knowing HTML is a good skill to have regardless. Let's learn together by making a personal website!
 
 ## It's Just a file
 
