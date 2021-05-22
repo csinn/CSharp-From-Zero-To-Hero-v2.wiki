@@ -146,10 +146,9 @@ class Foo
 {
     private readonly IBar _bar;
 
-    public Foo()
+    public Foo(IBar bar)
     {
-        // Hard dependency
-        _bar = new Bar();
+        _bar = bar;
     }
 
     // Do logic which involves Bar + a bit extra.
