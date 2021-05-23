@@ -360,6 +360,16 @@ However, as you can see there are quite some more tests.
 
 Here is a quick summary of each test type:
 
+| Test        | Description                                                                                                                              |
+|-------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| Unit        | Tests a single function                                                                                                                  |
+| Integration | Tests a single function in unison with dependent components                                                                              |
+| Smoke       | Shallow, happy path test just to see if a component (usually a process) is able to respond                                               |
+| System      | Testing a running system in the same way a client would call it                                                                          |
+| Regression  | A pack of tests either manually or automated, repeated against a part of system that changed                                             |
+| Performance | Tests to verify if system meets speed (response time) and memory (how much memory does it consume, what load it can handle) requirements |
+| Security    | Either a scan performed by a tool or a manual attack by an inside person to detect system vulnerabilities                                |
+
 ## Best Practices
 
 ### Do
