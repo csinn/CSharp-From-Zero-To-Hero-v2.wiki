@@ -14,6 +14,7 @@ Unit test is a test for a unit. In other words- it tests one thing. The smallest
 - **First line of defence against bugs**- it's true that tests won't catch all bugs, but they will catch a lot of bugs before they even come into surface.
 - **Localise mistakes**- if you write unit tests- you will know not just that code fails, but which function does not give the expected results and why.
 - **Helps you practice programming**- writing code is definitely more challenging than manually clicking through a series of steps. Automated that process requires a good understanding of it. Most importantly, automating stuff will make you a better programmer.
+- **Cheap**- finding a bug before releasing the code is cheap. Fixing a bug after releasing code is always expensive at best, at worst- it damages your reputation.
 
 ![The cost of tests- finding bugs is cheap](./images/month2/Cost-Of-Tests.png)
 
