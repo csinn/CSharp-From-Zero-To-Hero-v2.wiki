@@ -1,6 +1,10 @@
 ## Introduction
 
-Professional programming is all about writing high quality code. Giving proof that the code you wrote works is an essential part of it. In today's lesson we will learn how to use tests to ensure expected behavior and quality.
+Professional programming is all about writing high quality code. Giving proof that the code you wrote works is an essential part of it. In today's lesson we will learn how to use unit tests to ensure expected behavior and quality.
+
+## What is a Unit Test?
+
+Unit test is a test for a unit. In other words- it tests one thing. The smallest unit which we can test is a function. A unit test ideally tests a single function, in isolation from all other dependencies.
 
 ## Why Automated Tests?
 
@@ -9,6 +13,9 @@ Professional programming is all about writing high quality code. Giving proof th
 - **Fool proof**- if you have tests in place, changes are less likely to break things- your tests will prevent from doing unintentional.
 - **First line of defence against bugs**- it's true that tests won't catch all bugs, but they will catch a lot of bugs before they even come into surface.
 - **Localise mistakes**- if you write unit tests- you will know not just that code fails, but which function does not give the expected results and why.
+- **Helps you practice programming**- writing code is definitely more challenging than manually clicking through a series of steps. Automated that process requires a good understanding of it. Most importantly, automating stuff will make you a better programmer.
+
+![The cost of tests- finding bugs is cheap](./images/month2/Cost-Of-Tests.png)
 
 ## The 3 Options
 
@@ -296,6 +303,8 @@ public static IEnumerable<object[]> ExpectedDistancesBetweenPoints
 }
 ```
 
+We introduced a new element here- `yield`. Yield loads each item in a collection in a lazy way. There are no 6 test scenarios here. When 1 of them is required- it will be created and loaded and then the next one and so on, so forth. We don't need to have all 6 scenarios created all at once and yield helps us to achieve just that. This is called **lazy loading**- or loading on demand.
+
 And the new version of the test will look like this:
 
 ```cs
@@ -340,3 +349,269 @@ public void Distance_WhenOtherPointIsNull_ThrowsArgumentNullException()
 ```
 
 Here, we introduced a new element in code- `Action`. Action allows to store methods as arguments. `() => anyPoint.DistanceTo(nullPoint)` stored the evaluation of a distance into `distanceToNullPoint` variable. `Assert.Throws<ArgumentNullException>` specified the expected exception and passing the `Action` as an argument tried executing the function. The function failed, the method caught the exception and verified it and all is well- test passed.
+
+## Others Kinds of Tests
+
+Unit tests is the most common type of tests- which ideally should be written for every function we implement.
+
+![The types of tests. Unit tests- are the most common type](./images/month2/Testing-Pyramid.jpg)
+
+However, as you can see there are quite some more tests.
+
+Here is a quick summary of each test type:
+
+## Best Practices
+
+### Do
+
+- One act per test case
+- Cleanup after tests
+- Make test fast
+- Make test reproducable
+- Test one (logical) thing
+
+*Logical thing refers to a unit under test. If the output consists of multiple properties that you need to verify- it's fine having an assert per each property.*
+
+### Avoid
+
+- Shared state. 
+
+### Don't
+
+- Complicate your tests. In that case, you will need to test the tests.
+
+## TDD
+
+This lesson is titled "TDD". It stands for Test Driven Development. A common misconception is to think that if we are writing tests- it means we are doing TDD. That is not true!
+
+TDD- as the name implies- makes tests drive the development process. It means that we start from a test and only then write actual code. How can we write a test for something that is yet to exist?
+
+A test is a sandbox not just for testing if code works, but also coming up with a design. Here is how it works:
+
+1. Create a test. Create classes that don't exist and call non-existing methods on them. Know what you expect and verify that.
+2. The test will not compile- it's a failing test.
+3. Make test compile by creating (or generating) the needed classes and functions.
+4. Run the test. It will compile- but fail.
+5. Implement the code in the most simple way possible
+6. Run the test. It will pass.
+7. Refactor code.
+8. Run the test. It will pass.
+9. Repeat...
+
+The flow above is Red-Green-Refactoring and is the essence of TDD.
+
+You might think that this is a waste of time and makes no sense. I thought so too when I first heard about it! However, the only complexity here is just a matter of getting into a habbit of solving problems that way.
+
+TDD is good, because:
+- It gives us more time to design the code the way we want (in a test)
+- Will enforce us to write a test (because it comes before code)
+- Is minimalistic- we will write just enough code to pass the test
+
+### TDD in Action
+
+Our `Point` implementation was great! However, now we need to go one step further and calculate a distance of a certain route.
+
+Let's apply TDD and implement a `Route` class.
+
+A route is made of points. Our route will not change over time. It must include 2 or more points.
+
+Requirement one- support for 2+ points:
+
+```cs
+[Fact]
+public void NewRoute_StartsWithMultiplePoints()
+{
+    var routePoint1 = new Point(0, 0);
+    var routePoint2 = new Point(0, 1);
+    var routePoints = new []{routePoint1, routePoint2};
+
+    var route = new Route(routePoints);
+
+    Assert.Contains(routePoint1, route.Path);
+    Assert.Contains(routePoint2, route.Path);
+}
+```
+
+This code won't compile, because `Route` is a non-existing class. We will need to create it:
+
+```cs
+public class Route
+{
+    public Point[] Path { get; }
+
+    public Route(Point[] path)
+    {
+        Path = path;
+    }
+}
+
+```
+
+The code compiles and the test passes. Well done!
+
+Let's continue with requirement two- must be at least 2 points. If it is less than that- it should throw `InvalidRouteException`:
+
+```cs
+[Theory]
+[MemberData(nameof(InvalidRoutes))]
+public void NewRoute_WhenLessThan2PointsOrNull_ThrowsInvalidRouteException(Point[] routePoints)
+{
+    Action newRoute = () => new Route(routePoints);
+
+    Assert.Throws<InvalidRouteException>(newRoute);
+}
+```
+
+```cs
+public static IEnumerable<object[]> InvalidRoutes
+{
+    get
+    {
+        yield return new object[] { null };
+        yield return new object[] { new Point[0] };
+        yield return new object[] { new [] { new Point(0, 0) }};
+    }
+}
+```
+
+The code won't compile- failing test. Let's add an exception class:
+
+```cs
+public class InvalidRouteException : Exception
+{
+    public InvalidRouteException() : base("Null points")
+    {
+    }
+
+    public InvalidRouteException(int pointsCount) : base("A route must have at least 2 points, but was "+ pointsCount)
+    {
+    }
+}
+```
+
+Code compiles, test fails. Let's update the constructor to validate the path:
+
+```cs
+public class Route
+{
+    public Point[] Path { get; }
+
+    public Route(Point[] path)
+    {
+        if (path == null) throw new InvalidRouteException();
+        if (path.Length < 2) throw new InvalidRouteException(2
+        
+        Path = path;
+    }
+}
+```
+
+Tests pass!
+
+Lastly- the whole reason for implementing `Route` is calculating the total distance of it.
+
+```cs
+[Theory]
+[MemberData(nameof(ExpectedPathDistances))]
+public void CalculateDistance_ReturnsASumOfDistancesBetweenAdjacentPoints(Point[] routePoints, double expectedDistance)
+{
+    var route = new Route(routePoints);
+
+    var distance = route.CalculateDistance();
+
+    const int precision = 2;
+    Assert.Equal(expectedDistance, distance, precision);
+}
+```
+
+```cs
+public static IEnumerable<object[]> ExpectedPathDistances
+{
+    get
+    {
+        yield return new object[]
+        {
+            new[]
+            {
+                new Point(0, 0),
+                new Point(0, 1),
+            },
+            1
+        };
+
+        yield return new object[]
+        {
+            new[]
+            {
+                new Point(0, 0),
+                new Point(0, 1),
+                new Point(0, 0),
+            },
+            2
+        };
+    }
+}
+```
+
+It's worth noting the simplicity of the test input. We did not add a whole bunch of scenarios for routes with 4, 10 or 20 points- it does not change the behavior at all! If route works on 2 and 3 points- it should work for all other points. 2 points might not involve a loop- therefore a scenario for 3 poitns was also included. Also note the simplicity of points themselves. The most simple scenario was taken- distance between points = 1- because we have already testing the distance between points calculation already.
+
+If you run the test- it won't compile- failed test. Add a method `CalculateDistance` to `Route` class. Code compiles, but the test fails. Implement the method- see how this and all other tests now pass.
+
+```cs
+public class Route
+{
+    public Point[] Path { get; }
+
+    public Route(Point[] path)
+    {
+        if (path == null) throw new InvalidRouteException();
+        if (path.Length < 2) throw new InvalidRouteException(2
+        
+        Path = path;
+    }
+
+    public double CalculateDistance()
+    {
+        double totalDistance = 0;
+
+        for (int i = 0; i < Path.Length-1; i++)
+        {
+            var currentPoint = Path[i];
+            var nextPoint = Path[i + 1];
+            var distance = currentPoint.DistanceTo(nextPoint);
+            totalDistance += distance;
+        }
+
+        return totalDistance;
+    }
+}
+```
+
+Like this, you can add as many requirements as you want, with a near 100% trust that the code works as before.
+
+Incremental development is the true power of TDD.
+
+## Summary
+
+Tests are great, because they are the best proof that our code works not just on our machine. Tests are the first net against bugs. Tests are useful for more reasons than just catching bugs, this includes: documentation, improvement for your skill as a programmer, fast development, ... Don't trust tests 100%, manually test from time to time as well. Have the majority of tests in unit tests format. Try to write tests before writing code, this will ensure that you don't forget writing tests for the code you wrote. This will also ensure that you don't write more code than you need.
+
+## Did You Understand the Topic?
+
+- What is a unit test?
+- What is TDD?
+- Why do we need tests?
+- Should we trust tests 100%
+- What are the 3 steps in tests?
+- What are the 3 testing frameworks?
+- What is xUnit?
+- What is the difference between a fact and a theory?
+- What other kinds of tests are there?
+- What is the difference between just writing tests and practicing TDD?
+- Why do we need TDD?
+- Why is `nameof` useful?
+- Why is `yield` useful in tests?
+
+## Homework
+
+Refer to [Lesson 8 homework](https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Understanding-WebApi-and-Dependency-Injection#homework)
+ and unit test it. 
