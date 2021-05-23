@@ -605,6 +605,8 @@ Incremental development is the true power of TDD.
 
 Tests are great, because they are the best proof that our code works not just on our machine. Tests are the first net against bugs. Tests are useful for more reasons than just catching bugs, this includes: documentation, improvement for your skill as a programmer, fast development, ... Don't trust tests 100%, manually test from time to time as well. Have the majority of tests in unit tests format. Try to write tests before writing code, this will ensure that you don't forget writing tests for the code you wrote. This will also ensure that you don't write more code than you need.
 
+Example code can be found [here](https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/tree/Lesson/9/TDD-Prep).
+
 ## Did You Understand the Topic?
 
 - What is a unit test?
