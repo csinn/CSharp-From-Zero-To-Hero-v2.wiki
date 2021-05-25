@@ -427,6 +427,22 @@ And see this:
 
 In the [next lesson- CSS](./Css-Basics.md), we will learn how to style the page.
 
+## Why is My HTML Not Working?
+
+The act of going through your code, line by line is called **debugging**. Debugging is not unique to language like C#, you can debug your HTML code as well, however we will be using a different technique.
+
+There are 2 ways of debugging HTML code.
+
+### 1 - Developer Tools
+
+Every modern browser has developer tools embedded into them. In case of Chrome, if you hit `f12`, a new section will appear with a bunch of tabs. What we care about is the `Elements` tab.
+
+![HTML Inspector allows us to see how our HTML renders which element](./images/month2/HTML-Inspector.png)
+
+### 2 - HTML Validator
+
+The problem with HTML is that if it does error- you will still be able to see your full page. The problem- you won't see it the way you want and it might be difficult to find the spot that made it bad. The tool that exposes all HTML errors is HTML Validator- https://validator.w3.org/
+
 ## Did You Understand The Topic?
 
 - What is tag and why do we need it?
@@ -441,6 +457,7 @@ In the [next lesson- CSS](./Css-Basics.md), we will learn how to style the page.
 - How to scale image relatively?
 - Which one is more important: h1 or h6?
 - What happens if you render h17 tag?
+- How to debug HTML?
 
 ## Homework
 

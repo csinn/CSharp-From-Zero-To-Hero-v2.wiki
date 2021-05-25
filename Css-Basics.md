@@ -1,3 +1,15 @@
+# Introduction
+
+If HTML gives structure to a website, then CSS is what makes it pretty. CSS is cascading stylesheets- in other words- it's layers of styling that you can apply to different HTML elements.
+
+## Two Ways to Apply CSS
+
+### Inline
+
+
+
+### Selector
+
 # Meta
 
 Meta is anything that is not a part of "data" on page. This includes stylings, title and extra script files. In order to separate meta from actual content, we use a `<Head>` and `<Body>` tags.
