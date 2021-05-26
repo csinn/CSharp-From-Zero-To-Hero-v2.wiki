@@ -206,7 +206,7 @@ Therefore, all things in consideration, a typical HTML document will always have
 
 The elements we know so far fit into one of 2 categories: they either fit inside a box or they don't.
 
-**Block-level elements have a context box around them**. By default, the box will stretch through the whole width of a page and won't allow any elements appear next to it. Examples: `<h1>`, `<p>`, `<body>`, `<br>`, `<div>`...
+**Block-level elements have a context box around them**. By default, the box will stretch through the whole width of a page and won't allow any elements appear next to it. Examples: `<p>`, `<body>`, `<br>`, `<div>`...
 
 **Inline elements are something that fits in a line or next to it**. There is no magic box and it will try to appear next to another inline element. Examples: `<s>`, `<b>`, `<i>`, `<img>`...
 
@@ -219,6 +219,22 @@ Using styling, you can override the default placement of elements with block tag
 
 And a few other values can control the way elements will be laid out.
 
+`li` by default is a block level tag. If you wanted to inline them, you could:
+
+```css
+<ul>
+    <li style="display:inline">Test</li>
+    <li style="display:inline">Test</li>
+    <li style="display:inline">Test</li>
+</ul>
+```
+
+<ul>
+    <li style="display:inline">Test</li>
+    <li style="display:inline">Test</li>
+    <li style="display:inline">Test</li>
+</ul>
+
 #### Content Box
 
 Block-level items are always placed inside a content box. There are 3 ways you can format the content and the box. That is best illustrated by this image:
@@ -228,3 +244,82 @@ Block-level items are always placed inside a content box. There are 3 ways you c
 - Padding- space between content and a border;
 - Border- contour of content box;
 - Margin- space between border and the next content box or end of page.
+
+The below is self explanatory:
+
+```css
+border-width: 1px;
+border-style: solid;
+border-color: green;
+```
+
+And can be shorthanded:
+
+```css
+border: 1px solid green;
+```
+
+### Centering
+
+Centering can be done using an auto value value of a margin. For example:
+
+#### Variable-Size
+
+If you have content without constraints- you can center it by simply using text-align.
+
+For example:
+
+```css
+<h4 style="text-align: center">Center</h4>
+```
+
+<h4 style="text-align: center">Center</h4>
+
+### Fixed Size
+
+If the content is with a constraint (specified width, note 50px below), then you can use auto margins to stretch it.
+
+```css
+<p style="width: 50px; margin: 0 auto 0 auto">Center</p>
+```
+
+<p style="width: 50px; margin: 0 auto 0 auto">Center</p>
+
+It's worth explaining the order of margin. This:
+
+```css
+margin: 1 2 3 4
+```
+
+Is the same as:
+
+```css
+margin-top: 1;
+margin-right: 2;
+margin-bottom: 3;
+margin-left: 4;
+```
+
+### Images
+
+There are a few more tricks for placing images.
+
+#### Putting an Image Next To Text
+
+```css
+<img src="images/month2/FailedMerge.png" width="300px">
+```
+
+<img src="images/month2/FailedMerge.png" width="40px" style="float: left">
+<h3>Fat Trunks</h3>
+<p>Result of a failed merge</p>
+
+#### Background Image
+
+```
+
+```
+
+<div style="widght: 300px; height: 300px; background: #ffffff url(images/month2/Elector.png top left no-repeat">
+    <p>Testing background image</p>
+</div>
