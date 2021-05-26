@@ -304,22 +304,70 @@ margin-left: 4;
 
 There are a few more tricks for placing images.
 
-#### Putting an Image Next To Text
+#### Next To Text
 
 ```css
-<img src="images/month2/FailedMerge.png" width="300px">
-```
-
 <img src="images/month2/FailedMerge.png" width="40px" style="float: left">
 <h3>Fat Trunks</h3>
 <p>Result of a failed merge</p>
-
-#### Background Image
-
 ```
 
-```
+#### Background
 
-<div style="widght: 300px; height: 300px; background: #ffffff url(images/month2/Elector.png top left no-repeat">
-    <p>Testing background image</p>
+```css
+<div style="width: 280px; height: 300px; background:  url(images/month2/Electro.png) top left no-repeat">
+            <p>Testing background image</p>
 </div>
+```
+
+### Forms
+
+A form is a content box for user input. For example a contact form which has an input box and a button to send an email to.
+
+#### Input Box
+
+Input, as the name implies, is a tag for user input.
+
+For example, here is how a login form could look like:
+
+<input type="text"/>
+<input type="password"/>
+<input type="submit" value="Login">
+
+A full list of different kinds of input can be found [here](https://www.w3schools.com/tags/tag_input.asp).
+
+#### Labels
+
+Label is a special tag- a label is for something. We specify what the label is for using an id passed through `for` attribute.
+
+The login form above lacks labels- indicators what is each field for. Let's add it!
+
+```css
+<label for="Username">Username</label>
+<input id="Username" type="text"/>
+<label for="Password">Password</label>
+<input id="Password" type="password"/>
+<input type="submit" value="Login">
+```
+
+<label for="Username">Username</label>
+<input id="Username" type="text"/>
+<label for="Password">Password</label>
+<input id="Password" type="password"/>
+<input type="submit" value="Login">
+
+This works, but looks awful. Usually, labels and input boxes are one per each line- block level in other words.
+
+```css
+<label for="Username" style="display: Block">Username</label>
+<input id="Username" type="text" style="display: Block"/>
+<label for="Password" style="display: Block">Password</label>
+<input id="Password" type="password" style="display: Block"/>
+<input type="submit" value="Login" style="display: Block">
+```
+
+<label for="Username" style="display: Block">Username</label>
+<input id="Username" type="text" style="display: Block"/>
+<label for="Password" style="display: Block">Password</label>
+<input id="Password" type="password" style="display: Block"/>
+<input type="submit" value="Login" style="display: Block">
