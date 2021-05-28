@@ -312,6 +312,8 @@ There are a few more tricks for placing images.
 <p>Result of a failed merge</p>
 ```
 
+![Text next to image](./images/month2/Text-Next-To-Image.png)
+
 #### Background
 
 ```css
@@ -319,6 +321,8 @@ There are a few more tricks for placing images.
             <p>Testing background image</p>
 </div>
 ```
+
+![Background image](./images/month2/Background-Image.png)
 
 ### Forms
 
@@ -330,9 +334,11 @@ Input, as the name implies, is a tag for user input.
 
 For example, here is how a login form could look like:
 
+```css
 <input type="text"/>
 <input type="password"/>
 <input type="submit" value="Login">
+```
 
 A full list of different kinds of input can be found [here](https://www.w3schools.com/tags/tag_input.asp).
 
@@ -350,11 +356,7 @@ The login form above lacks labels- indicators what is each field for. Let's add 
 <input type="submit" value="Login">
 ```
 
-<label for="Username">Username</label>
-<input id="Username" type="text"/>
-<label for="Password">Password</label>
-<input id="Password" type="password"/>
-<input type="submit" value="Login">
+![Login Form with all elements inline](./images/month2/Login-Form-V1.png)
 
 This works, but looks awful. Usually, labels and input boxes are one per each line- block level in other words.
 
@@ -366,8 +368,4 @@ This works, but looks awful. Usually, labels and input boxes are one per each li
 <input type="submit" value="Login" style="display: Block">
 ```
 
-<label for="Username" style="display: Block">Username</label>
-<input id="Username" type="text" style="display: Block"/>
-<label for="Password" style="display: Block">Password</label>
-<input id="Password" type="password" style="display: Block"/>
-<input type="submit" value="Login" style="display: Block">
+![Login Form with all elements inline](./images/month2/Login-Form-V2.png)
