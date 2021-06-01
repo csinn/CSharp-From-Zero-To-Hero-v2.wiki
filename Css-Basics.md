@@ -66,7 +66,7 @@ There are cases when content is neither a paragraph, nor a header. In that case,
 }
 ```
 
-And lastly, you can even apply CSS whenever some action happens. For example:
+You can even apply CSS whenever some action happens. For example:
 
 ```css
 h1: hover{
@@ -74,7 +74,38 @@ h1: hover{
 }
 ```
 
-This will underline the h1 heading whenever you hover your mouse over it.
+This will underline the h1 heading whenever you hover your mouse over it. The same can applied to specific patterns, like the first line, firt word, etc.
+
+In HML, through attributes you can give id to individual elements. For example:
+
+```html
+<p id="test"></p>
+```
+
+Selectors can be applied to an element with a specific id as well. For example:
+
+```css
+#test{
+    
+}
+```
+
+Selector for any attribute in general.
+Given we have:
+
+```html
+<p title="test"></p>
+```
+
+The following selector will select the above paragraph:
+
+```css
+[title="test"] {
+
+}
+```
+
+More info can be found in [this tutorial](https://css-tricks.com/how-css-selectors-work/).
 
 ### Syntax Summary
 
