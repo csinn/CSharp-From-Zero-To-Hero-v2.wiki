@@ -619,6 +619,19 @@ We managed to use an extension method and apply on every collection. Doesn't it 
 
 **LINQ is built on top of extension methods**. Every LINQ method is just an extension method on top of `IEnumerable<T>`.
 
+Since most LINQ methods return `IEnumerable<T>`, that means you can fluently chain most of them.
+
+For example:
+
+```cs
+numbers
+    .Where(number => number % 2 == 0)
+    .Select(number => number * number)
+    .Print(); // let's assume this extension method exists
+```
+
+This code will filter only even numbers, then square then and print all the results. Fluent, elegant, readable, concise- that's LINQ for you :)
+
 ### When To Use?
 
 Are you implementing business logic or is it something more general? If it's business logic, it often does not fit as a part of an existing type. However, if it is a general extension with a feature that you always wanted on a type- go ahead and make an extension method for it.
