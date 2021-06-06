@@ -1,18 +1,18 @@
 Often programming involves processing many objects of the same type. For example: iterate through an array of people to find their average height, find a minimum number in an array, order an array of people by their age and so on. You already know how to do all that in a loop. However, loop operations are often redundant. C# is a good language, because it avoids such redundancies. In order to simplify processing of multiple objects- we use LINQ.
 
-In this lesson you will be introduced to collections: List, Dictionary and IEnumerable. Finally we will talk about generics, LINQ and extension methods. 
+In order to understand LINQ well, you will need to have foundational knowledge to collections: List, Dictionary and IEnumerable. Also, generics, LINQ and extension methods- are integral part of it all and thus we will go through it as well. 
 
 ## Collections
 
 Collections are data structures specifically designed to act as a container for items. Most collections will work just for 1 type (for example a collection of `int`, of `string` or of `Person`).
 
-3 most common collection types are: List, `Dictionary` and `IEnumerable`.
+3 most common collection types are: `List`, `Dictionary` and `IEnumerable`.
 
 ### List
 
 `List` is very similar to an array.
 
-When we create a new `List`, we need to specify a type (a list of what exactly?). For example:
+When we create a new `List`, we need to specify a type (a list *of what* exactly?). For example:
 
 List of `int`s:
 
@@ -27,6 +27,7 @@ List of `Person`s:
 ```cs
 var people = new List<Person>();
 ```
+
 The key difference between a List and an array is- it can expand dynamically without the need of re-creating it. The key methods on a list are `Add` and `Remove`.
 
 Add a single element:
@@ -74,7 +75,7 @@ Instead of storing 1 item at a time, `Dictionary` stores 2: key and value. There
 For example, let's create a `Dictionary` of people. Key- is person's id:
 
 ```cs
-var people = new Dictionary<long Person>();
+var people = new Dictionary<long, Person>();
 ```
 
 Person class:
@@ -135,7 +136,7 @@ The only constraint in a `Dictionary`- no duplicate keys.
 
 What if the only thing we want to do with a collection of objects- for-each them and do something as we go through the loop? How to make such an intention explicit?
 
-`IEnumerable` is an abstraction type for all collections- it works on an array, a list, a dictionary and anything else that just contains many elements. In other words- all collections implement IEnumerable.
+`IEnumerable` is an abstraction type for all collections- it is compatible with an array, a `List`, a `Dictionary` and anything else that contains many elements. In other words- all collections implement `IEnumerable`.
 
 For example, instead of an array, we can write:
 
