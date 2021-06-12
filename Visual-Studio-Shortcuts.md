@@ -1,21 +1,21 @@
 ## Search
 
-* Ctrl+T- advanced search. For example- look for a field called Policies: m Policies.
-* Shift+F12- find all references
-* Ctrl + K, K- place bookmark
-* Ctrl + K, W- show bookmarks
-* Ctrl + Tab- navigate open files, VS windows
-* Ctrl + F4- close tab
-* Ctrl + Q- visual studio feature/settings search
-* Ctrl + I- search locally
-* Ctrl + F- search with options
+* `Ctrl+T`- advanced search. For example- look for a field called Policies: m Policies.
+* `Shift+F12`- find all references
+* `Ctrl + K, K`- place bookmark
+* `Ctrl + K, W`- show bookmarks
+* `Ctrl + Tab`- navigate open files, VS windows
+* `Ctrl + F4`- close tab
+* `Ctrl + Q`- visual studio feature/settings search
+* `Ctrl + I`- search locally
+* `Ctrl + F`- search with options
 
 ## Move/Select
 
-* Ctrl + ]- move to closing bracket
-* Alt + Shift + ]- select current scope
-* Alt + Shift + [- move to the start of upper scope
-* Alt + up or down- moves a line of code up or down
+* `Ctrl + ]`- move to closing bracket
+* `Alt + Shift + ]`- select current scope
+* `Alt + Shift + [`- move to the start of upper scope
+* `Alt` + up or down- moves a line of code up or down
 
 ## Edit
 
