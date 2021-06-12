@@ -19,23 +19,23 @@
 
 ## Edit
 
-* Ctrl + K, S- surround code with… For example a try catch block
-* Ctrl + K, C- bulk comment
-* Ctrl + K, U- bulk uncomment
-* Ctrl + K, D- format code
-* Hold Ctrl + Alt, click on multiple places in code and type something- simultaneously it will appear in multiple places.
-* Ctrl + R, R- rename- rename code element
-* F2- rename file
+* `Ctrl + K, S`- surround code with… For example a try catch block
+* `Ctrl + K, C`- bulk comment
+* `Ctrl + K, U`- bulk uncomment
+* `Ctrl + K, D`- format code
+* Hold `Ctrl + Alt`, click on multiple places in code and type something- simultaneously it will appear in multiple places.
+* `Ctrl + R, R`- rename- rename code element
+* `F2`- rename file
 
 ## Debug
 
-* Shift + F11- go through the method
-* F11- go into
-* F10- go through
-* Ctrl + Shift + F5- stop debugging, rebuild and restart debugging
+* `Shift + F11`- go through the method
+* `F11`- go into
+* `F10`- go through
+* `Ctrl + Shift + F5`- stop debugging, rebuild and restart debugging
 
 ## Other
 
-* Ctrl + Shift + V- paste one of the last 15 copied in VS
-* Shift + Alt + Enter- full screen code editor
+* `Ctrl + Shift + V`- paste one of the last 15 copied in VS
+* `Shift + Alt + Enter`- full screen code editor
 
