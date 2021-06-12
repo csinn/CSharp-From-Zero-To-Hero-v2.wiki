@@ -27,15 +27,14 @@
 * `Ctrl + R, R`- rename- rename code element
 * `F2`- rename file
 
+## Other
+
+* `Ctrl + Shift + V`- paste one of the last 15 copied in VS
+* `Shift + Alt + Enter`- full screen code editor
+
 ## Debug
 
 * `Shift + F11`- go through the method
 * `F11`- go into
 * `F10`- go through
 * `Ctrl + Shift + F5`- stop debugging, rebuild and restart debugging
-
-## Other
-
-* `Ctrl + Shift + V`- paste one of the last 15 copied in VS
-* `Shift + Alt + Enter`- full screen code editor
-
