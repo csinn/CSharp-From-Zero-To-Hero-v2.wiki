@@ -1,7 +1,7 @@
 ### Search
 
-* `Ctrl+T`- advanced search. For example- look for a field called Policies: m Policies.
-* `Shift+F12`- find all references
+* `Ctrl + T`- advanced search. For example- look for a field called Policies: m Policies.
+* `Shift + F12`- find all references
 * `Ctrl + K, K`- place bookmark
 * `Ctrl + K, W`- show bookmarks
 * `Ctrl + Tab`- navigate open files, VS windows
