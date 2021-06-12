@@ -1,4 +1,4 @@
-## Search
+### Search
 
 * `Ctrl+T`- advanced search. For example- look for a field called Policies: m Policies.
 * `Shift+F12`- find all references
@@ -10,14 +10,14 @@
 * `Ctrl + I`- search locally
 * `Ctrl + F`- search with options
 
-## Move/Select
+### Move/Select
 
 * `Ctrl + ]`- move to closing bracket
 * `Alt + Shift + ]`- select current scope
 * `Alt + Shift + [`- move to the start of upper scope
 * `Alt` + up or down- moves a line of code up or down
 
-## Edit
+### Edit
 
 * `Ctrl + K, S`- surround code with… For example a try catch block
 * `Ctrl + K, C`- bulk comment
@@ -27,12 +27,12 @@
 * `Ctrl + R, R`- rename- rename code element
 * `F2`- rename file
 
-## Other
+### Other
 
 * `Ctrl + Shift + V`- paste one of the last 15 copied in VS
 * `Shift + Alt + Enter`- full screen code editor
 
-## Debug
+### Debug
 
 * `Shift + F11`- go through the method
 * `F11`- go into
