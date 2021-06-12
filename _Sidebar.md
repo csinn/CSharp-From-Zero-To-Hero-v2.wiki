@@ -56,4 +56,6 @@
     <summary>Extras</summary>
     <a href="UML">UML</a>
     <br>
+    <a href="UML">Visual Studio Shortcuts</a>
+    <br>
 </details>
