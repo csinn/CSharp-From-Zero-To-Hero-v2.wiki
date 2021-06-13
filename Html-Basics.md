@@ -131,19 +131,45 @@ Like all comments, this will not be rendered.
 
 #### Bold
 
+When it comes to bolding text, there are two options: `<strong>` and `<b>`. Though visually they look the same, logically they are used for 2 different things.
+
+Use `<strong>` for text of greater importance.
+
 ```html
 <strong>Important text</strong>
 ```
 
 <strong>Important text</strong>
+
+Use `<b>` to simply draw attention, without any significance in extra importance.
+
+```html
+Yes, it is a good, but it might <b>not always</b> be that way.
+```
+
+Yes, it is a good, but it might <b>not always</b> be that way.
 
 #### Italic
 
+Similar to bold, italics can be applied in 2 different ways too: either `<em>` or `<i>`.
+
+Use `<em>` to give a spoken emphasis to a part of a sentence.
+
 ```html
-<i>Text to catch attetnion</i>
+I <em>think</em> you should avoid going outside today.
 ```
 
-<i>Text to catch attetnion</i>
+I <em>think</em> you should avoid going outside today.
+
+Use `<i>` for words with special meaning.
+
+```html
+<i>King's Landing</i> is a fictional place in <cite>Game of Thrones</cite>.
+```
+
+<i>King's Landing</i> is a fictional place in <cite>Game of Thrones</cite>.
+
+Please note the use of `<cite>` as well. It's used for titles of creative work.
 
 #### Underline
 
