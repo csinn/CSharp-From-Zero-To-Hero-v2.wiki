@@ -62,7 +62,7 @@ This create a `List` of `int` with elements `1`, `2` and `3` in it.
 
 #### When to Use?
 
-When you the most basics needs of adding or remove elements in a collection.
+When you have the most basics needs of adding or removing elements in a collection.
 
 Prefer this over an array.
 
