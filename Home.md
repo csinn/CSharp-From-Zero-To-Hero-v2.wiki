@@ -27,9 +27,9 @@
     <br>
     <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/LINQ-and-Collections">Lesson 10: LINQ and Collections</a>
     <br>
-    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Database--EF-Code-First">Lesson 11: Database- EF Code First</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Entity-Framework">Lesson 11: Entity Framework</a>
     <br>
-    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Database--EF-Db-First-and-SQL">Lesson 12: Database- EF Db First & SQL</a>
+    <a href="https://github.com/csinn/CSharp-From-Zero-To-Hero-v2/wiki/Databases-And-SQL">Lesson 12: Databases and SQL</a>
     <br>
 </details>
 <details>
