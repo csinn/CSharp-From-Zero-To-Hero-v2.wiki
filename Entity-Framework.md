@@ -14,9 +14,15 @@ Object Relational Mapper (ORM)- is a class libarary that takes data returned fro
 
 Entity Framework is the most popular ORM in .NET. It's one of the best tools to rapidly prototype persistence.
 
+![EF Core Logo](./images/month2/Ef-Core-Logo.png)
+
 ### Install NuGet Packages
 
 Before we proceed, you will need to install a base libarary for Entity Framework. EF is not something that is a part of .NET Core or .NET Framework and that is fine. Therefore we need to add a new package to our project. In .NET, this is done using NuGet package manager.
+
+Most code these days will be something that you composed, rather than writing by yourself. **NuGet package manager** is a tool that allows composing others code within your own project. Consider it a massive repository for lego bricks which you can freely use at your disposal (yes, all that you can find there is *totally free*!).
+
+![NuGet package manager is like a lego box](./images/month2/Legos.jpg)
 
 You have 2 options: command line or visual GUI.
 
