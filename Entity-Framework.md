@@ -22,7 +22,7 @@ Before we proceed, you will need to install a base libarary for Entity Framework
 
 Most code these days will be something that you composed, rather than writing by yourself. **NuGet package manager** is a tool that allows composing others code within your own project. Consider it a massive repository for lego bricks which you can freely use at your disposal (yes, all that you can find there is *totally free*!).
 
-<img alt="NuGet package manager is like a lego box"src="./images/month2/Legos.jpg" width="300px" />
+<img alt="NuGet package manager is like a lego box" src="./images/month2/Legos.jpg" width="300px" />
 
 You have 2 options: command line or visual GUI.
 
