@@ -24,19 +24,21 @@ You have 2 options: command line or visual GUI.
 
 Right click on a project you want to add packages to. Select `Manage NuGet packages`.
 
-![Open Nuget Packages](/images/month2/OpenNugetPackages.png)
+![Open Nuget Packages](./images/month2/OpenNugetPackages.png)
 
 A new window will open. Inside it, click the browse tab and type `EntityFramework`(1). If
 Then select EntityFramework**Core** package (2) and hit the install button (3). If the installation is successful- you will see a green checkmark next to the selected package (4).
 
-![Install EF Core](/images/month2/Install-EF.png)
+![Install EF Core](./images/month2/Install-EF.png)
 
 #### Console
 
 If you prefer less clicks, straight to the point actions, then maybe a console window is more to your preference? In order to do the same with the console window, do the following:
 
 1. Click on `Tools` (1), select `NuGet Package Manager` (2) and select `Package Manager Console`.
-    ![Install EF Core](/images/month2/NuGet-Console.png)
+   
+    ![Install EF Core](./images/month2/NuGet-Console.png)
+    
 2. A new window will open at the bottom. Type the following `dotnet add package Microsoft.EntityFrameworkCore ` and hit enter.
 
 ### Data = DbSet
