@@ -250,6 +250,10 @@ We need to provide supply `link text` with a url it links to. Introducing- html 
 
 Clicking it will now take us to `google.com`.
 
+Link can be also used to point to a specific part of a page. Such a link is called **an Anchor**. Use an identifier of a tag and point to it in a link using `#`.
+
+For example, `<a href="#top">` will point to any tag that has `id="top"`. For example to `<p id="top"></p>`.
+
 ### Lists
 
 List is something that contains many items within itself. Each item in the list will have a consistent formatting. There are two types of list: ordered and unordered.
