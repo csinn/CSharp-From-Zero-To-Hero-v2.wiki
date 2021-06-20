@@ -37,8 +37,8 @@ If you prefer less clicks, straight to the point actions, then maybe a console w
 
 1. Click on `Tools` (1), select `NuGet Package Manager` (2) and select `Package Manager Console`.
    
-    ![Install EF Core](./images/month2/NuGet-Console.png)
-    
+    ![Install EF Core](./images/month2/NugetConsole.png)
+
 2. A new window will open at the bottom. Type the following `dotnet add package Microsoft.EntityFrameworkCore ` and hit enter.
 
 ### Data = DbSet
