@@ -14,7 +14,7 @@ Object Relational Mapper (ORM)- is a class libarary that takes data returned fro
 
 Entity Framework is the most popular ORM in .NET. It's one of the best tools to rapidly prototype persistence.
 
-![EF Core Logo](./images/month2/Ef-Core-Logo.png)
+<image src="./images/month2/Ef-Core-Logo.png" width="300px" />
 
 ### Install NuGet Packages
 
