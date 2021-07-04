@@ -251,6 +251,42 @@ For example:
 -- SELECT nothing FROM People will get ignored :)
 ```
 
+## Relations
+
+In a relational (SQL) database, two tables can be related in 3 different ways.
+
+### 1:1
+
+When a private key of one table is also a foreign key to another- we have a `1:1` relation (reads one to one). It's a rare one and usually such a relationship is simply merged as a single table.
+
+`1:1` in OOP usually refers to inheritance. For example Person can also be an employee.
+
+### 1:n
+
+When a table refers to another via a foreign key, it makes a `1:n` relation (reads one to many). This means that many rows on a referenced table will have a connection with a single row on a table that references it through a foreign key.
+
+For example, in a library, a person can borrow multiple books but a single book can be borrowed by a single person at a time. Here `Person:Book` make a `1:n` relation.
+
+`1:n` is the most common kind of relation and we normally strive to turn all other relationships into this one.
+
+### n:m
+
+When both tables cross-reference each other we have a `n:m` (reads many to many) relation. This means that two tables have foreign keys to each other.
+
+This is always a bad idea and is fixed used an in-between table.
+
+An example for this relation could be authors and books. A book can have many authors and the same author can write many books. To properly solve this relation we will need 3 tables:
+
+`Book: Id, AuthorId`
+
+`Author: Id, BookId`
+
+`BookAuthor: BookId, AuthorId`
+
+When you want to get all the books with their authors, you will join all 3 tables: `Book`, `Author` and `BookAuthor`. `BookId`, `AuthorId` in `BookAuthor` are a composite key.
+
+Using the in-between table, we reduced `n:m` relation to 2 `1:n` relations.
+
 ## Entity Framework Db First
 
 Last lesson we learned that EF can generate a database from C# models. Today we will learn how to do the opposite- generate models from an existing database.
