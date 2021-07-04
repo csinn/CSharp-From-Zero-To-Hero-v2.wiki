@@ -277,13 +277,22 @@ When both tables cross-reference each other we have a `n:m` (reads many to many)
 
 This is always a bad idea and is fixed used an in-between table.
 
-An example for this relation could be authors and books. A book can have many authors and the same author can write many books. To properly solve this relation we will need 3 tables:
+An example for this relation could be authors and books. A book can have many authors and the same author can write many books. 
 
-`Book: Id, AuthorId`
+Bad:
 
-`Author: Id, BookId`
+`Book: Id, Name, AuthorId`
+
+`Author: Id, Name, BookId`
+
+To properly solve this relation we will need 3 tables:
+
+`Book: Id, Name`
 
 `BookAuthor: BookId, AuthorId`
+
+`Author: Id, Name`
+
 
 When you want to get all the books with their authors, you will join all 3 tables: `Book`, `Author` and `BookAuthor`. `BookId`, `AuthorId` in `BookAuthor` are a composite key.
 
@@ -330,7 +339,6 @@ This will try to connect to a database of connection string `DataSource=Shopping
 - How many keys can a table have?
 - How to link one table with another?
 - Can you insert two rows with the same key in the same table?
-- How to query database from C#?
 - How to solve a problem of many:many relationship?
 
 ## Homework
