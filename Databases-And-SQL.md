@@ -46,6 +46,8 @@ When designing a table the key things to remember are these:
 - Consider amount of elements in a table. If it can be very big, use `bigint` over `int`.
 - If you plan to merge database, consider using `UID` (`GUID`) as an id.
 
+If you want to find out more about databases best practices, look up "databases normalization forms".
+
 ## SQL
 
 SQL is the language of database. Using it we can do everything inside of a database:
